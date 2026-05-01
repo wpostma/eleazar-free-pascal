@@ -5815,6 +5815,27 @@ begin
 end;
 
 {------------------------------------------------------------------------------
+  TWinControl SafeFocus
+  Try to focus this control. Returns True if SetFocus completed without
+  raising. Swallows EInvalidOperation (raised by TCustomForm when the form
+  or control is not currently focusable, e.g. during layout transitions
+  like docked-desktop switches) so callers in transient code paths
+  (DoEnter, layout restore, etc.) don't have to wrap every call.
+------------------------------------------------------------------------------}
+function TWinControl.SafeFocus: Boolean;
+begin
+  Result := False;
+  try
+    SetFocus;
+    Result := True;
+  except
+    on E: EInvalidOperation do
+      DebugLn(['[TWinControl.SafeFocus] swallowed EInvalidOperation for ',
+               Name, ':', ClassName, ' msg="', E.Message, '"']);
+  end;
+end;
+
+{------------------------------------------------------------------------------
   TWinControl KeyDown
 ------------------------------------------------------------------------------}
 procedure TWinControl.KeyDown(var Key: Word; Shift: TShiftState);

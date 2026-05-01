@@ -941,7 +941,7 @@ procedure TCustomAbstractGroupedEdit.DoEnter;
 begin
   inherited DoEnter;
   if not (csDesigning in ComponentState) then
-    FEdit.SetFocus;
+    FEdit.SafeFocus;
 end;
 
 procedure TCustomAbstractGroupedEdit.EditChange;

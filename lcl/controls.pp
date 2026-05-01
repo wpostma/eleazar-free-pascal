@@ -2415,6 +2415,7 @@ type
     procedure Repaint; override;
     procedure Update; override;
     procedure SetFocus; virtual;
+    function SafeFocus: Boolean;
     procedure FlipChildren(AllLevels: Boolean); virtual;
     procedure ScaleBy(Multiplier, Divider: Integer);
     function GetDockCaption(AControl: TControl): string; virtual;

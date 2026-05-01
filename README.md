@@ -33,6 +33,15 @@ Eleazar is not a replacement for Lazarus — it is a companion project, an R&D b
 
 - **[DOCKING_DESIGN.md](DOCKING_DESIGN.md)** — Architectural rules for the docking system to prevent feedback loops and maintain stability
 
+### Recent Docking Changes
+
+- **`IDockManagerActions` interface** — one-shot hook fired by `TAnchorDockMaster.LoadLayoutFromConfig` (via `Application.QueueAsyncCall`) so IDE forms can request a single post-restore geometry adjustment. Forms opt in via a mirrored interface declaration with a shared GUID, keeping `anchordocking` free of IDE-specific imports. First consumer: `TMainIDEBar`, which computes a content-based target height (coolbar bands + scaled palette row + non-client chrome) and the master applies it to the hosting `TAnchorDockHostSite`.
+- **DPI-scaled splitter-thickness floor.** `AnchorDockMinSplitterFloor` = `(11 × Screen.PixelsPerInch) ÷ 96` (≈11/17/22 px at 96/150/192 dpi). Enforced in `TAnchorDockMaster.SetSplitterWidth` and `TAnchorDockSplitter.ConstrainBounds`, so layouts saved on low-dpi machines no longer produce 4-px-thin, ungrabbable splitters on hi-dpi displays.
+- **Hover grabber on splitters.** `TAnchorDockSplitter.Paint` now draws a DPI-scaled 50%-gray (`$808080`) dotted border around the splitter rectangle, but only while the mouse is over it — tracked by `MouseEnter`/`MouseLeave` + `Invalidate`.
+- **Shorter aggregate captions.** `TAnchorDockHostSite`, `TAnchorDockPageControl`, and `TAnchorDockPage` all now aggregate child captions as `First +N` instead of joining the full list with commas. A `StripAggregationSuffix` helper prevents nested re-aggregation from producing `"Foo +1 +1"`.
+- **Per-tab tooltips.** `TAnchorDockPage` sets `Hint` to the full comma-joined caption list and `ShowHint := True`, so hovering a tab shows the complete set of docked windows on that page.
+- **LCL diag socket server `screenshot` command with mark-up.** The TCP inspector (`localhost:4747`) exposes a `screenshot` command that paints any `TCustomForm`, downscales to a luminance-quantized PNG under `/tmp/lclserver/images/`, and optionally draws red rectangles on controls listed in `marks` (comma-separated paths) or every `TAnchorDockHostSite` when `mark_dock_sites:true`. Response includes each mark's source and scaled-output rectangles, for reasoning about layout bugs without eyeballing pixels.
+
 ---
 
 Welcome to Lazarus

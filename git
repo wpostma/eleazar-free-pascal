@@ -1,0 +1,2 @@
+[GTK2.AppInit] gdk_screen_get_resolution=268.7998046875 -> PixelsPerInchX=269
+[GTK2.AppInit] FINAL ScreenInfo: PPI_X=269 PPI_Y=269 ColorDepth=24 MaxWidget=12288x3456

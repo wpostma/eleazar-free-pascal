@@ -298,6 +298,7 @@ type
     FActiveDesktopName: string;
     FAutoSaveActiveDesktop: Boolean;
     FDebugDesktopName: string;
+    FUseDesktopCallCount: Integer;
     function GetMsgColors(u: TMessageLineUrgency): TColor;
     function GetMsgViewColors(c: TMsgWndColor): TColor;
     procedure SetMsgColors(u: TMessageLineUrgency; AValue: TColor);
@@ -1303,31 +1304,75 @@ procedure TEnvGuiOptions.UseDesktop(ADesktop: TDesktopOpt);
 var
   xLastFocusControl: TWinControl;
   xLastFocusForm: TCustomForm;
-  s: String;
+  s, xPhase, xName: String;
+
+  procedure LogEx(E: Exception);
+  var bt: string;
+  begin
+    bt := BackTraceStrFunc(ExceptAddr);
+    DebugLn(['[UseDesktop] EXCEPTION in phase "', xPhase, '" target="', xName,
+             '" class=', E.ClassName, ' msg="', E.Message, '"']);
+    DebugLn(['[UseDesktop] ExceptAddr=', bt]);
+  end;
+
 begin
-  xLastFocusControl := Screen.ActiveControl;
-  xLastFocusForm := Screen.ActiveCustomForm;
-  // needed to get EditorToolBar refreshed! - needed only here in UseDesktop()
-  EnvironmentOptions.DoBeforeWrite(False);
+  FUseDesktopCallCount := FUseDesktopCallCount + 1;
+  xName := '';
+  if Assigned(ADesktop) then xName := ADesktop.Name;
+  DebugLn(['[UseDesktop] BEGIN call#', FUseDesktopCallCount, ' target="', xName,
+           '" current="', ActiveDesktopName, '"']);
+  xPhase := 'init';
+  try
+    xLastFocusControl := Screen.ActiveControl;
+    xLastFocusForm := Screen.ActiveCustomForm;
+    DebugLn(['[UseDesktop] xLastFocusForm=',
+             BoolToStr(Assigned(xLastFocusForm), 'set', 'nil'),
+             ' xLastFocusControl=',
+             BoolToStr(Assigned(xLastFocusControl), 'set', 'nil')]);
 
-  Desktop.Assign(ADesktop);
-  ActiveDesktopName := ADesktop.Name;
-  s := ADesktop.AssociatedDebugDesktopName;
-  if (s<>'') and Assigned(Desktops.Find(s)) then
-    DebugDesktopName := s;
-  Desktop.ExportSettingsToIDE(Self);
+    xPhase := 'DoBeforeWrite';
+    DebugLn('[UseDesktop] phase: DoBeforeWrite');
+    // needed to get EditorToolBar refreshed! - needed only here in UseDesktop()
+    EnvironmentOptions.DoBeforeWrite(False);
 
-  EnvironmentOptions.DoAfterWrite(False); // needed to get EditorToolBar refreshed!
-  Desktop.RestoreDesktop;
+    xPhase := 'Desktop.Assign';
+    DebugLn('[UseDesktop] phase: Desktop.Assign');
+    Desktop.Assign(ADesktop);
+    ActiveDesktopName := ADesktop.Name;
+    s := ADesktop.AssociatedDebugDesktopName;
+    if (s<>'') and Assigned(Desktops.Find(s)) then
+      DebugDesktopName := s;
 
-  //set focus back to the previously focused control
-  if Screen.CustomFormIndex(xLastFocusForm) >= 0 then
-  begin                          //check if form or control hasn't been destroyed
-    if ((xLastFocusForm = xLastFocusControl) or _ContainsControl(xLastFocusForm, xLastFocusControl))
-    and xLastFocusForm.CanFocus
-    and xLastFocusControl.CanFocus
-    then
-      xLastFocusControl.SetFocus;
+    xPhase := 'ExportSettingsToIDE';
+    DebugLn('[UseDesktop] phase: ExportSettingsToIDE');
+    Desktop.ExportSettingsToIDE(Self);
+
+    xPhase := 'DoAfterWrite';
+    DebugLn('[UseDesktop] phase: DoAfterWrite');
+    EnvironmentOptions.DoAfterWrite(False); // needed to get EditorToolBar refreshed!
+
+    xPhase := 'RestoreDesktop';
+    DebugLn('[UseDesktop] phase: RestoreDesktop');
+    Desktop.RestoreDesktop;
+
+    xPhase := 'RestoreFocus';
+    DebugLn('[UseDesktop] phase: RestoreFocus');
+    //set focus back to the previously focused control
+    if Screen.CustomFormIndex(xLastFocusForm) >= 0 then
+    begin                          //check if form or control hasn't been destroyed
+      if ((xLastFocusForm = xLastFocusControl) or _ContainsControl(xLastFocusForm, xLastFocusControl))
+      and xLastFocusForm.CanFocus
+      and xLastFocusControl.CanFocus
+      then
+        xLastFocusControl.SetFocus;
+    end;
+    DebugLn(['[UseDesktop] END call#', FUseDesktopCallCount, ' OK target="', xName, '"']);
+  except
+    on E: Exception do
+    begin
+      LogEx(E);
+      raise;
+    end;
   end;
 end;
 
