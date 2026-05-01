@@ -2318,11 +2318,6 @@ msgstr "Hata ayıklayıcı"
 msgid "Editor"
 msgstr "Editör"
 
-#: lazarusidestrconsts.dlggroupenvironment
-msgctxt "lazarusidestrconsts.dlggroupenvironment"
-msgid "Environment"
-msgstr "Ortam"
-
 #: lazarusidestrconsts.dlggroupundo
 msgid "Group Undo"
 msgstr "Grup Geri Al"
@@ -5193,10 +5188,6 @@ msgstr "Değişikliklerden vazgeçilsin mi?"
 msgid "Abort all loading"
 msgstr "Tüm yüklemeyi iptal et"
 
-#: lazarusidestrconsts.lisaborted
-msgid "Aborted"
-msgstr "Yoksay"
-
 #: lazarusidestrconsts.lisabortloadingproject
 msgid "Abort loading project"
 msgstr "Projeyi yüklemeyi iptal et"
@@ -5527,18 +5518,17 @@ msgstr "Daima seçili öğeleri odaklı çiz"
 msgid "Always ignore"
 msgstr "Her zaman yoksay"
 
+#: lazarusidestrconsts.lisalwaysopensymlink
+msgid "Always Open Symlink"
+msgstr ""
+
+#: lazarusidestrconsts.lisalwaysopentarget
+msgid "Always Open Target"
+msgstr ""
+
 #: lazarusidestrconsts.lisamacrowiththisnamealreadyexists
 msgid "A macro with this name already exists."
 msgstr "Bu ada sahip bir makro zaten var."
-
-#: lazarusidestrconsts.lisambiguousfilefound
-msgid "Ambiguous file found"
-msgstr "Belirsiz dosya bulundu"
-
-#: lazarusidestrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
-#, object-pascal-format
-msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
-msgstr "Belirsiz dosya bulundu: \"%s\"%sBu dosya \"%s\" ile karıştırılabilir %sBelirsiz dosya silinsin mi?"
 
 #: lazarusidestrconsts.lisanchorbottomtobottomside
 msgid "Anchor bottom side to bottom side of sibling. Use BorderSpacing to set a distance. BorderSpacing of sibling is ignored."
@@ -5762,13 +5752,13 @@ msgstr "Mevcut proje oluşturma modları"
 msgid "Make backup of changed files"
 msgstr "Değiştirilen dosyaların yedeğini alın"
 
-#: lazarusidestrconsts.lisbackupfilefailed
-msgid "Backup file failed"
-msgstr "Yedek dosyası başarısız oldu"
-
 #: lazarusidestrconsts.lisbackuphint
 msgid "Creates a Backup directory under project directory"
 msgstr "Proje dizini altında bir yedek dizini oluşturur"
+
+#: lazarusidestrconsts.lisbasepkg
+msgid "Base package, cannot be uninstalled"
+msgstr ""
 
 #: lazarusidestrconsts.lisbddchangingthepackagenameorversionbreaksdependencies
 #, object-pascal-format
@@ -5916,10 +5906,6 @@ msgstr "Derle"
 msgid "Build Date"
 msgstr "Yapı Tarihi"
 
-#: lazarusidestrconsts.lisbuildide
-msgid "Build IDE"
-msgstr "IDE oluştur"
-
 #: lazarusidestrconsts.lisbuildidewithpackages
 #, fuzzy
 #| msgid "Build IDE with packages."
@@ -5929,10 +5915,6 @@ msgstr "Paketlerle IDE oluşturun."
 #: lazarusidestrconsts.lisbuilding
 msgid "Building"
 msgstr "İnşa ediliyor"
-
-#: lazarusidestrconsts.lisbuildinglazarusfailed
-msgid "Building Lazarus failed"
-msgstr "Lazarus'u derlemek başarısız oldu"
 
 #: lazarusidestrconsts.lisbuildmode
 #, object-pascal-format
@@ -6010,21 +5992,6 @@ msgstr "Dosya \"%s\" oluşturulamıyor"
 msgid "Cannot delete last mode."
 msgstr "Son mod silinemiyor."
 
-#: lazarusidestrconsts.liscannotexecute
-#, object-pascal-format
-msgid "cannot execute \"%s\""
-msgstr "\"%s\" çalıştırılamıyor"
-
-#: lazarusidestrconsts.liscannotfind
-#, object-pascal-format
-msgid "Cannot find %s"
-msgstr "%s  bulunamadı"
-
-#: lazarusidestrconsts.liscannotfindexecutable
-#, object-pascal-format
-msgid "cannot find executable \"%s\""
-msgstr "\"%s\" çalıştırılabilir dosyası bulamıyor"
-
 #: lazarusidestrconsts.liscannotfindlazarusstarter
 #, object-pascal-format
 msgid "Cannot find Lazarus starter:%s%s"
@@ -6052,11 +6019,6 @@ msgstr "Hata ayıklama veya derleme yaparken derleyiciyi test edemiyor."
 #: lazarusidestrconsts.liscanonlychangetheclassoftcomponents
 msgid "Can only change the class of TComponents."
 msgstr "Sadece TComponent sınıfını değiştirebilirsin."
-
-#: lazarusidestrconsts.liscantfindavalidppu
-#, object-pascal-format
-msgid "Can't find a valid %s.ppu"
-msgstr "Geçerli bir %s.ppu bulunamadı"
 
 #: lazarusidestrconsts.liscaptioncomparefiles
 msgid "Compare files (not for creating patches)"
@@ -6556,17 +6518,6 @@ msgctxt "lazarusidestrconsts.lischeckfordiskfilechangesviacontent"
 msgid "Check for disk file changes via content rather than timestamp"
 msgstr "Disk dosyası değişikliklerini zaman damgası yerine içerik aracılığıyla kontrol edin"
 
-#: lazarusidestrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
-#, object-pascal-format
-msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
-msgstr ". %s paketinin %s.ppu dosyasını oluşturup oluşturmadığını kontrol edin, bu dosyayı hiçbir şeyin silmediğini kontrol edin ve iki paketin birim kaynağına erişimi olmadığını kontrol edin."
-
-#: lazarusidestrconsts.lischeckifpackageisinthedependencies
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischeckifpackageisinthedependencies"
-msgid ". Check if package %s is in the dependencies"
-msgstr "%s paketinin bağımlılıklarda olup olmadığını kontrol edin"
-
 #: lazarusidestrconsts.lischeckifthenexttokeninsourceisanendandifnotreturnsl
 msgid "Check if the next token in source is an \"end\" and if not return \"LineEnding + end; + LineEnding\"."
 msgstr "Kaynaktaki bir sonraki belirtecin \"end\" olup olmadığını ve \"LineEnding + end; + LineEnding \" döndürülmemesini sağlayın."
@@ -6574,11 +6525,6 @@ msgstr "Kaynaktaki bir sonraki belirtecin \"end\" olup olmadığını ve \"LineE
 #: lazarusidestrconsts.lischeckoptions
 msgid "Check options"
 msgstr "Seçenekleri kontrol et"
-
-#: lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
-#, object-pascal-format
-msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
-msgstr ". %s paketinin arama yolunu kontrol edin, temiz bir yeniden oluşturmayı deneyin, implementation uses bölümünü kontrol edin."
 
 #: lazarusidestrconsts.lischeckthenexttokeninsourceandaddasemicolonifneeded
 msgid "Check the next token in source and add a semicolon if needed."
@@ -6785,10 +6731,6 @@ msgstr "Basit Sözdizimi (ör. *. * Yerine)"
 msgid "&Clean all"
 msgstr "Hepsini temizle"
 
-#: lazarusidestrconsts.liscleanlazarussource
-msgid "Clean Lazarus Source"
-msgstr "Lazarus Kaynağını Temizle"
-
 #: lazarusidestrconsts.liscleanonlyonce
 #, fuzzy
 #| msgid "Switch after building to automatically"
@@ -6811,11 +6753,6 @@ msgstr "Temizle + lazbuild"
 #: lazarusidestrconsts.liscleanupmode
 msgid "Clean up mode"
 msgstr ""
-
-#: lazarusidestrconsts.liscleanuppackage
-#, object-pascal-format
-msgid "Clean up package \"%s\"."
-msgstr "\"%s\" Paketini temizle ."
 
 #: lazarusidestrconsts.liscleanupunitpath
 msgid "Clean up unit path?"
@@ -7595,16 +7532,6 @@ msgstr ""
 msgid "Compiler"
 msgstr "Derleyici"
 
-#: lazarusidestrconsts.liscompilercfgismissing
-#, object-pascal-format
-msgid "%s is missing."
-msgstr "%s kayıp."
-
-#: lazarusidestrconsts.liscompilerdoesnotsupporttarget
-#, object-pascal-format
-msgid "Compiler \"%s\" does not support target %s-%s"
-msgstr "Derleyici \"%s\" hedef %s- %s'yi desteklemez"
-
 #: lazarusidestrconsts.liscompilermessagesfilenotfound
 #, object-pascal-format
 msgid "Compiler messages file not found:%s%s"
@@ -7626,10 +7553,6 @@ msgstr "Derle"
 #: lazarusidestrconsts.liscompilewithprojectsettings
 msgid "Compile with project settings"
 msgstr "Proje ayarlarıyla derle"
-
-#: lazarusidestrconsts.liscompilewithvdformoredetailscheckforduplicates
-msgid "Compile with -vd for more details. Check for duplicates."
-msgstr "Daha fazla ayrıntı için -vd ile derleyin.Yinelenenleri kontrol edin."
 
 #: lazarusidestrconsts.liscompiling
 #, object-pascal-format
@@ -7923,14 +7846,10 @@ msgstr "*** Dönüştürme sırasında bulunan birim dosyalarını dönüştürm
 msgid "*** Converting unit files belonging to project/package ***"
 msgstr "*** Proje/pakete ait birim dosyalarının dönüştürülmesi ***"
 
-#: lazarusidestrconsts.lisconvdelphierror
+#: lazarusidestrconsts.lisconvdelphiconvertingunit
 #, object-pascal-format
-msgid "Error=\"%s\""
-msgstr "Hata = \"%s\""
-
-#: lazarusidestrconsts.lisconvdelphiexceptionduringconversion
-msgid "Exception happened during unit conversion. Continuing with form files of already converted units..."
-msgstr "Birim dönüştürme sırasında istisna oluştu. Halihazırda dönüştürülmüş birimlerin form dosyalarıyla devam ediliyor..."
+msgid "Converting unit \"%s\""
+msgstr ""
 
 #: lazarusidestrconsts.lisconvdelphifailedconvertingunit
 msgid "Failed converting unit"
@@ -8900,10 +8819,6 @@ msgstr "&Hepsini sil"
 msgid "Delete all these files?"
 msgstr "Tüm dosyalar silinsin mi?"
 
-#: lazarusidestrconsts.lisdeleteambiguousfile
-msgid "Delete ambiguous file?"
-msgstr "Belirsiz dosya silinsin mi?"
-
 #: lazarusidestrconsts.lisdeletemacro
 #, object-pascal-format
 msgid "Delete macro \"%s\"?"
@@ -8945,9 +8860,21 @@ msgstr "Sınırlayıcı noktalı virgüldür."
 msgid "Delphi compatible resources. Recommended."
 msgstr "Delphi uyumlu kaynaklar. Önerilir."
 
+#: lazarusidestrconsts.lisdesignerhasunsavedchanges
+msgid "Designer has unsaved changes"
+msgstr ""
+
+#: lazarusidestrconsts.lisdesigntimeonlypkg
+msgid "Designtime-only package"
+msgstr ""
+
 #: lazarusidestrconsts.lisdesigntimepackagesaddcomponentsandmenuitemstotheid
 msgid "\"Design time\" packages add components and menu items to the IDE. They can be used by projects but are not compiled into the project. The compiler will not find units of this package when compiling the project."
 msgstr "\"Tasarım zamanı\" paketleri, IDE'ye bileşenler ve menü öğeleri ekler. Projeler tarafından kullanılabilirler ancak projede derlenmezler. Derleyici projeyi derlerken bu paketin birimlerini bulamaz."
+
+#: lazarusidestrconsts.lisdesigntimeruntimepkg
+msgid "Designtime/runtime package"
+msgstr ""
 
 #: lazarusidestrconsts.lisdesktops
 msgid "Desktops ..."
@@ -9035,11 +8962,6 @@ msgstr "Dizin: "
 #, object-pascal-format
 msgid "Directory \"%s\" not found."
 msgstr "Dizin \"%s\" bulunamadı."
-
-#: lazarusidestrconsts.lisdirectorynotfound2
-#, object-pascal-format
-msgid "directory %s not found"
-msgstr "dizin %s bulunamadı"
 
 #: lazarusidestrconsts.lisdirectorywheretheideputsthepofiles
 msgid "Directory where the IDE puts the .po files"
@@ -9312,11 +9234,6 @@ msgstr "Yinelenen kaynaklar. Birini silin veya tüm arama yollarının doğru s�
 msgid "Duplicate Unit"
 msgstr "Birim Çoğalt"
 
-#: lazarusidestrconsts.lisduplicateunitin
-#, object-pascal-format
-msgid "Duplicate unit \"%s\" in \"%s\""
-msgstr "\"%s\" ile \"%s\" aynı birim"
-
 #: lazarusidestrconsts.lisdynpkgamounttoscrollin
 msgid "Amount to scroll in"
 msgstr "Kaydırılacak miktar"
@@ -9497,11 +9414,6 @@ msgstr "Yayımlama için hedef dizin göreceli bir yoldur veya boştur."
 msgid "Enabled only for packages."
 msgstr "Sadece paketler için etkin."
 
-#: lazarusidestrconsts.lisenableflaguseunitofunitinpackage
-#, object-pascal-format
-msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
-msgstr ". Paket %s içindeki %s birimi \" Birimi kullan\" bayrağını etkinleştir"
-
 #: lazarusidestrconsts.lisenablei18nforlfm
 msgid "Enable I18N for LFM"
 msgstr "LFM için I18N'yi etkinleştir"
@@ -9590,10 +9502,6 @@ msgstr "Hata: "
 #: lazarusidestrconsts.liserrorcreatingfile
 msgid "Error creating file"
 msgstr "Dosya oluşturulurken hata oluştu"
-
-#: lazarusidestrconsts.liserrordeletingfile
-msgid "Error deleting file"
-msgstr "Dosya silinirken hata oluştu"
 
 #: lazarusidestrconsts.liserrorin
 #, object-pascal-format
@@ -9693,10 +9601,6 @@ msgstr "XML okunurken hata oluştu"
 msgid "Error reading xml file \"%s\"%s%s"
 msgstr "Xml dosyası okunurken hata oluştu \"%s\" %s %s"
 
-#: lazarusidestrconsts.liserrorrenamingfile
-msgid "Error renaming file"
-msgstr "Dosya yeniden adlandırılırken bir hata oluştu"
-
 #: lazarusidestrconsts.liserrors
 msgctxt "lazarusidestrconsts.liserrors"
 msgid "Errors"
@@ -9752,16 +9656,6 @@ msgstr "%s çalışma zamanında hariç tutuldu"
 msgid "Excludes for * and ** in unit and include search paths"
 msgstr "Birimdeki * ve ** hariç tutulur ve arama yolları dahil edilir"
 
-#: lazarusidestrconsts.lisexecutableisadirectory
-#, object-pascal-format
-msgid "executable \"%s\" is a directory"
-msgstr "çalıştırılabilir \"%s\" bir dizin"
-
-#: lazarusidestrconsts.lisexecutablelacksthepermissiontorun
-#, object-pascal-format
-msgid "executable \"%s\" lacks the permission to run"
-msgstr "çalıştırılabilir \"%s\" çalıştırılacak izin yok"
-
 #: lazarusidestrconsts.lisexecuteafter
 msgid "Execute After"
 msgstr ""
@@ -9783,11 +9677,6 @@ msgstr "%1:d ($%2:s) çıkış koduyla yürütme durduruldu"
 msgctxt "lazarusidestrconsts.lisexit"
 msgid "Exit"
 msgstr "Çıkış"
-
-#: lazarusidestrconsts.lisexitcode
-#, object-pascal-format
-msgid "Exit code %s"
-msgstr "Çıkış kodu %s"
 
 #: lazarusidestrconsts.lisexpand
 msgid "Expand"
@@ -9902,13 +9791,20 @@ msgstr "%d benzersiz kaynak (lar) eklenemedi"
 msgid "Failed to create Application Bundle for \"%s\""
 msgstr "\"%s\" için Uygulama Paketi oluşturulamadı."
 
+#: lazarusidestrconsts.lisfailedtocreatetheconfigurationdirectory
+#, object-pascal-format
+msgid ""
+"Failed to create the configuration directory:\n"
+"%s\n"
+"\n"
+"The path may contain reserved characters or you may not have permissions.\n"
+"\n"
+"It can be specified by the command line parameter \"--pcp\" or in the file \"lazarus.cfg\"."
+msgstr ""
+
 #: lazarusidestrconsts.lisfailedtoloadfoldstat
 msgid "Failed to load fold state"
 msgstr "Katlama durumu yüklenemedi"
-
-#: lazarusidestrconsts.lisfailedtoresolvemacros
-msgid "failed to resolve macros"
-msgstr "makroları çözemedi"
 
 #: lazarusidestrconsts.lisfailedtosavefile
 msgid "Failed to save file."
@@ -9982,14 +9878,6 @@ msgstr "Dosya \"%s\" değiştirildi.Değişiklikler kaydedilsin mi?"
 msgid "File has no project"
 msgstr "Dosyanın projesi yok"
 
-#: lazarusidestrconsts.lisfileisdirectory
-msgid "File is directory"
-msgstr "Dosya dizin"
-
-#: lazarusidestrconsts.lisfileisnotanexecutable
-msgid "File is not an executable"
-msgstr "Dosya yürütülebilir değil"
-
 #: lazarusidestrconsts.lisfileisvirtual
 #, object-pascal-format
 msgid "File \"%s\" is virtual."
@@ -9998,19 +9886,6 @@ msgstr "Dosya \"%s\" sanal."
 #: lazarusidestrconsts.lisfilenamestyle
 msgid "Filename Style"
 msgstr "Dosya Adı Stili"
-
-#: lazarusidestrconsts.lisfilenotfound
-msgid "File not found"
-msgstr "Dosya bulunamadı"
-
-#: lazarusidestrconsts.lisfilenotfound3
-#, object-pascal-format
-msgid "file %s not found"
-msgstr "dosya %s bulunamadı"
-
-#: lazarusidestrconsts.lisfilenotfound4
-msgid "file not found"
-msgstr "dosya bulunamadı"
 
 #: lazarusidestrconsts.lisfilenotfound5
 #, object-pascal-format
@@ -10238,11 +10113,6 @@ msgstr "Format hatası"
 msgid "For Windows"
 msgstr "Windows için"
 
-#: lazarusidestrconsts.lisfoundversionexpected
-#, object-pascal-format
-msgid "Found version %s, expected %s"
-msgstr "%s sürümü bulundu, %s bekleniyor"
-
 #: lazarusidestrconsts.lisfpcmessagefile2
 msgid "FPC message file:"
 msgstr "FPC ileti dosyası:"
@@ -10345,8 +10215,9 @@ msgid "It is probably too old to create the configuration files."
 msgstr "Konfigürasyon dosyalarını oluşturmak için muhtemelen çok eski."
 
 #: lazarusidestrconsts.lisfppkgfpcmkcfgtooold
-#, object-pascal-format
-msgid "The fpcmkcfg configuration tool it too old [%s]."
+#, object-pascal-format, fuzzy
+#| msgid "The fpcmkcfg configuration tool it too old [%s]."
+msgid "The fpcmkcfg configuration tool is too old [%s]."
 msgstr "Fpcmkcfg yapılandırma aracı çok eski [%s]."
 
 #: lazarusidestrconsts.lisfppkginstallationpath
@@ -10393,11 +10264,6 @@ msgstr "Frame"
 #: lazarusidestrconsts.lisfrbackwardsearch
 msgid "&Backward search"
 msgstr "&Öncekini ara"
-
-#: lazarusidestrconsts.lisfreeingbufferlines
-#, object-pascal-format
-msgid "freeing buffer lines: %s"
-msgstr "arabellek satırlarını boşaltma: %s"
 
 #: lazarusidestrconsts.lisfreepascalcompilermessages
 msgid "Free Pascal Compiler messages"
@@ -10645,10 +10511,6 @@ msgstr "İpucu: Koşullarda varsayılan bir değer tanımlanabilir."
 msgid "A hint at property's name shows its description."
 msgstr "Property adına verilen bir ipucu onun açıklamasını göstermektedir."
 
-#: lazarusidestrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
-msgid "Hint: Check if two packages contain a unit with the same name."
-msgstr "İpucu: İki paketin aynı ada sahip bir birimi olup olmadığını kontrol edin."
-
 #: lazarusidestrconsts.lishintclickonshowoptionstofindoutwhereinheritedpaths
 msgid "Hint: Click on \"Show Options\" to find out where inherited paths are coming from."
 msgstr "İpucu: inherited den Miras alınan yolların nereden geldiğini öğrenmek için \"Seçenekleri Göster\" i tıklayın."
@@ -10878,10 +10740,6 @@ msgstr "Yalnızca oturum bilgileri değiştiyse, kaydetme hakkında bilgi isteyi
 msgid "If you want to use two different Lazarus versions you must start the second Lazarus with the command line parameter primary-config-path or pcp.%sFor example:"
 msgstr "İki farklı Lazarus sürümü kullanmak istiyorsanız, ikinci Lazarus'a birincil-config-path veya pcp.%s komut satırı parametresi ile başlatmalısınız. Örneğin:"
 
-#: lazarusidestrconsts.lisignoreall
-msgid "Ignore all"
-msgstr "Hepsini Yoksay"
-
 #: lazarusidestrconsts.lisignoreuseasancestor
 #, object-pascal-format
 msgid "Ignore, use %s as ancestor"
@@ -10950,11 +10808,6 @@ msgstr "Yolları ekle"
 #: lazarusidestrconsts.lisincluderecursive
 msgid "Include, recursive"
 msgstr "Dahil et, tekrarlı"
-
-#: lazarusidestrconsts.lisincompatibleppu
-#, object-pascal-format
-msgid ", incompatible ppu=%s"
-msgstr ", Uyumsuz ppu = %s"
 
 #: lazarusidestrconsts.lisincorrectconfigurationdirectoryfound
 msgid "Incorrect configuration directory found"
@@ -11218,16 +11071,6 @@ msgstr "Geçersiz filtre"
 msgid "Invalid line, column in message%s%s"
 msgstr "Geçersiz satır, ileti %s %s sütundaki sütun"
 
-#: lazarusidestrconsts.lisinvalidmacrosin
-#, object-pascal-format
-msgid "Invalid macros in \"%s\""
-msgstr "\"%s\" daki geçersiz makrolar"
-
-#: lazarusidestrconsts.lisinvalidmacrosinexternaltool
-#, object-pascal-format
-msgid "Invalid macros \"%s\" in external tool \"%s\""
-msgstr "Harici araç \"%s\" daki \"%s\" geçersiz makrolar"
-
 #: lazarusidestrconsts.lisinvalidmacrothemacromustbeapascalidentifie
 #, object-pascal-format
 msgid "Invalid macro \"%s\". The macro name must be a Pascal identifier."
@@ -11276,11 +11119,6 @@ msgstr "Geçersiz yayınlama Dizini"
 msgid "Invalid selection"
 msgstr "Geçersiz seçim"
 
-#: lazarusidestrconsts.lisinvalidversionin
-#, object-pascal-format
-msgid "invalid version in %s"
-msgstr "%s sürümü geçersiz"
-
 #: lazarusidestrconsts.lisisalreadypartoftheproject
 #, object-pascal-format
 msgid "%s is already part of the Project."
@@ -11295,10 +11133,6 @@ msgstr "\"%s\" geçersiz bir proje adı %sLütfen başka birini seçin (ör. Pro
 #, object-pascal-format
 msgid "%s is a %s.%sThis circular dependency is not allowed."
 msgstr "%s bir %s.%sBu döngüsel bağımlılığa izin verilmedi."
-
-#: lazarusidestrconsts.lisisddirectorynotfound
-msgid "directory not found"
-msgstr "dizin bulunamadı"
 
 #: lazarusidestrconsts.lisissues
 msgid "Issues"
@@ -11801,10 +11635,6 @@ msgstr "İnşaa öncesi onaylayın"
 msgid "Confirm deletion"
 msgstr "Silmeyi onayla"
 
-#: lazarusidestrconsts.lislazbuilddebugide
-msgid "Debug IDE"
-msgstr "IDE hata ayıklama"
-
 #: lazarusidestrconsts.lislazbuilddefines
 #, fuzzy
 #| msgid "Defines"
@@ -11822,11 +11652,6 @@ msgstr "Tanımları Düzenle"
 #: lazarusidestrconsts.lislazbuildeditlistofdefineswhichcanbeusedbyanyprofile
 msgid "Edit list of defines which can be used by any profile"
 msgstr "Herhangi bir profil tarafından kullanılabilecek tanımların listesini düzenleyin"
-
-#: lazarusidestrconsts.lislazbuilderrorwritingfile
-msgctxt "lazarusidestrconsts.lislazbuilderrorwritingfile"
-msgid "Error writing file"
-msgstr "Dosya yazarken hata oluştu"
 
 #: lazarusidestrconsts.lislazbuildisnoninteractiveabortingnow
 #, object-pascal-format
@@ -11852,14 +11677,6 @@ msgstr "Yeni Profil Ekle"
 #: lazarusidestrconsts.lislazbuildnewprofinfo
 msgid "Current build options will be associated with:"
 msgstr "Mevcut derleme seçenekleri şunlarla ilişkilendirilecektir:"
-
-#: lazarusidestrconsts.lislazbuildnormalide
-msgid "Normal IDE"
-msgstr "Normal IDE"
-
-#: lazarusidestrconsts.lislazbuildoptimizedide
-msgid "Optimized IDE"
-msgstr "İyileştirilmiş IDE"
 
 #: lazarusidestrconsts.lislazbuildoptions
 #, fuzzy
@@ -11923,11 +11740,6 @@ msgstr "Hedef klasör:"
 msgid "Target OS:"
 msgstr "Hedef İşletim Sistemi:"
 
-#: lazarusidestrconsts.lislazbuildunabletowritefile
-#, object-pascal-format
-msgid "Unable to write file \"%s\":%s"
-msgstr "Dosya \"%s\" yazamadı: %s"
-
 #: lazarusidestrconsts.lislazbuildupdaterevinc
 msgid "Update revision.inc"
 msgstr "Güncelle revizyon.inc"
@@ -11936,9 +11748,9 @@ msgstr "Güncelle revizyon.inc"
 msgid "Update revision info in \"About Lazarus\" dialog"
 msgstr "\"Lazarus Hakkında\" iletişim kutusundaki düzeltme bilgisini güncelle"
 
-#: lazarusidestrconsts.lislazcleanupbuildall
-msgid "Clean Up + Build all"
-msgstr "Temizle + Hepsini kur"
+#: lazarusidestrconsts.lislazpkg
+msgid "Package distributed with Lazarus"
+msgstr ""
 
 #: lazarusidestrconsts.lisldaddlinktoinherited
 msgid "Add link to inherited"
@@ -11997,6 +11809,10 @@ msgstr "Sol taraf"
 #: lazarusidestrconsts.lisleftspaceequally
 msgid "Left space equally"
 msgstr "Sol boşluk eşit"
+
+#: lazarusidestrconsts.lislegend
+msgid "Legend"
+msgstr ""
 
 #: lazarusidestrconsts.lisless
 msgid "Less"
@@ -12157,10 +11973,6 @@ msgctxt "lazarusidestrconsts.lismakecurrent"
 msgid "Current"
 msgstr "Geçerli"
 
-#: lazarusidestrconsts.lismakenotfound
-msgid "Make not found"
-msgstr "Make Bulunamadı"
-
 #: lazarusidestrconsts.lismakeresourcestring
 msgid "Make ResourceString"
 msgstr "Make ResourceString"
@@ -12230,10 +12042,6 @@ msgstr "Kaynaktaki string sabiti"
 #: lazarusidestrconsts.lismakeresstrstringswithsamevalue
 msgid "Strings with same value:"
 msgstr "Aynı değere sahip stringler:"
-
-#: lazarusidestrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
-msgid "Make sure all ppu files of a package are in its output directory."
-msgstr "Bir paketin tüm ppu dosyalarının çıkış dizininde olduğundan emin olun."
 
 #: lazarusidestrconsts.lismanagesourceeditors
 msgid "Manage Source Editors ..."
@@ -13664,19 +13472,9 @@ msgstr "Mesajlar Penceresi"
 msgid "Method class not found"
 msgstr "Yöntem sınıfı bulunamadı"
 
-#: lazarusidestrconsts.lismissingdirectory
-#, object-pascal-format
-msgid "missing directory \"%s\""
-msgstr "eksik dizin \"%s\""
-
 #: lazarusidestrconsts.lismissingevents
 msgid "Missing Events"
 msgstr "Eksik Etkinlikler"
-
-#: lazarusidestrconsts.lismissingexecutable
-#, object-pascal-format
-msgid "missing executable \"%s\""
-msgstr "eksik çalıştırılabilir \"%s\""
 
 #: lazarusidestrconsts.lismissingidentifiers
 msgid "Missing identifiers"
@@ -14056,10 +13854,6 @@ msgstr "Mesaj renkleri"
 msgid "Multiple directories are separated with semicolons"
 msgstr "Birden çok dizin noktalı virgül ile ayrılır"
 
-#: lazarusidestrconsts.lismultiplepack
-msgid ", multiple packages: "
-msgstr ", Birden çok paket: "
-
 #: lazarusidestrconsts.lismvsavemessagestofiletxt
 msgid "Save messages to file (*.txt)"
 msgstr "Mesajları dosyaya kaydet (*.txt)"
@@ -14292,14 +14086,6 @@ msgctxt "lazarusidestrconsts.lisnotebooktabpostop"
 msgid "Top"
 msgstr "Üst"
 
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
-msgid "NOTE: Could not create Define Template for Free Pascal Sources"
-msgstr "NOT: Free Pascal Kaynakları için Şablon Tanımlama Oluşturulamadı"
-
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
-msgid "NOTE: Could not create Define Template for Lazarus Sources"
-msgstr "NOT: Lazarus Kaynakları için Şablon Tanımlama Oluşturulamadı"
-
 #: lazarusidestrconsts.lisnotemplateselected
 msgid "no template selected"
 msgstr "şablon seçilmedi"
@@ -14348,15 +14134,6 @@ msgstr "nesne yolu"
 #: lazarusidestrconsts.lisofeswitchtoobjectinspectorfavoritestab
 msgid "Switch to Object Inspector Favorites tab"
 msgstr "Nesne Denetleyicisi Sık Kullanılanları sekmesine geç"
-
-#: lazarusidestrconsts.lisofpackage
-#, object-pascal-format
-msgid " of package %s"
-msgstr " %s paketinin"
-
-#: lazarusidestrconsts.lisoftheprojectinspector
-msgid " of the Project Inspector"
-msgstr " Proje denetleyicisinin"
 
 #: lazarusidestrconsts.lisoifaddtofavoriteproperties
 msgid "Add to favorite properties"
@@ -14663,6 +14440,11 @@ msgstr "Proje alt hedefini geçersiz kılın."
 msgid "Override the project widgetset. For example: %s. Default: %s."
 msgstr ""
 
+#: lazarusidestrconsts.lisoverwritedesignerchangesanyway
+#, object-pascal-format
+msgid "Unsaved designer changes for file \"%s\" will be lost. Overwrite anyway?"
+msgstr ""
+
 #: lazarusidestrconsts.lisownerisalreadyusedbytreadertwriterpleasechooseanot
 msgid "'Owner' is already used by TReader/TWriter. Please choose another name."
 msgstr "'Sahibi' zaten TReader / TWriter tarafından kullanılıyor, lütfen başka bir ad seçin."
@@ -14675,11 +14457,6 @@ msgstr "Paket"
 #, object-pascal-format
 msgid "package %s"
 msgstr "paket %s"
-
-#: lazarusidestrconsts.lispackage3
-#, object-pascal-format
-msgid ", package %s"
-msgstr ", paket %s"
 
 #: lazarusidestrconsts.lispackageinfo
 msgid "Package info"
@@ -14697,10 +14474,6 @@ msgstr "Paket adı ile başlar ..."
 #: lazarusidestrconsts.lispackagenamecontains
 msgid "Package name contains ..."
 msgstr "Paket adı içeriyor ..."
-
-#: lazarusidestrconsts.lispackageneedsanoutputdirectory
-msgid "Package needs an output directory."
-msgstr "Paket bir çıkış dizinine ihtiyaç duyar."
 
 #: lazarusidestrconsts.lispackageneedsinstallation
 msgid "Package needs installation"
@@ -14750,11 +14523,6 @@ msgstr "Panik"
 #: lazarusidestrconsts.lisparsed
 msgid ", parsed "
 msgstr ", ayrıştırılmış "
-
-#: lazarusidestrconsts.lisparser
-#, object-pascal-format
-msgid "parser \"%s\": %s"
-msgstr "ayrıştırıcı \"%s\": %s"
 
 #: lazarusidestrconsts.lisparsers
 msgid "Parsers:"
@@ -15755,6 +15523,10 @@ msgstr "yeni"
 msgid "remove"
 msgstr "kaldırılacak"
 
+#: lazarusidestrconsts.lispkgoverlayinfo
+msgid "Additional information is indicated by the following overlays:"
+msgstr ""
+
 #: lazarusidestrconsts.lispkgselectapackage
 msgid "Select a package"
 msgstr "Bir paket seçin"
@@ -15771,6 +15543,14 @@ msgstr "Proje, aşağıdaki paketlerin çıktı dizinini geçersiz kılar.%sBkz 
 #: lazarusidestrconsts.lispkgthisfileisnotinanyloadedpackage
 msgid "This file is not in any loaded package."
 msgstr "Bu dosya yüklenen hiçbir pakette bulunmamaktadır."
+
+#: lazarusidestrconsts.lispkgtobeinstalled
+msgid "Package will be installed with next IDE rebuild"
+msgstr ""
+
+#: lazarusidestrconsts.lispkgtobeuninstalled
+msgid "Package will be uninstalled with next IDE rebuild (unless needed by an installed package)"
+msgstr ""
 
 #: lazarusidestrconsts.lispkgunabletoreadpackagefileerror
 #, object-pascal-format
@@ -15912,16 +15692,6 @@ msgstr "Konum"
 #, object-pascal-format
 msgid "%s (position outside of source)"
 msgstr "%s  (kaynak dışındaki konum)"
-
-#: lazarusidestrconsts.lisppuinwrongdirectory
-#, object-pascal-format
-msgid "ppu in wrong directory=%s."
-msgstr "ppu yanlış dizinde = %s."
-
-#: lazarusidestrconsts.lisppunotfoundcheckyourfpccfg
-#, object-pascal-format
-msgid "%s.ppu not found. Check your fpc.cfg."
-msgstr "%s .ppu bulunamadı. Fpc.cfg dosyanızı kontrol edin."
 
 #: lazarusidestrconsts.lisprecedingword
 msgid "Preceding word"
@@ -16470,10 +16240,6 @@ msgstr "Yeniden Adlandır ..."
 #: lazarusidestrconsts.lisrenamefile
 msgid "Rename file?"
 msgstr "Dosyayı yeniden adlandır?"
-
-#: lazarusidestrconsts.lisrenamefilefailed
-msgid "Rename file failed"
-msgstr "Dosya yeniden adlandırılamadı"
 
 #: lazarusidestrconsts.lisrenameshowresult
 msgid "Show list of renamed Identifiers"
@@ -17443,10 +17209,6 @@ msgstr "Alt Prosedür"
 msgid "Sub Procedure on same level"
 msgstr "Aynı seviyedeki Alt Prosedür"
 
-#: lazarusidestrconsts.lissuccess
-msgid "Success"
-msgstr "Başarılı"
-
 #: lazarusidestrconsts.lissuccessfullyexported
 #, object-pascal-format
 msgid "Successfully exported to \"%s\"."
@@ -17509,10 +17271,6 @@ msgstr "Bileşen adını sorduktan sonra Favoriler sekmesine geçin."
 #: lazarusidestrconsts.lissyntaxmode
 msgid "Syntax mode"
 msgstr "Sözdizimi modu"
-
-#: lazarusidestrconsts.lissystemppunotfoundcheckyourfpccfg
-msgid "system.ppu not found. Check your fpc.cfg."
-msgstr "system.ppu bulunamadı. Fpc.cfg dosyanızı kontrol edin."
 
 #: lazarusidestrconsts.listab
 msgid "Tab"
@@ -17908,11 +17666,6 @@ msgstr "\"%s\" paketi tarafından kullanılıyor"
 msgid "The path of \"make\" is not correct: \"%s\""
 msgstr "\"make\" yolu doğru değil: \"%s\""
 
-#: lazarusidestrconsts.listheprogrammakewasnotfoundthistoolisneededtobuildla
-#, object-pascal-format
-msgid "The program \"make\" was not found.%sThis tool is needed to build Lazarus."
-msgstr "\"make\" programı bulunamadı.%sBu araç Lazarus'u oluşturmak için gereklidir."
-
 #: lazarusidestrconsts.listheprojectcompileroptionsandthedirectivesinthemain
 msgid "The project compiler options and the directives in the main source differ. For the new unit the mode and string type of the project options are used:"
 msgstr "Proje derleyici seçenekleri ve ana kaynaktaki direktifler farklıdır. Yeni birim için proje seçeneklerinin modu ve string tipi kullanılır:"
@@ -17971,11 +17724,6 @@ msgstr "Proje oluşturulmadan önce kaydedilmelidir%sIDE seçeneklerinde Test Di
 msgid "The project uses FPC resources which require at least FPC 2.4"
 msgstr "Proje, en az FPC 2.4 gerektiren FPC kaynaklarını kullanmaktadır"
 
-#: lazarusidestrconsts.listheprojectusestargetosandcputhesystemppuforthistar
-#, object-pascal-format
-msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
-msgstr "Proje hedef OS=%s ve CPU=%s kullanıyor.%sBu hedef için system.ppu FPC ikili dizinlerinde bulunamadı.%sBu hedef için fpc'nin doğru yüklendiğinden ve fpc.cfg'nin doğru dizinleri içerdiğinden emin olun."
-
 #: lazarusidestrconsts.listheprojectwritesthedebugsymbolstoanexternalfilethe
 #, object-pascal-format
 msgid "The project writes the debug symbols to an external file. The \"%s\" supports only symbols within the executable."
@@ -17995,11 +17743,6 @@ msgstr "%s Bu ileti için %s üzerinde ek notlar var"
 #, object-pascal-format
 msgid "There are other files in the directory with the same name,%swhich only differ in case:%s%s%sDelete them?"
 msgstr "Dizinde aynı ada sahip başka dosyalar var, %s yalnızca farklı durumda: %s %s %s Öğe silinsin mi?"
-
-#: lazarusidestrconsts.listhereisafilewiththesamenameandasimilarextension
-#, object-pascal-format
-msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
-msgstr "%s diskinde aynı adı ve benzer bir uzantısı olan bir dosya var. Dosya:%s%s Belirsiz Dosya:%s%s Belirsiz dosyayı sil?"
 
 #: lazarusidestrconsts.listhereisalreadyabuildmodewiththisname
 msgid "There is already a build mode with this name."
@@ -18058,16 +17801,6 @@ msgstr "Zaten \"%s\" adında bir birim var. Pascal tanımlayıcıları benzersiz
 #, object-pascal-format
 msgid "There is a unit with the name \"%s\" in the project.%sPlease choose a different name"
 msgstr "Projede \"%s\" adında bir birim var.%sLütfen farklı bir ad seçin"
-
-#: lazarusidestrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
-#, object-pascal-format
-msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
-msgstr "%s dizininde fpc.exe dosyası yok. Genellikle make çalıştırılabilir dosyası FPC derleyicisi ile birlikte yüklenir."
-
-#: lazarusidestrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
-#, object-pascal-format
-msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
-msgstr "Proje seçeneklerinde yapılandırılmış bir Free Pascal Derleyicisi (örn. fpc%0:s veya ppc<cpu>%0:s) yok. CodeTools düzgün çalışmayacaktır.%1:s%1:sHata mesajı:%1:s%2:s"
 
 #: lazarusidestrconsts.listheremustbeatleastonebuildmode
 msgid "There must be at least one build mode."
@@ -18143,11 +17876,6 @@ msgstr "Birim \"%s\" zaten var."
 msgid "The unit belongs to package %s."
 msgstr "Birim %s paketine aittir."
 
-#: lazarusidestrconsts.listheunitexiststwiceintheunitpathofthe
-#, object-pascal-format
-msgid "The unit %s exists twice in the unit path of the %s:"
-msgstr "%s  birimi %s birim yolunda iki kez var:"
-
 #: lazarusidestrconsts.listheunithasthisname
 msgid "The unit has this name"
 msgstr "Birimin adı şu şekildedir"
@@ -18212,11 +17940,6 @@ msgstr "Bu projenin ana kaynak dosyası yok"
 msgid "This project has only the default build mode."
 msgstr "Bu proje yalnızca varsayılan derleme moduna sahiptir."
 
-#: lazarusidestrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
-#, object-pascal-format
-msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
-msgstr "Lazarus'u oluşturmak için bu seçenekler kümesi bu kurulum tarafından desteklenmiyor.%s\"%s\" dizini yazılabilir değil.%sLazarus'u kurmanın diğer yolları için Lazarus web sitesine bakın."
-
 #: lazarusidestrconsts.listhisstatementcannotbeextractedpleaseselectsomecode
 #, object-pascal-format
 msgid "This statement can not be extracted.%sPlease select some code to extract a new procedure/method."
@@ -18256,11 +17979,6 @@ msgstr "Yol:"
 #: lazarusidestrconsts.listoolbarconfiguration
 msgid "Toolbar Configuration"
 msgstr "Araç Çubuğunu Yapılandır"
-
-#: lazarusidestrconsts.listoolhasnoexecutable
-#, object-pascal-format
-msgid "tool \"%s\" has no executable"
-msgstr "\"%s\" aracının yürütülebilir dosyası yok"
 
 #: lazarusidestrconsts.listoolheaderfailed
 msgid "Tool Header: Failed"
@@ -18597,11 +18315,6 @@ msgstr "Döngüsel bir bağımlılık oluşturacağı için %s bağımlılığı
 msgid "Unable to add %s to project because there is already a unit with the same name in the Project."
 msgstr "Projede zaten aynı isimde bir birim olduğu için %s projeye eklenemiyor."
 
-#: lazarusidestrconsts.lisunabletobackupfileto
-#, object-pascal-format
-msgid "Unable to backup file \"%s\" to \"%s\"!"
-msgstr "\"%s\" dosyası \"%s\" dosyasına yedeklenemiyor!"
-
 #: lazarusidestrconsts.lisunabletochangeclassofto
 #, object-pascal-format
 msgid "%s%sUnable to change class of %s to %s"
@@ -18654,16 +18367,6 @@ msgstr "Yeni bir dosya oluşturulamadı, çünkü zaten bu ada sahip bir klasör
 msgid "Unable to create temporary lfm buffer."
 msgstr "Geçici lfm tamponu oluşturulamıyor."
 
-#: lazarusidestrconsts.lisunabletodeleteambiguousfile
-#, object-pascal-format
-msgid "Unable to delete ambiguous file \"%s\""
-msgstr "Belirsiz dosya \"%s\" silinemiyor"
-
-#: lazarusidestrconsts.lisunabletoexecute
-#, object-pascal-format
-msgid "unable to execute: %s"
-msgstr "yürütemedi: %s"
-
 #: lazarusidestrconsts.lisunabletofindaresourcestringsectioninthisoranyofthe
 msgid "Unable to find a ResourceString section in this or any of the used units."
 msgstr "Bu veya kullanılan birimlerden herhangi birinde bir ResourceString bölümü bulunamıyor."
@@ -18710,11 +18413,6 @@ msgstr "Editör değişiklikleri alınamadı."
 msgid "Unable to get source for designer."
 msgstr "Tasarımcı için kaynak bulunamadı."
 
-#: lazarusidestrconsts.lisunabletoloadfile2
-#, object-pascal-format
-msgid "unable to load file %s: %s"
-msgstr "%s  dosyası yüklenemedi: %s"
-
 #: lazarusidestrconsts.lisunabletoloadpackage
 #, object-pascal-format
 msgid "Unable to load package \"%s\""
@@ -18744,15 +18442,6 @@ msgstr "Tasarımcı açılamıyor.%s%s sınıfı TForm veya TDataModule gibi tas
 msgid "Unable to read %s"
 msgstr "%s  okunamadı"
 
-#: lazarusidestrconsts.lisunabletoreadprocessexitstatus
-msgid "unable to read process ExitStatus"
-msgstr "süreç ExitStatus'u okuyamıyor"
-
-#: lazarusidestrconsts.lisunabletoremoveoldbackupfile
-#, object-pascal-format
-msgid "Unable to remove old backup file \"%s\"!"
-msgstr "Eski yedekleme dosyası \"%s\" kaldırılamıyor!"
-
 #: lazarusidestrconsts.lisunabletoremoveprojectscaledfromsource
 #, object-pascal-format
 msgid "Unable to remove project scaled from source.%s%s"
@@ -18762,11 +18451,6 @@ msgstr "Kaynaktan ölçeklendirilen proje kaldırılamıyor.%s%s"
 #, object-pascal-format
 msgid "Unable to remove project title from source.%s%s"
 msgstr "Proje başlığı kaynaktan kaldıramadı. %s%s"
-
-#: lazarusidestrconsts.lisunabletorenameambiguousfileto
-#, object-pascal-format
-msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
-msgstr "Belirsiz dosya \"%s\" %s dan \"%s\"\" olarak yeniden adlandıramıyor"
 
 #: lazarusidestrconsts.lisunabletorenameforminsource
 msgid "Unable to rename form in source."
@@ -18925,14 +18609,6 @@ msgstr "Birimler %s dosyasında bulunamadı"
 msgid "Unused units of %s"
 msgstr "%s kullanılmayan birimler"
 
-#: lazarusidestrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
-msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
-msgstr "Alışılmadık derleyici dosya adı Genellikle fpc, ppc veya ppcross ile başlar."
-
-#: lazarusidestrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
-msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
-msgstr "Olağandışı pas2js derleyici dosya adı. Genellikle pas2js ile başlar."
-
 #: lazarusidestrconsts.lisup
 msgid "Up"
 msgstr "Yukarı"
@@ -19007,11 +18683,6 @@ msgstr "Boolean değerleri için CheckBox kullanın"
 #: lazarusidestrconsts.lisusecommentsincustomoptions
 msgid "Use comments in custom options"
 msgstr "Özel seçeneklerdeki yorumları kullanın"
-
-#: lazarusidestrconsts.lisusedby
-#, object-pascal-format
-msgid " used by %s"
-msgstr " %s tarafından kullanılıyor"
 
 #: lazarusidestrconsts.lisusedesigntimepackages
 msgid "Use design time packages"
@@ -19188,6 +18859,14 @@ msgstr "Bir birim yeniden adlandırıldığında, referansları güncelleyin"
 msgid "When enabled the current options are saved to the template which is used when creating new projects"
 msgstr "Etkinleştirildiğinde, mevcut seçenekler yeni proje oluştururken kullanılan şablona kaydedilir"
 
+#: lazarusidestrconsts.liswhenopeningasymlinkfileopenthetargetfilethesymlink
+msgid "When opening a symlink file, open the target file, the symlink file, or ask"
+msgstr ""
+
+#: lazarusidestrconsts.liswhenopeningsymlink
+msgid "When opening a Symlink"
+msgstr ""
+
 #: lazarusidestrconsts.liswhenthereisonlyonepossiblecompletionitemuseitimmed
 msgid "When there is only one possible completion item use it immediately, without showing the completion box"
 msgstr "Yalnızca bir olası tamamlama öğesi olduğunda, tamamlama kutusunu göstermeden hemen kullanın"
@@ -19263,11 +18942,6 @@ msgstr "Proje bilgi dosyası yazılamadı."
 #: lazarusidestrconsts.liswritewhatpackagefilesares
 msgid "Write what package files are searched and found."
 msgstr "Hangi paket dosyalarının arandığını ve bulunduğunu yazın."
-
-#: lazarusidestrconsts.liswrongversionin
-#, object-pascal-format
-msgid "wrong version in %s: %s"
-msgstr "%s  içindeki yanlış sürüm: %s"
 
 #: lazarusidestrconsts.lisyoucandisablethisforindividualformsviathepackageed
 msgid "You can disable this for individual forms via the package editor"

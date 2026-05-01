@@ -9,10 +9,59 @@ msgstr ""
 msgid "FPC message file"
 msgstr "„FPC“ pranešimo failas"
 
+#: ideconfstrconsts.dlggroupenvironment
+msgid "Environment"
+msgstr "Aplinka"
+
+#: ideconfstrconsts.lisaborted
+msgid "Aborted"
+msgstr "Nutraukta"
+
 #: ideconfstrconsts.lisafilealreadyexistsreplaceit
 #, object-pascal-format
 msgid "A file \"%s\" already exists.%sReplace it?"
 msgstr "Failas „%s“ jau egzistuoja.%sPerrašyti?"
+
+#: ideconfstrconsts.lisambiguousfilefound
+msgid "Ambiguous file found"
+msgstr "Rastas neaiškus failas"
+
+#: ideconfstrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
+#, object-pascal-format
+msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
+msgstr "Rastas neaiškus failas: „%s“%sŠis failas gali būti supainiotas su „%s“%sIštrinti neaiškųjį failą?"
+
+#: ideconfstrconsts.lisbackupfilefailed
+msgid "Backup file failed"
+msgstr "Nepavyko padaryti failo atsarginę kopiją"
+
+#: ideconfstrconsts.lisbuildide
+msgid "Build IDE"
+msgstr "Daryti IKA"
+
+#: ideconfstrconsts.lisbuildinglazarusfailed
+msgid "Building Lazarus failed"
+msgstr "Lazarus darymas nepavyko"
+
+#: ideconfstrconsts.liscannotexecute
+#, object-pascal-format
+msgid "cannot execute \"%s\""
+msgstr "nepavyksta paleisti „%s“"
+
+#: ideconfstrconsts.liscannotfind
+#, object-pascal-format
+msgid "Cannot find %s"
+msgstr "Nepavyko rasti „%s“"
+
+#: ideconfstrconsts.liscannotfindexecutable
+#, object-pascal-format
+msgid "cannot find executable \"%s\""
+msgstr "nepavyko rasti vykdomojo failo „%s“"
+
+#: ideconfstrconsts.liscantfindavalidppu
+#, object-pascal-format
+msgid "Can't find a valid %s.ppu"
+msgstr "Nepavyko rasti tinkamo „%s.ppu“"
 
 #: ideconfstrconsts.liscaptionofactivebuildmode
 msgid "Caption of active build mode"
@@ -21,6 +70,30 @@ msgstr ""
 #: ideconfstrconsts.lisccoerrorcaption
 msgid "Error"
 msgstr "Klaida"
+
+#: ideconfstrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
+#, object-pascal-format
+msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
+msgstr ". Patikrinit ar paketas „%s“ kuria „%s.ppu“, ar niekas netrina šio failo, du paketai neturi prieigos prie modulio pirminio kodo."
+
+#: ideconfstrconsts.lischeckifpackageisinthedependencies
+#, object-pascal-format
+msgid ". Check if package %s is in the dependencies"
+msgstr ". Patikrinkit ar paketas „%s“ yra priklausomybių sąraše"
+
+#: ideconfstrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
+#, object-pascal-format
+msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
+msgstr ". Patikrinkit paketo „%s“ paieškos kelią, bandykite išvalyti ir daryti iš naujo, patikrinkite „uses“ sekcijas „implementation“ skyriuje."
+
+#: ideconfstrconsts.liscleanlazarussource
+msgid "Clean Lazarus Source"
+msgstr "Apvalyti Lazarus aplankus"
+
+#: ideconfstrconsts.liscleanuppackage
+#, object-pascal-format
+msgid "Clean up package \"%s\"."
+msgstr "Apvalyti paketą „%s“."
 
 #: ideconfstrconsts.liscodetoolsdefswriteerror
 msgid "Write error"
@@ -33,6 +106,16 @@ msgstr "Programos komandinės eilutės parametrai"
 #: ideconfstrconsts.liscompileproject
 msgid "Compile Project"
 msgstr "Kompiliuoti projektą"
+
+#: ideconfstrconsts.liscompilercfgismissing
+#, object-pascal-format
+msgid "%s is missing."
+msgstr ""
+
+#: ideconfstrconsts.liscompilerdoesnotsupporttarget
+#, object-pascal-format
+msgid "Compiler \"%s\" does not support target %s-%s"
+msgstr "„%s“ kompiliatorius nepalaiko paskirties %s-%s"
 
 #: ideconfstrconsts.liscompilererrorinvalidcompiler
 #, object-pascal-format
@@ -48,6 +131,10 @@ msgstr "Kompiliatoriaus failo pavadinimas"
 #| msgid "Hint: you can set the compiler path in Tools -> Options-> Files -> Compiler Path"
 msgid "Hint: you can set the compiler executable in Tools -> Options-> Files -> Compiler executable"
 msgstr "Užuomina: kompiliatoriaus programą galite nurodyti „Aplinka -> Parinktys -> Failai -> Kompiliatoriaus programa“."
+
+#: ideconfstrconsts.liscompilewithvdformoredetailscheckforduplicates
+msgid "Compile with -vd for more details. Check for duplicates."
+msgstr "Kompiliuokite naudodami raktą „-vd“, tuo būdų sužinosite daugiau informacijos. Patikrinkite ar nėra dublikatų."
 
 #: ideconfstrconsts.liscomponentnameisapascalkeyword
 #, object-pascal-format
@@ -70,9 +157,18 @@ msgstr "Lazarus nustatymų aplankas"
 msgid ", CPU: %s"
 msgstr ", procesorius: %s"
 
+#: ideconfstrconsts.lisdeleteambiguousfile
+msgid "Delete ambiguous file?"
+msgstr "Ištrinti neaiškųjį failą?"
+
 #: ideconfstrconsts.lisdeletefilefailed
 msgid "Delete file failed"
 msgstr "Nepavyko ištrinti failą"
+
+#: ideconfstrconsts.lisdirectorynotfound2
+#, object-pascal-format
+msgid "directory %s not found"
+msgstr "nepavyko rasti aplanko „%s“"
 
 #: ideconfstrconsts.lisdirectorynotwritable
 msgid "Directory not writable"
@@ -122,6 +218,11 @@ msgstr ""
 msgid "use LineInfo unit"
 msgstr ""
 
+#: ideconfstrconsts.lisenableflaguseunitofunitinpackage
+#, object-pascal-format, fuzzy, badformat
+msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
+msgstr ". Įgalinkit paketo „%1:s“ modulio „%0:s“ žymę „Naudoti modulį“"
+
 #: ideconfstrconsts.lisendlessloopinmacros
 msgid "Endless loop in macros"
 msgstr ""
@@ -134,15 +235,42 @@ msgstr "Aplinkos kintamasis, pavadinimas – tai jo parametras"
 msgid "Directory not found"
 msgstr "Aplankas nerastas"
 
+#: ideconfstrconsts.liserrordeletingfile
+msgid "Error deleting file"
+msgstr "Nepavyko ištrinti failą"
+
 #: ideconfstrconsts.liserrorloadingfrom
 #, object-pascal-format
 msgid "Error loading %s from%s%s%s%s"
 msgstr "Įvyko klaida %s įkeliant iš %s%s%s%s"
 
+#: ideconfstrconsts.liserrorrenamingfile
+msgid "Error renaming file"
+msgstr "Nepavyko pervadinti failą"
+
 #: ideconfstrconsts.liserrorsavingto
 #, object-pascal-format
 msgid "Error saving %s to%s%s%s%s"
 msgstr "Įvyko klaida %s rašant į%s%s%s%s"
+
+#: ideconfstrconsts.lisexecutableisadirectory
+#, object-pascal-format
+msgid "executable \"%s\" is a directory"
+msgstr "vykdomasis failas „%s“ yra aplankas"
+
+#: ideconfstrconsts.lisexecutablelacksthepermissiontorun
+#, object-pascal-format
+msgid "executable \"%s\" lacks the permission to run"
+msgstr "nėra leidimo paleisti vykdomąjį failą „%s“"
+
+#: ideconfstrconsts.lisexitcode
+#, object-pascal-format
+msgid "Exit code %s"
+msgstr "Baigimo kodas „%s“"
+
+#: ideconfstrconsts.lisfailedtoresolvemacros
+msgid "failed to resolve macros"
+msgstr "nepavyko nustatyti makrokomandų"
 
 #: ideconfstrconsts.lisfiledoesnotlooklikeatextfileopenitanyway
 #, object-pascal-format
@@ -153,6 +281,14 @@ msgstr "Nepanašu kad failas „%s“%s yra teksto failas.%sVis tiek jį atverti
 msgid "File extension of programs"
 msgstr "Programų failų plėtinys"
 
+#: ideconfstrconsts.lisfileisdirectory
+msgid "File is directory"
+msgstr "Failas yra aplankas"
+
+#: ideconfstrconsts.lisfileisnotanexecutable
+msgid "File is not an executable"
+msgstr "Failas nėra vykdomasis"
+
 #: ideconfstrconsts.lisfileisnotwritable
 msgid "File is not writable"
 msgstr "Failas tik skaitymui"
@@ -161,9 +297,27 @@ msgstr "Failas tik skaitymui"
 msgid "File is symlink"
 msgstr "Failas yra simbolinė nuoroda"
 
+#: ideconfstrconsts.lisfilenotfound
+msgid "File not found"
+msgstr "Failas nerastas"
+
+#: ideconfstrconsts.lisfilenotfound3
+#, object-pascal-format
+msgid "file %s not found"
+msgstr "failas „%s“ nerastas"
+
+#: ideconfstrconsts.lisfilenotfound4
+msgid "file not found"
+msgstr "failas nerastas"
+
 #: ideconfstrconsts.lisfilenottext
 msgid "File not text"
 msgstr "Ne teksto failas"
+
+#: ideconfstrconsts.lisfoundversionexpected
+#, object-pascal-format
+msgid "Found version %s, expected %s"
+msgstr "Rasta versija „%s“, tikėtasi „%s“"
 
 #: ideconfstrconsts.lisfpcfullversioneg20701
 msgid "FPC version as one number (e.g. 20701)"
@@ -192,9 +346,18 @@ msgstr ""
 msgid "Fppkg reports that the RTL is not installed."
 msgstr ""
 
+#: ideconfstrconsts.lisfreeingbufferlines
+#, object-pascal-format
+msgid "freeing buffer lines: %s"
+msgstr "valomos buferio eilutės: %s"
+
 #: ideconfstrconsts.lisfreepascalsourcedirectory
 msgid "Free Pascal source directory"
 msgstr "Free Pascal pirminio kodo aplankas"
+
+#: ideconfstrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
+msgid "Hint: Check if two packages contain a unit with the same name."
+msgstr "Užuomina: Tikrinti ar du paketai turi modulius tuo pačiu pavadinimu."
 
 #: ideconfstrconsts.lisidebuildoptions
 msgid "IDE build options"
@@ -203,6 +366,30 @@ msgstr "IKA darymo parinktys"
 #: ideconfstrconsts.lisignoreandcontinue
 msgid "Ignore and continue"
 msgstr "Nepaisyti ir tęsti"
+
+#: ideconfstrconsts.lisincompatibleppu
+#, object-pascal-format
+msgid ", incompatible ppu=%s"
+msgstr ", nesuderinamas ppu=%s"
+
+#: ideconfstrconsts.lisinvalidmacrosin
+#, object-pascal-format
+msgid "Invalid macros in \"%s\""
+msgstr "„%s“ turi klaidingą makrokomandą"
+
+#: ideconfstrconsts.lisinvalidmacrosinexternaltool
+#, object-pascal-format, fuzzy, badformat
+msgid "Invalid macros \"%s\" in external tool \"%s\""
+msgstr "Išorės įrankyje „%1:s“ yra klaidingų makrokomandų „%0:s“"
+
+#: ideconfstrconsts.lisinvalidversionin
+#, object-pascal-format
+msgid "invalid version in %s"
+msgstr "„%s“ nurodyta klaidinga laida"
+
+#: ideconfstrconsts.lisisddirectorynotfound
+msgid "directory not found"
+msgstr "aplankas nerastas"
 
 #: ideconfstrconsts.lislaunchingcmdline
 msgid "Launching target command line"
@@ -226,6 +413,31 @@ msgstr "Lazarus kalbos ID (t.y. en, de, lt, …)"
 msgid "Eleazar language name (e.g. english, deutsch)"
 msgstr "Lazarus kalbos pavadinimas (t.y. anglų, vokiečių, lietuvių, …)"
 
+#: ideconfstrconsts.lislazbuilddebugide
+msgid "Debug IDE"
+msgstr "Derinama IKA"
+
+#: ideconfstrconsts.lislazbuilderrorwritingfile
+msgid "Error writing file"
+msgstr "Klaida rašant į failą"
+
+#: ideconfstrconsts.lislazbuildnormalide
+msgid "Normal IDE"
+msgstr "Įprasta IKA"
+
+#: ideconfstrconsts.lislazbuildoptimizedide
+msgid "Optimized IDE"
+msgstr "Optimizuota IKA"
+
+#: ideconfstrconsts.lislazbuildunabletowritefile
+#, object-pascal-format
+msgid "Unable to write file \"%s\":%s"
+msgstr "Nepavyko rašyti į failą „%s“:%s"
+
+#: ideconfstrconsts.lislazcleanupbuildall
+msgid "Clean Up + Build all"
+msgstr "Išvalyti + Daryti viską"
+
 #: ideconfstrconsts.lislazver
 #, fuzzy
 #| msgid "Lazarus Version (e.g. 1.2.4)"
@@ -242,10 +454,32 @@ msgstr "LCL valdiklių tipas"
 msgid "Make Executable"
 msgstr "Daryti vykdomąjį failą"
 
+#: ideconfstrconsts.lismakenotfound
+msgid "Make not found"
+msgstr "Nerastas Make"
+
+#: ideconfstrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
+msgid "Make sure all ppu files of a package are in its output directory."
+msgstr "Pasirūpinkite, kad visi paketo „ppu“ failai būtų jo išvesties aplanke."
+
+#: ideconfstrconsts.lismissingdirectory
+#, object-pascal-format
+msgid "missing directory \"%s\""
+msgstr "trūkstamas aplankas „%s“"
+
+#: ideconfstrconsts.lismissingexecutable
+#, object-pascal-format
+msgid "missing executable \"%s\""
+msgstr "trūkstamas vykdomasis failas „%s“"
+
 #: ideconfstrconsts.lismode
 #, object-pascal-format
 msgid ", Mode: %s"
 msgstr ", Režimas: %s"
+
+#: ideconfstrconsts.lismultiplepack
+msgid ", multiple packages: "
+msgstr ", daugelis paketų:"
 
 #: ideconfstrconsts.lisnameofactivebuildmode
 msgid "Name of active build mode"
@@ -255,6 +489,14 @@ msgstr "Dabartinio darymo režimo pavadinimas"
 msgid "(new project)"
 msgstr "(naujas projektas)"
 
+#: ideconfstrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
+msgid "NOTE: Could not create Define Template for Free Pascal Sources"
+msgstr "Pastaba: nepavyko sukurti „Define“ šablono, skirto Free Pascal pirminiam kodui"
+
+#: ideconfstrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
+msgid "NOTE: Could not create Define Template for Lazarus Sources"
+msgstr "Pastaba: nepavyko sukurti „Define“ šablono, skirto Lazarus pirminiam kodui"
+
 #: ideconfstrconsts.lisnotimplemented
 msgid "Not implemented"
 msgstr "Neįgyvendinta"
@@ -263,6 +505,19 @@ msgstr "Neįgyvendinta"
 #, object-pascal-format
 msgid "Not implemented yet:%s%s"
 msgstr "Dar neįgyvendinta:%s%s"
+
+#: ideconfstrconsts.lisofpackage
+#, object-pascal-format
+msgid " of package %s"
+msgstr " paketo „%s“"
+
+#: ideconfstrconsts.lisoftheprojectinspector
+msgid " of the Project Inspector"
+msgstr " projekto inspektoriaus"
+
+#: ideconfstrconsts.lisok
+msgid "OK"
+msgstr ""
 
 #: ideconfstrconsts.lisopensymlink
 msgid "Open symlink"
@@ -289,6 +544,20 @@ msgstr "Perrašyti failą?"
 msgid "Overwrite file on disk"
 msgstr "Perrašyti failą diske"
 
+#: ideconfstrconsts.lispackage3
+#, object-pascal-format
+msgid ", package %s"
+msgstr ", paketas „%s“"
+
+#: ideconfstrconsts.lispackageneedsanoutputdirectory
+msgid "Package needs an output directory."
+msgstr "Paketui reikia išvesties aplanko."
+
+#: ideconfstrconsts.lisparser
+#, object-pascal-format
+msgid "parser \"%s\": %s"
+msgstr "analizatorius „%s“: %s"
+
 #: ideconfstrconsts.lispathoftheinstantfpccache
 msgid "path of the instantfpc cache"
 msgstr "kelias iki „instantfpc“ podėlio"
@@ -305,6 +574,16 @@ msgstr "Nepavyko sukurti aplanką"
 #, object-pascal-format
 msgid "Unable to delete file \"%s\"."
 msgstr "Nepavyko ištrinti failą „%s“."
+
+#: ideconfstrconsts.lisppuinwrongdirectory
+#, object-pascal-format
+msgid "ppu in wrong directory=%s."
+msgstr "„ppu“ ne tame aplanke „%s“."
+
+#: ideconfstrconsts.lisppunotfoundcheckyourfpccfg
+#, object-pascal-format
+msgid "%s.ppu not found. Check your fpc.cfg."
+msgstr "Nepavyko rasti „%s.ppu“. Patikrinkite failą „fpc.cfg“."
 
 #: ideconfstrconsts.lisprimaryconfigpath
 msgid "Primary config path"
@@ -354,6 +633,10 @@ msgstr "Skelbiamo projekto aplankas"
 msgid "Read Error"
 msgstr "Skaitymo klaida"
 
+#: ideconfstrconsts.lisrenamefilefailed
+msgid "Rename file failed"
+msgstr "Nepavyko pervadinti failą"
+
 #: ideconfstrconsts.lissecondaryconfigpath
 msgid "Secondary config path"
 msgstr "Antrasis sąrankos kelias"
@@ -374,6 +657,14 @@ msgstr "Pirminė OS"
 #: ideconfstrconsts.lissubtarget
 msgid "Subtarget"
 msgstr ""
+
+#: ideconfstrconsts.lissuccess
+msgid "Success"
+msgstr "Tvarka"
+
+#: ideconfstrconsts.lissystemppunotfoundcheckyourfpccfg
+msgid "system.ppu not found. Check your fpc.cfg."
+msgstr "Nerastas „system.ppu“. Patikrinkite ar geras „fpc.cfg“."
 
 #: ideconfstrconsts.listarget2
 #, object-pascal-format
@@ -415,6 +706,41 @@ msgstr "Aplanke „%s“ rašyti draudžiama."
 msgid "The file \"%s\" is a symlink.%sOpen \"%s\" instead?"
 msgstr "Failas „%s“ yra simbolinė nuoroda.%sAr vietoj jo atverti „%s“?"
 
+#: ideconfstrconsts.listheprogrammakewasnotfound
+#, object-pascal-format
+msgid "The program \"make\" was not found.%sIt is needed to build Lazarus."
+msgstr ""
+
+#: ideconfstrconsts.listheprojectusestargetosandcputhesystemppuforthistar
+#, object-pascal-format
+msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
+msgstr "Projekto paskirties operacinė sistema yra „%s“, procesorius – „%s“.%s„FPC“ dvejetainių failų aplankuose nepavyko rasti šiai paskirčiai skirto „system.ppu“ failo. %s Pasirūpinkite kad šios paskirties tipui būtų tinkamai įdiegtas „FPC“, bei faile „fpc.cfg“ būtų įrašyti tinkamų aplankų pavadinimai."
+
+#: ideconfstrconsts.listhereisafilewiththesamenameandasimilarextension
+#, object-pascal-format
+msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
+msgstr "Rastas kitas failas tokiu pat pavadinimu bei panašiu plėtiniu.%sFailas: %s%sNeaiškusis failas: %s%sPašalinti neaiškųjį failą?"
+
+#: ideconfstrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
+#, object-pascal-format
+msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
+msgstr "„%s“ aplanke nėra failo „fpc.exe“. Įprastai darymo vykdomasis failas būna įdiegiamas kartu su FPC kompiliatoriumi."
+
+#: ideconfstrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
+#, object-pascal-format
+msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
+msgstr ""
+
+#: ideconfstrconsts.listheunitexiststwiceintheunitpathofthe
+#, object-pascal-format
+msgid "The unit %s exists twice in the unit path of the %s:"
+msgstr "Modulis %s dubliuojasi %s modulių kelyje:"
+
+#: ideconfstrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
+#, object-pascal-format
+msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
+msgstr "Šis „Lazarus“ nepalaiko šių „Lazarus“ darymo parinkčių grupės.%sĮ aplanką „%s“ rašyti draudžiama.%sKitų būdų kaip įdiegti „Lazarus“ sužinosite „Lazarus“ tinklapyje."
+
 #: ideconfstrconsts.listmfunctionappendpathdelimiter
 msgid "Function: append path delimiter"
 msgstr "Funkcija: kelio gale pridėti kelio skirtuką"
@@ -447,6 +773,16 @@ msgstr "Funkcija: ištraukti tik kelią"
 #, object-pascal-format
 msgid "(unknown macro: %s)"
 msgstr "(nežinoma makrokomanda: %s)"
+
+#: ideconfstrconsts.listoolhasnoexecutable
+#, object-pascal-format
+msgid "tool \"%s\" has no executable"
+msgstr "įrankis „%s“ neturi vykdomojo failo"
+
+#: ideconfstrconsts.lisunabletobackupfileto
+#, object-pascal-format
+msgid "Unable to backup file \"%s\" to \"%s\"!"
+msgstr "Nepavyko padaryti failo „%s“ atsarginę kopiją į „%s“!"
 
 #: ideconfstrconsts.lisunabletocopyfile
 msgid "Unable to copy file"
@@ -481,6 +817,21 @@ msgstr "Nepavyko sukurti failą%s„%s“"
 msgid "Unable to create link \"%s\" with target \"%s\""
 msgstr "Nepavyko sukurti saito „%s“, kurio paskirtis „%s“"
 
+#: ideconfstrconsts.lisunabletodeleteambiguousfile
+#, object-pascal-format
+msgid "Unable to delete ambiguous file \"%s\""
+msgstr "Nepavyko ištrinti neaiškųjį failą „%s“"
+
+#: ideconfstrconsts.lisunabletoexecute
+#, object-pascal-format
+msgid "unable to execute: %s"
+msgstr "nepavyko įvykdyti: %s"
+
+#: ideconfstrconsts.lisunabletoloadfile2
+#, object-pascal-format
+msgid "unable to load file %s: %s"
+msgstr "nepavyko įkelti failo %s: %s"
+
 #: ideconfstrconsts.lisunabletoreadfile
 msgid "Unable to read file"
 msgstr "Nepavyko įkelti failą"
@@ -494,6 +845,20 @@ msgstr "Nepavyko skaityti iš failo „%s“!"
 #, object-pascal-format
 msgid "Unable to read file \"%s\"%sError: %s"
 msgstr "Nepavyko skaityti iš failo „%s“.%sKlaida: %s"
+
+#: ideconfstrconsts.lisunabletoreadprocessexitstatus
+msgid "unable to read process ExitStatus"
+msgstr "nepavyko skaityti proceso „ExitStatus“"
+
+#: ideconfstrconsts.lisunabletoremoveoldbackupfile
+#, object-pascal-format
+msgid "Unable to remove old backup file \"%s\"!"
+msgstr "Nepavyko ištrinti seną atsarginės kopijos failą „%s“!"
+
+#: ideconfstrconsts.lisunabletorenameambiguousfileto
+#, object-pascal-format
+msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
+msgstr "Nepavyko neaiškųjį failą „%s“%spervadinti į „%s“"
 
 #: ideconfstrconsts.lisunabletorenamefile
 msgid "Unable to rename file"
@@ -538,6 +903,19 @@ msgstr "Nepavyko rašyti į failą „%s“."
 msgid "Unable to write xml stream to %s%sError: %s"
 msgstr "Neina rašyti xml srauto į %s%sKlaida: %s"
 
+#: ideconfstrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
+msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
+msgstr "Neįprastas kompiliatoriaus failo pavadinimas. Įprastai jis prasideda „fpc“, „ppc“ ar „ppcross“."
+
+#: ideconfstrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
+msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
+msgstr ""
+
+#: ideconfstrconsts.lisusedby
+#, object-pascal-format
+msgid " used by %s"
+msgstr " naudoja „%s“"
+
 #: ideconfstrconsts.lisusershomedirectory
 msgid "User's home directory"
 msgstr "Naudotojo pradžios aplankas"
@@ -550,6 +928,11 @@ msgstr "Rašymo klaida"
 #, object-pascal-format
 msgid "Write error: %s%sFile: %s%s%s"
 msgstr "Klaida rašant: %s%sFailas: %s%s%s"
+
+#: ideconfstrconsts.liswrongversionin
+#, object-pascal-format
+msgid "wrong version in %s: %s"
+msgstr "„%s“ nurodyta klaidinga laida: %s"
 
 #: ideconfstrconsts.lisxmlerror
 msgid "XML Error"

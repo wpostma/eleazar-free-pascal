@@ -183,7 +183,10 @@ type
     function bits: PByte;
     function numBytes: LongWord;
     function bytesPerLine: Integer;
+    property Context: TGtk3DeviceContext read fContext;
+    property Data: PByte read FData;
     property Format: Tcairo_format_t read FFormat;
+    procedure UpdatePixbufFromSurface;
     property Handle: PGdkPixbuf read FHandle;
   end;
 
@@ -201,6 +204,42 @@ type
     destructor Destroy; override;
     property Handle:PGdkCursor read fHandle;
   end;
+
+  TCairoLastApplied = (claNone, claPen, claBrush, claFontColor);
+
+  PGtk3DCSavedState = ^TGtk3DCSavedState;
+  TGtk3DCSavedState = record
+    PenColor: TColor;
+    PenWidth: Integer;
+    PenStyle: TFPPenStyle;
+    PenMode: TPenMode;
+    PenCosmetic: Boolean;
+    PenEndCap: TPenEndCap;
+    PenJoinStyle: TPenJoinStyle;
+    PenIsExtPen: Boolean;
+    PenLogPen: TLogPen;
+    PenExtPenStyle: DWord;
+    PenExtPenBrush: TLogBrush;
+    PenDashes: array of DWord;
+    BrushColor: TColor;
+    BrushStyle: LongWord;
+    BrushLogBrush: TLogBrush;
+    FontObj: TGtk3Font;
+    BkColor: TColorRef;
+    BkMode: Integer;
+    LastApplied: TCairoLastApplied;
+    TextColor: TColorRef;
+    XorMode: Boolean;
+    XorROP: Integer;
+    MapMode: Integer;
+    WindowExt: TPoint;
+    ViewPortExt: TPoint;
+    ViewPortOrg: TPoint;
+    HasTransf: Boolean;
+  end;
+
+  //Shape selector for drawArcChordPie / drawArcChordPieAngle
+  TGtk3ArcShape = (asArc, asChord, asPie);
 
   { TGtk3DeviceContext }
 
@@ -230,12 +269,22 @@ type
     FCanvasScaleFactor: double;
     FXorMode: boolean;
     FXorROP: Integer;
+    FXorSnapshot: Pcairo_surface_t;
     //Accumulated clip region, mirrors what we set via SetClipRegion/ResetClip.
     //Needed because gdk_cairo_get_clip_rectangle returns only the bounding box,
     //causing ExcludeClipRect accumulation to lose intermediate holes.
     FClipRegion: Pcairo_region_t;
     //Per-save-level stack so cairo_save/cairo_restore keeps FClipRegion in sync.
     FClipStack: TFPList;
+    FLastApplied: TCairoLastApplied;
+    FSavedStateStack: TFPList;
+    FScratchPen: TGtk3Pen;
+    FScratchBrush: TGtk3Brush;
+    FMapMode: Integer;
+    FWindowExt: TPoint;
+    FViewPortExt: TPoint;
+    FViewPortOrg: TPoint;
+    FHasTransf: Boolean;
     function GetBkColor:TColorRef;
     function GetOffset: TPoint;
     function GetRasterOp: integer;
@@ -251,6 +300,7 @@ type
     function SX2(const x: double): Double;
     function SY2(const y: double): Double;
     procedure EnsureDefaultOperator;
+    procedure FlushPendingXor;
     procedure ApplyBrush;
     procedure ApplyFont;
     procedure ApplyPen;
@@ -279,12 +329,14 @@ type
     procedure CreateObjects;
     procedure DeleteObjects;
   public
+    procedure ApplyBitBltROP(SrcSurface: Pcairo_surface_t; const ADestRect, ASrcRect: TRect; Rop: DWORD);
     procedure drawPixel(x, y: Integer; AColor: TColor);
     function pcr: Pcairo_t;
     function getPixel(x, y: Integer): TColor;
     procedure drawRect(x1, y1, w, h: Integer; const AFill, ABorder: Boolean);
     procedure drawRoundRect(x, y, w, h, rx, ry: Integer);
     procedure drawText(x, y: Integer; AText: PChar; ALen: Integer; const ABgFilled: boolean);
+    procedure ApplyFontQualityToLayout(ALayout: PPangoLayout);
     procedure drawEllipse(x, y, w, h: Integer; AFill, ABorder: Boolean);
     procedure drawSurface(targetRect: PRect; Surface: Pcairo_surface_t; sourceRect: PRect;
       aPixBuf: PGdkPixBuf; mask: PGdkPixBuf; maskRect: PRect);
@@ -293,6 +345,8 @@ type
     procedure drawImage1(targetRect: PRect; image: PGdkPixBuf; sourceRect: PRect;
       mask: PGdkPixBuf; maskRect: PRect);
     procedure drawPixmap(p: PPoint; pm: PGdkPixbuf; sr: PRect);
+    procedure drawArcChordPie(x1,y1,x2,y2,aSx,aSy,aEx,aEy: Integer; const AShape: TGtk3ArcShape);
+    procedure drawArcChordPieAngle(x1,y1,x2,y2,angle1_16,angle2_16: Integer; const AShape: TGtk3ArcShape);
     procedure drawPolyLine(P: PPoint; NumPts: Integer);
     procedure drawPolygon(P: PPoint; NumPts: Integer; FillRule: Integer; AFill,
       ABorder: Boolean);
@@ -339,6 +393,15 @@ type
     property vFont: TGtk3Font read FFont write SetFont;
     property vImage: TGtk3Image read FvImage write SetvImage;
     property vPen: TGtk3Pen read FPen write setPen;
+    function LToDX(const x: Integer): Integer;
+    function LToDY(const y: Integer): Integer;
+    function DToLX(const x: Integer): Integer;
+    function DToLY(const y: Integer): Integer;
+    property MapMode: Integer read FMapMode write FMapMode;
+    property WindowExt: TPoint read FWindowExt write FWindowExt;
+    property ViewPortExt: TPoint read FViewPortExt write FViewPortExt;
+    property ViewPortOrg: TPoint read FViewPortOrg write FViewPortOrg;
+    property HasTransf: Boolean read FHasTransf write FHasTransf;
   end;
 
 function CheckBitmap(const ABitmap: HBITMAP; const AMethodName: String;
@@ -501,10 +564,13 @@ begin
 end;
 
 procedure TColorToRGB(AColor: TColor; out R, G, B: double);
+var
+  ARGB: TColorRef;
 begin
-  R := (AColor and $FF) / 255;
-  G := ((AColor shr 8) and $FF) / 255;
-  B := ((AColor shr 16) and $FF) / 255;
+  ARGB := ColorToRGB(AColor);
+  R := (ARGB and $FF) / 255;
+  G := ((ARGB shr 8) and $FF) / 255;
+  B := ((ARGB shr 16) and $FF) / 255;
 end;
 
 {Map winapi ROP to Tcairo_operator_t}
@@ -1407,6 +1473,25 @@ begin
   Result := FHandle^.rowstride;
 end;
 
+procedure TGtk3Image.UpdatePixbufFromSurface;
+var
+  ANewPixbuf: PGdkPixbuf;
+begin
+  if not Assigned(fContext) or not Assigned(fContext.CairoSurface) then
+    exit;
+  if cairo_surface_get_type(fContext.CairoSurface) <> CAIRO_SURFACE_TYPE_IMAGE then
+    exit;
+  cairo_surface_flush(fContext.CairoSurface);
+  ANewPixbuf := gdk_pixbuf_get_from_surface(fContext.CairoSurface, 0, 0,
+    cairo_image_surface_get_width(fContext.CairoSurface), cairo_image_surface_get_height(fContext.CairoSurface));
+  if ANewPixbuf <> nil then
+  begin
+    if FHandle <> nil then
+      FHandle^.unref;
+    FHandle := ANewPixbuf;
+  end;
+end;
+
 { TGtk3Pen }
 
 procedure TGtk3Pen.SetColor(AValue: TColor);
@@ -1549,7 +1634,9 @@ var
   rgb:array[0..3] of byte absolute aColor;
   pat_sample,psrc,pdst:pdword;
 begin
-  if (LogBrush.lbStyle <> BS_HATCHED) and (LogBrush.lbStyle <> BS_PATTERN) then
+  if LogBrush.lbStyle = BS_PATTERN then
+    exit;
+  if LogBrush.lbStyle <> BS_HATCHED then
     exit;
 
   if Assigned(Self.brush_pattern) then
@@ -1707,7 +1794,7 @@ procedure TGtk3DeviceContext.SetRasterOp(AValue: integer);
 var
   AMap: Tcairo_operator_t;
 begin
-  if MapCairoRasterOpToRasterOp(cairo_get_operator(pcr)) = AValue then
+  if (not FXorMode) and (MapCairoRasterOpToRasterOp(cairo_get_operator(pcr)) = AValue) then
     exit;
   if FXorMode and ((AValue <> R2_XORPEN) and (AValue <> R2_NOTXORPEN)) then
   begin
@@ -1725,6 +1812,11 @@ begin
     begin
       cairo_surface_destroy(FXorSurface);
       FXorSurface := nil;
+    end;
+    if FXorSnapshot <> nil then
+    begin
+      cairo_surface_destroy(FXorSnapshot);
+      FXorSnapshot := nil;
     end;
   end;
   AMap := MapRasterOpToCairo(AValue);
@@ -1754,9 +1846,42 @@ procedure TGtk3DeviceContext.SetXorMode(var xorSurface: Pcairo_surface_t;
   AMap: Tcairo_operator_t);
 var
   R: TGdkRectangle;
+  TempCairo: Pcairo_t;
+  BackMatrix: Tcairo_matrix_t;
 begin
   if xorSurface <> nil  then
     raise Exception.Create('TGtk3DeviceContext: xorSurface <> nil !');
+
+  if FBackTarget <> nil then
+  begin
+    cairo_get_matrix(FBackTarget, @BackMatrix);
+    cairo_save(FCairo);
+    cairo_set_source_surface(FCairo, cairo_get_target(FBackTarget),
+      FBackOriginX - Round(BackMatrix.x0),
+      FBackOriginY - Round(BackMatrix.y0));
+    cairo_set_operator(FCairo, CAIRO_OPERATOR_DEST_OVER);
+    cairo_paint(FCairo);
+    cairo_restore(FCairo);
+  end
+  else
+  begin
+    if FXorSnapshot <> nil then
+    begin
+      cairo_surface_destroy(FXorSnapshot);
+      FXorSnapshot := nil;
+    end;
+    gdk_cairo_get_clip_rectangle(FCairo, @R);
+    if (R.width > 0) and (R.height > 0) then
+    begin
+      FXorSnapshot := cairo_image_surface_create(CAIRO_FORMAT_ARGB32, R.width, R.height);
+      TempCairo := cairo_create(FXorSnapshot);
+      cairo_set_source_surface(TempCairo, cairo_get_target(FCairo), -R.x-Self.fncOrigin.X, -R.y-Self.fncOrigin.Y);
+      cairo_set_operator(TempCairo, CAIRO_OPERATOR_SOURCE);
+      cairo_paint(TempCairo);
+      cairo_destroy(TempCairo);
+      cairo_surface_flush(FXorSnapshot);
+    end;
+  end;
 
   gdk_cairo_get_clip_rectangle(FCairo, @R);
 
@@ -1799,15 +1924,21 @@ begin
 
   TargetSurface := cairo_get_target(FCairo);
 
-  if not FOwnsSurface then
-    Exit;
-
-  //Image surface path,pixel level bitwise XOR
-  cairo_surface_flush(TargetSurface);
-
   TempSurface := cairo_image_surface_create(CAIRO_FORMAT_ARGB32, SrcW, SrcH);
   TempCairo := cairo_create(TempSurface);
-  cairo_set_source_surface(TempCairo, TargetSurface, -R.x, -R.y);
+  if FOwnsSurface then
+  begin
+    cairo_surface_flush(TargetSurface);
+    cairo_set_source_surface(TempCairo, TargetSurface, -R.x, -R.y);
+  end
+  else if FXorSnapshot <> nil then
+    cairo_set_source_surface(TempCairo, FXorSnapshot, 0, 0)
+  else
+  begin
+    cairo_destroy(TempCairo);
+    cairo_surface_destroy(TempSurface);
+    Exit;
+  end;
   cairo_set_operator(TempCairo, CAIRO_OPERATOR_SOURCE);
   cairo_paint(TempCairo);
   cairo_destroy(TempCairo);
@@ -1856,11 +1987,194 @@ begin
     cairo_rectangle(FCairo, R.x, R.y, SrcW, SrcH);
     cairo_fill(FCairo);
     cairo_restore(FCairo);
+
+    if (Parent = nil) and (Window <> nil) then
+      gdk_window_invalidate_rect(Window, @R, False);
   end;
 
   cairo_surface_destroy(TempSurface);
 end;
 
+procedure TGtk3DeviceContext.ApplyBitBltROP(SrcSurface: Pcairo_surface_t;
+  const ADestRect, ASrcRect: TRect; Rop: DWORD);
+var
+  DestSurface, TempSurface: Pcairo_surface_t;
+  DstData, SrcData, TmpData: PByte;
+  DstStride, SrcStride, TmpStride: Integer;
+  DstW, DstH, SrcW, SrcH: Integer;
+  CopyW, CopyH: Integer;
+  X, Y, SrcOff, DstOff: Integer;
+  TempCairo: Pcairo_t;
+begin
+  if not FOwnsSurface then
+    exit;
+
+  DestSurface := cairo_get_target(FCairo);
+  if DestSurface = nil then
+    exit;
+  if cairo_surface_get_type(DestSurface) <> CAIRO_SURFACE_TYPE_IMAGE then
+    exit;
+
+  cairo_surface_flush(DestSurface);
+
+  DstW := cairo_image_surface_get_width(DestSurface);
+  DstH := cairo_image_surface_get_height(DestSurface);
+  DstData := PByte(cairo_image_surface_get_data(DestSurface));
+  DstStride := cairo_image_surface_get_stride(DestSurface);
+  if DstData = nil then
+    exit;
+
+  //For DSTINVERT we only need destination, no source
+  if Rop = DSTINVERT then
+  begin
+    CopyW := ADestRect.Right - ADestRect.Left;
+    CopyH := ADestRect.Bottom - ADestRect.Top;
+    if (CopyW <= 0) or (CopyH <= 0) then
+      exit;
+    for Y := 0 to CopyH - 1 do
+    begin
+      if (ADestRect.Top + Y < 0) or (ADestRect.Top + Y >= DstH) then
+        continue;
+      for X := 0 to CopyW - 1 do
+      begin
+        if (ADestRect.Left + X < 0) or (ADestRect.Left + X >= DstW) then
+          continue;
+        DstOff := (ADestRect.Top + Y) * DstStride + (ADestRect.Left + X) * 4;
+        //BGRA
+        DstData[DstOff + 0] := not DstData[DstOff + 0];
+        DstData[DstOff + 1] := not DstData[DstOff + 1];
+        DstData[DstOff + 2] := not DstData[DstOff + 2];
+        DstData[DstOff + 3] := 255;
+      end;
+    end;
+    cairo_surface_mark_dirty(DestSurface);
+    exit;
+  end;
+
+  if SrcSurface = nil then
+    exit;
+  cairo_surface_flush(SrcSurface);
+
+  if cairo_surface_get_type(SrcSurface) <> CAIRO_SURFACE_TYPE_IMAGE then
+  begin
+    SrcW := ASrcRect.Right - ASrcRect.Left;
+    SrcH := ASrcRect.Bottom - ASrcRect.Top;
+    TempSurface := cairo_image_surface_create(CAIRO_FORMAT_ARGB32, SrcW, SrcH);
+    TempCairo := cairo_create(TempSurface);
+    cairo_set_source_surface(TempCairo, SrcSurface, -ASrcRect.Left, -ASrcRect.Top);
+    cairo_set_operator(TempCairo, CAIRO_OPERATOR_SOURCE);
+    cairo_paint(TempCairo);
+    cairo_destroy(TempCairo);
+    cairo_surface_flush(TempSurface);
+    SrcData := PByte(cairo_image_surface_get_data(TempSurface));
+    SrcStride := cairo_image_surface_get_stride(TempSurface);
+    SrcW := cairo_image_surface_get_width(TempSurface);
+    SrcH := cairo_image_surface_get_height(TempSurface);
+  end else
+  begin
+    TempSurface := nil;
+    SrcData := PByte(cairo_image_surface_get_data(SrcSurface));
+    SrcStride := cairo_image_surface_get_stride(SrcSurface);
+    SrcW := cairo_image_surface_get_width(SrcSurface);
+    SrcH := cairo_image_surface_get_height(SrcSurface);
+  end;
+
+  if SrcData = nil then
+  begin
+    if TempSurface <> nil then
+      cairo_surface_destroy(TempSurface);
+    exit;
+  end;
+
+  CopyW := ADestRect.Right - ADestRect.Left;
+  CopyH := ADestRect.Bottom - ADestRect.Top;
+  if CopyW <= 0 then
+    CopyW := 0;
+  if CopyH <= 0 then
+    CopyH := 0;
+
+  for Y := 0 to CopyH - 1 do
+  begin
+    if (ADestRect.Top + Y < 0) or (ADestRect.Top + Y >= DstH) then
+      continue;
+    if (ASrcRect.Top + Y < 0) or (ASrcRect.Top + Y >= SrcH) then
+      continue;
+    for X := 0 to CopyW - 1 do
+    begin
+      if (ADestRect.Left + X < 0) or (ADestRect.Left + X >= DstW) then
+        continue;
+      if (ASrcRect.Left + X < 0) or (ASrcRect.Left + X >= SrcW) then
+        continue;
+      DstOff := (ADestRect.Top + Y) * DstStride + (ADestRect.Left + X) * 4;
+      if TempSurface <> nil then
+        SrcOff := Y * SrcStride + X * 4
+      else
+        SrcOff := (ASrcRect.Top + Y) * SrcStride + (ASrcRect.Left + X) * 4;
+      //BGRA
+      case Rop of
+        SRCAND:
+        begin
+          DstData[DstOff + 0] := DstData[DstOff + 0] and SrcData[SrcOff + 0];
+          DstData[DstOff + 1] := DstData[DstOff + 1] and SrcData[SrcOff + 1];
+          DstData[DstOff + 2] := DstData[DstOff + 2] and SrcData[SrcOff + 2];
+          DstData[DstOff + 3] := 255;
+        end;
+        SRCPAINT:
+        begin
+          DstData[DstOff + 0] := DstData[DstOff + 0] or SrcData[SrcOff + 0];
+          DstData[DstOff + 1] := DstData[DstOff + 1] or SrcData[SrcOff + 1];
+          DstData[DstOff + 2] := DstData[DstOff + 2] or SrcData[SrcOff + 2];
+          DstData[DstOff + 3] := 255;
+        end;
+        SRCINVERT:
+        begin
+          DstData[DstOff + 0] := DstData[DstOff + 0] xor SrcData[SrcOff + 0];
+          DstData[DstOff + 1] := DstData[DstOff + 1] xor SrcData[SrcOff + 1];
+          DstData[DstOff + 2] := DstData[DstOff + 2] xor SrcData[SrcOff + 2];
+          DstData[DstOff + 3] := 255;
+        end;
+        NOTSRCCOPY:
+        begin
+          DstData[DstOff + 0] := not SrcData[SrcOff + 0];
+          DstData[DstOff + 1] := not SrcData[SrcOff + 1];
+          DstData[DstOff + 2] := not SrcData[SrcOff + 2];
+          DstData[DstOff + 3] := 255;
+        end;
+        SRCERASE:
+        begin
+          DstData[DstOff + 0] := SrcData[SrcOff + 0] and (not DstData[DstOff + 0]);
+          DstData[DstOff + 1] := SrcData[SrcOff + 1] and (not DstData[DstOff + 1]);
+          DstData[DstOff + 2] := SrcData[SrcOff + 2] and (not DstData[DstOff + 2]);
+          DstData[DstOff + 3] := 255;
+        end;
+        NOTSRCERASE:
+        begin
+          DstData[DstOff + 0] := not (DstData[DstOff + 0] or SrcData[SrcOff + 0]);
+          DstData[DstOff + 1] := not (DstData[DstOff + 1] or SrcData[SrcOff + 1]);
+          DstData[DstOff + 2] := not (DstData[DstOff + 2] or SrcData[SrcOff + 2]);
+          DstData[DstOff + 3] := 255;
+        end;
+        MERGEPAINT:
+        begin
+          DstData[DstOff + 0] := DstData[DstOff + 0] or (not SrcData[SrcOff + 0]);
+          DstData[DstOff + 1] := DstData[DstOff + 1] or (not SrcData[SrcOff + 1]);
+          DstData[DstOff + 2] := DstData[DstOff + 2] or (not SrcData[SrcOff + 2]);
+          DstData[DstOff + 3] := 255;
+        end;
+      else
+        //SRCCOPY
+        DstData[DstOff + 0] := SrcData[SrcOff + 0];
+        DstData[DstOff + 1] := SrcData[SrcOff + 1];
+        DstData[DstOff + 2] := SrcData[SrcOff + 2];
+        DstData[DstOff + 3] := SrcData[SrcOff + 3];
+      end;
+    end;
+  end;
+  cairo_surface_mark_dirty(DestSurface);
+
+  if TempSurface <> nil then
+    cairo_surface_destroy(TempSurface);
+end;
 
 procedure TGtk3DeviceContext.SetvImage(AValue: TGtk3Image);
 begin
@@ -1889,14 +2203,74 @@ begin
   Result := y;
 end;
 
+function TGtk3DeviceContext.LToDX(const x: Integer): Integer;
+begin
+  if FHasTransf then
+    Result := MulDiv(x - WindowOrg.X, FViewPortExt.X, FWindowExt.X) + FViewPortOrg.X
+  else
+    Result := x - WindowOrg.X;
+end;
+
+function TGtk3DeviceContext.LToDY(const y: Integer): Integer;
+begin
+  if FHasTransf then
+    Result := MulDiv(y - WindowOrg.Y, FViewPortExt.Y, FWindowExt.Y) + FViewPortOrg.Y
+  else
+    Result := y - WindowOrg.Y;
+end;
+
+function TGtk3DeviceContext.DToLX(const x: Integer): Integer;
+begin
+  if FHasTransf then
+    Result := MulDiv(x - FViewPortOrg.X, FWindowExt.X, FViewPortExt.X) + WindowOrg.X
+  else
+    Result := x + WindowOrg.X;
+end;
+
+function TGtk3DeviceContext.DToLY(const y: Integer): Integer;
+begin
+  if FHasTransf then
+    Result := MulDiv(y - FViewPortOrg.Y, FWindowExt.Y, FViewPortExt.Y) + WindowOrg.Y
+  else
+    Result := y + WindowOrg.Y;
+end;
+
 procedure TGtk3DeviceContext.EnsureDefaultOperator;
 begin
   if not FXorMode then
     cairo_set_operator(pcr, CAIRO_OPERATOR_OVER);
 end;
 
+procedure TGtk3DeviceContext.FlushPendingXor;
+begin
+  if not FXorMode then
+    Exit;
+  FXorMode := False;
+  if FXorROP = R2_NOTXORPEN then
+    ApplyXorDrawing(FXorSurface, CAIRO_OPERATOR_DIFFERENCE)
+  else
+    ApplyXorDrawing(FXorSurface, CAIRO_OPERATOR_XOR);
+  if FXorCairo <> nil then
+  begin
+    cairo_destroy(FXorCairo);
+    FXorCairo := nil;
+  end;
+  if FXorSurface <> nil then
+  begin
+    cairo_surface_destroy(FXorSurface);
+    FXorSurface := nil;
+  end;
+  if FXorSnapshot <> nil then
+  begin
+    cairo_surface_destroy(FXorSnapshot);
+    FXorSnapshot := nil;
+  end;
+  cairo_set_operator(pcr, CAIRO_OPERATOR_OVER);
+end;
+
 procedure TGtk3DeviceContext.ApplyBrush;
 begin
+  FLastApplied := claBrush;
   SetSourceColor(FCurrentBrush.Color);
   if Self.FCurrentBrush.Style<>0 then
   begin
@@ -1936,6 +2310,7 @@ var
   cap: Tcairo_line_cap_t;
   w: Double;
 begin
+  FLastApplied := claPen;
   SetSourceColor(FCurrentPen.Color);
   case FCurrentPen.Mode of
     pmBlack: begin
@@ -2022,6 +2397,7 @@ begin
   {$endif}
   inherited Create;
   FXorSurface := nil;
+  FXorSnapshot := nil;
   FCanvasScaleFactor := 1;
   FvClipRect := Rect(0, 0, 0, 0);
   Window := nil;
@@ -2079,6 +2455,7 @@ begin
   inherited Create;
   FDCSaveCounter := 0;
   FXorSurface := nil;
+  FXorSnapshot := nil;
   FCanvasScaleFactor := 1;
   FvClipRect := Rect(0, 0, 0, 0);
   Parent := nil;
@@ -2112,6 +2489,7 @@ begin
   inherited Create;
   FDCSaveCounter := 0;
   FXorSurface := nil;
+  FXorSnapshot := nil;
   FCanvasScaleFactor := 1;
   FOwnsCairo := False;
   Window := nil;
@@ -2180,9 +2558,13 @@ begin
 
   if FXorCairo <> nil then
   begin
-    //never should happen
     cairo_destroy(FXorCairo);
     FXorCairo := nil;
+  end;
+  if FXorSnapshot <> nil then
+  begin
+    cairo_surface_destroy(FXorSnapshot);
+    FXorSnapshot := nil;
   end;
   if (ParentPixmap <> nil) then
     g_object_unref(ParentPixmap);
@@ -2204,12 +2586,26 @@ begin
   ScrollbarsOffset.Y := 0;
   WindowOrg.X := 0;
   WindowOrg.Y := 0;
+  FMapMode := MM_TEXT;
+  FWindowExt.X := 1;
+  FWindowExt.Y := 1;
+  FViewPortExt.X := 1;
+  FViewPortExt.Y := 1;
+  FViewPortOrg.X := 0;
+  FViewPortOrg.Y := 0;
+  FHasTransf := False;
   FLastPenX := 0;
   FLastPenY := 0;
   FBgBrush := nil; // created on demand
   FBkMode := TRANSPARENT;
   FClipRegion := nil;
   FClipStack := TFPList.Create;
+  FSavedStateStack := TFPList.Create;
+  FLastApplied := claNone;
+  FScratchPen := TGtk3Pen.Create;
+  FScratchPen.Context := Self;
+  FScratchBrush := TGtk3Brush.Create;
+  FScratchBrush.Context := Self;
   FCurrentImage := nil;
   FCurrentRegion := nil;
   FBrush := TGtk3Brush.Create;
@@ -2241,6 +2637,10 @@ begin
     FreeAndNil(FPen);
   if Assigned(FFont) then
     FreeAndNil(FFont);
+  if Assigned(FScratchPen) then
+    FreeAndNil(FScratchPen);
+  if Assigned(FScratchBrush) then
+    FreeAndNil(FScratchBrush);
   if Assigned(FvImage) then
     FreeAndNil(FvImage);
   if Assigned(FBgBrush) then
@@ -2265,21 +2665,26 @@ begin
     FClipStack.Clear;
     FreeAndNil(FClipStack);
   end;
+  if Assigned(FSavedStateStack) then
+  begin
+    for i := 0 to FSavedStateStack.Count - 1 do
+      if FSavedStateStack[i] <> nil then
+        Dispose(PGtk3DCSavedState(FSavedStateStack[i]));
+    FSavedStateStack.Clear;
+    FreeAndNil(FSavedStateStack);
+  end;
 end;
 
 procedure TGtk3DeviceContext.drawPixel(x, y: Integer; AColor: TColor);
-// Seems that painting line from (a-1, b-1) to (a,b) gives one pixel
 var
   cx, cy: Integer;
 begin
-  cx := x - WindowOrg.X;
-  cy := y - WindowOrg.Y;
+  cx := LToDX(x);
+  cy := LToDY(y);
   SetSourceColor(AColor);
   cairo_new_path(pcr);
-  cairo_set_line_width(pcr, 1);
-  cairo_move_to(pcr, cx - PixelOffset, cy - PixelOffset);
-  cairo_line_to(pcr, cx + PixelOffset, cy + PixelOffset);
-  cairo_stroke(pcr);
+  cairo_rectangle(pcr, cx, cy, 1, 1);
+  cairo_fill(pcr);
 end;
 
 function TGtk3DeviceContext.pcr: Pcairo_t;
@@ -2293,7 +2698,7 @@ function TGtk3DeviceContext.getPixel(x, y: Integer): TColor;
 var
   APixbuf: PGdkPixbuf;
   AData: PByte;
-  APixelValue: Longword;
+  APixelValue: Longint;
   ASurfaceWidth, ASurfaceHeight, ARowStride: Integer;
   AOutSize: Tcairo_rectangle_int_t;
   ARegion: Pcairo_region_t;
@@ -2315,7 +2720,7 @@ begin
   if st in [CAIRO_SURFACE_TYPE_XLIB, CAIRO_SURFACE_TYPE_XCB] then
   begin
     (* Allocate an image surface of a suitable size *)
-    view:=cairo_surface_create_for_rectangle(CairoSurface,fncOrigin.X + x - WindowOrg.X - PixelOffset, fncOrigin.Y + y - WindowOrg.Y - PixelOffset,1 + PixelOffset, 1 + PixelOffset);
+    view:=cairo_surface_create_for_rectangle(CairoSurface,fncOrigin.X + LToDX(x) - PixelOffset, fncOrigin.Y + LToDY(y) - PixelOffset,1 + PixelOffset, 1 + PixelOffset);
     img_surf := cairo_image_surface_create(CAIRO_FORMAT_ARGB32, 1, 1);
     cr := cairo_create(img_surf);
     cairo_set_source_surface(cr, view, 0, 0);
@@ -2331,28 +2736,33 @@ begin
   end else
   if st=CAIRO_SURFACE_TYPE_IMAGE then
   begin
-    pixels := cairo_image_surface_get_data(CAirosurface);
+    pixels := cairo_image_surface_get_data(CairoSurface);
     if Assigned(pixels) then
     begin
      stride := cairo_image_surface_get_stride(CairoSurface);
-     row:=pixels+(fncOrigin.Y+Y-WindowOrg.Y)*stride;
-     inc(row,(fncOrigin.X+X-WindowOrg.X)*sizeof(longint));
+     row:=pixels+(fncOrigin.Y+LToDY(Y))*stride;
+     inc(row,(fncOrigin.X+LToDX(X))*sizeof(longint));
      APixelValue:=PLongInt(row)^;
     end;
   end;
   Result := ((APixelValue and $FF0000) shr 16) or
               (APixelValue and $00FF00) or
               ((APixelValue and $0000FF) shl 16);
-
 end;
 
 
 procedure TGtk3DeviceContext.drawRect(x1, y1, w, h: Integer; const AFill, ABorder: Boolean);
 var
   aOp: Tcairo_operator_t;
+  DevX, DevY, DevW, DevH: Integer;
 begin
   EnsureDefaultOperator;
-  cairo_rectangle(pcr, x1 - WindowOrg.X + PixelOffset, y1 - WindowOrg.Y + PixelOffset, w - 2*PixelOffset, h - 2*PixelOffset);
+  DevX := LToDX(x1);
+  DevY := LToDY(y1);
+  DevW := LToDX(x1 + w) - DevX;
+  DevH := LToDY(y1 + h) - DevY;
+  cairo_rectangle(pcr, DevX + PixelOffset, DevY + PixelOffset,
+    DevW - 2*PixelOffset, DevH - 2*PixelOffset);
   if AFill then
   begin
     ApplyBrush;
@@ -2373,6 +2783,50 @@ begin
   RoundRect(x, y, w, h, rx, ry);
 end;
 
+procedure TGtk3DeviceContext.ApplyFontQualityToLayout(ALayout: PPangoLayout);
+var
+  AFontOpts: Pcairo_font_options_t;
+  APangoContext: PPangoContext;
+begin
+  if not Assigned(ALayout) or not Assigned(FCurrentFont) then
+    Exit;
+  APangoContext := ALayout^.get_context;
+  AFontOpts := cairo_font_options_create;
+  case FCurrentFont.FLogFont.lfQuality of
+    DRAFT_QUALITY:
+    begin
+      cairo_font_options_set_antialias(AFontOpts, CAIRO_ANTIALIAS_FAST);
+      cairo_font_options_set_hint_style(AFontOpts, CAIRO_HINT_STYLE_SLIGHT);
+    end;
+    PROOF_QUALITY:
+    begin
+      cairo_font_options_set_antialias(AFontOpts, CAIRO_ANTIALIAS_GRAY);
+      cairo_font_options_set_hint_style(AFontOpts, CAIRO_HINT_STYLE_FULL);
+    end;
+    NONANTIALIASED_QUALITY:
+    begin
+      cairo_font_options_set_antialias(AFontOpts, CAIRO_ANTIALIAS_NONE);
+      cairo_font_options_set_hint_style(AFontOpts, CAIRO_HINT_STYLE_FULL);
+    end;
+    ANTIALIASED_QUALITY:
+    begin
+      cairo_font_options_set_antialias(AFontOpts, CAIRO_ANTIALIAS_DEFAULT);
+      cairo_font_options_set_hint_style(AFontOpts, CAIRO_HINT_STYLE_DEFAULT);
+    end;
+    CLEARTYPE_QUALITY, CLEARTYPE_NATURAL_QUALITY:
+    begin
+      cairo_font_options_set_antialias(AFontOpts, CAIRO_ANTIALIAS_SUBPIXEL);
+      cairo_font_options_set_hint_style(AFontOpts, CAIRO_HINT_STYLE_SLIGHT);
+    end;
+  else
+    cairo_font_options_set_antialias(AFontOpts, CAIRO_ANTIALIAS_DEFAULT);
+    cairo_font_options_set_hint_style(AFontOpts, CAIRO_HINT_STYLE_DEFAULT);
+  end;
+  pango_cairo_context_set_font_options(APangoContext, AFontOpts);
+  cairo_font_options_destroy(AFontOpts);
+  ALayout^.context_changed;
+end;
+
 procedure TGtk3DeviceContext.drawText(x, y: Integer; AText: PChar; ALen: Integer;
   const ABgFilled: Boolean);
 var
@@ -2384,23 +2838,36 @@ var
   OldDPI: gdouble;
   IsVectorSurface: Boolean;
   AFontOpts: Pcairo_font_options_t;
+  APangoContext: PPangoContext;
+  SavedXorMode: Boolean;
+  SavedXorROP: Integer;
+  XorAMap: Tcairo_operator_t;
+  ScaledDesc: PPangoFontDescription;
+  ScaledH: Integer;
+  NeedFontScale: Boolean;
 begin
+  SavedXorMode := FXorMode;
+  SavedXorROP := FXorROP;
+  FlushPendingXor;
   EnsureDefaultOperator;
 
   IsVectorSurface := cairo_surface_get_type(cairo_get_target(pcr)) in
     [CAIRO_SURFACE_TYPE_PDF, CAIRO_SURFACE_TYPE_PS, CAIRO_SURFACE_TYPE_SVG,
      CAIRO_SURFACE_TYPE_SCRIPT];
   OldDPI := 0;
+  APangoContext := FCurrentFont.Layout^.get_context;
   if IsVectorSurface then
   begin
     AFontOpts := cairo_font_options_create;
     cairo_font_options_set_hint_style(AFontOpts, CAIRO_HINT_STYLE_NONE);
-    pango_cairo_context_set_font_options(FCurrentFont.Layout^.get_context, AFontOpts);
+    pango_cairo_context_set_font_options(APangoContext, AFontOpts);
     cairo_font_options_destroy(AFontOpts);
-    OldDPI := pango_cairo_context_get_resolution(FCurrentFont.Layout^.get_context);
-    pango_cairo_context_set_resolution(FCurrentFont.Layout^.get_context, 72.0);
+    OldDPI := pango_cairo_context_get_resolution(APangoContext);
+    pango_cairo_context_set_resolution(APangoContext, 72.0);
     FCurrentFont.Layout^.context_changed;
-  end;
+  end
+  else
+    ApplyFontQualityToLayout(FCurrentFont.Layout);
 
   ornt := Self.FCurrentFont.FLogFont.lfOrientation;
 
@@ -2420,10 +2887,24 @@ begin
     end;
   end;
 
+  ScaledDesc := nil;
+  NeedFontScale := FHasTransf and (FWindowExt.Y <> 0) and
+    (FViewPortExt.Y <> FWindowExt.Y) and
+    (FCurrentFont.FLogFont.lfHeight <> 0);
+  if NeedFontScale then
+  begin
+    ScaledH := MulDiv(Abs(FCurrentFont.FLogFont.lfHeight), Abs(FViewPortExt.Y), Abs(FWindowExt.Y));
+    if ScaledH < 1 then
+      ScaledH := 1;
+    ScaledDesc := pango_font_description_copy(FCurrentFont.FHandle);
+    pango_font_description_set_absolute_size(ScaledDesc, ScaledH * PANGO_SCALE);
+    pango_layout_set_font_description(FCurrentFont.Layout, ScaledDesc);
+  end;
+
   if ornt <> 0 then
   begin
     cairo_save(pcr);
-    cairo_translate(pcr, x - WindowOrg.X, y - WindowOrg.Y);
+    cairo_translate(pcr, LToDX(x), LToDY(y));
     cairo_rotate(pcr, -Pi * (ornt / 10) / 180);
     if ABgFilled then
     begin
@@ -2446,13 +2927,19 @@ begin
       FCurrentFont.Layout^.get_pixel_size(@tw, nil);
       ColorToCairoRGB(ColorToRgb(TColor(FBgBrush.Color)), R, G, B);
       cairo_set_source_rgb(pcr, R, G, B);
-      cairo_rectangle(pcr, x - WindowOrg.X, y - WindowOrg.Y, tw, FCurrentFont.FMetricsHeight + FCurrentFont.FInternalLeading);
+      cairo_rectangle(pcr, LToDX(x), LToDY(y), tw, FCurrentFont.FMetricsHeight + FCurrentFont.FInternalLeading);
       cairo_fill(pcr);
     end;
-    cairo_move_to(pcr, x - WindowOrg.X, y - WindowOrg.Y);
+    cairo_move_to(pcr, LToDX(x), LToDY(y));
     ColorToCairoRGB(ColorToRgb(TColor(CurrentTextColor)), R, G, B);
     cairo_set_source_rgb(pcr, R, G, B);
     pango_cairo_show_layout(pcr, FCurrentFont.Layout);
+  end;
+
+  if NeedFontScale then
+  begin
+    pango_layout_set_font_description(FCurrentFont.Layout, FCurrentFont.FHandle);
+    pango_font_description_free(ScaledDesc);
   end;
 
   if IsVectorSurface then
@@ -2460,19 +2947,35 @@ begin
     pango_cairo_context_set_resolution(FCurrentFont.Layout^.get_context, OldDPI);
     FCurrentFont.Layout^.context_changed;
   end;
+
+  FLastApplied := claFontColor;
+
+  if SavedXorMode then
+  begin
+    FXorROP := SavedXorROP;
+    if SavedXorROP = R2_NOTXORPEN then
+      XorAMap := CAIRO_OPERATOR_DIFFERENCE
+    else
+      XorAMap := CAIRO_OPERATOR_XOR;
+    FXorMode := True;
+    SetXorMode(FXorSurface, XorAMap);
+  end;
 end;
 
 procedure TGtk3DeviceContext.drawEllipse(x, y, w, h: Integer; AFill, ABorder: Boolean);
 var
   scale_x, scale_y: Double;
+  DevX, DevY: Integer;
 begin
   EnsureDefaultOperator;
 
-  scale_x := w / 2.0;
-  scale_y := h / 2.0;
+  DevX := LToDX(x);
+  DevY := LToDY(y);
+  scale_x := (LToDX(x + w) - DevX) / 2.0;
+  scale_y := (LToDY(y + h) - DevY) / 2.0;
 
   cairo_save(pcr);
-  cairo_translate(pcr, x - WindowOrg.X + scale_x + PixelOffset, y - WindowOrg.Y + scale_y + PixelOffset);
+  cairo_translate(pcr, DevX + scale_x + PixelOffset, DevY + scale_y + PixelOffset);
   cairo_scale(pcr, scale_x, scale_y);
 
   cairo_new_path(pcr);
@@ -2552,9 +3055,8 @@ begin
 
   EnsureDefaultOperator;
 
-  //Apply WindowOrg to target rect, convert logical to device coords
   with targetRect^ do
-    cairo_rectangle(pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
+    cairo_rectangle(pcr, LToDX(Left), LToDY(Top), LToDX(Right) - LToDX(Left), LToDY(Bottom) - LToDY(Top));
 
   if (aPixBuf <> nil) and (Surface = nil) then
     gdk_cairo_set_source_pixbuf(pcr, aPixBuf, 0, 0)
@@ -2564,10 +3066,10 @@ begin
   cairo_matrix_init_identity(@M);
   cairo_matrix_translate(@M, SourceRect^.Left, SourceRect^.Top);
   cairo_matrix_scale(@M,
-    (sourceRect^.Right - sourceRect^.Left) / (targetRect^.Right - targetRect^.Left),
-    (sourceRect^.Bottom - sourceRect^.Top) / (targetRect^.Bottom - targetRect^.Top)
+    (sourceRect^.Right - sourceRect^.Left) / (LToDX(targetRect^.Right) - LToDX(targetRect^.Left)),
+    (sourceRect^.Bottom - sourceRect^.Top) / (LToDY(targetRect^.Bottom) - LToDY(targetRect^.Top))
   );
-  cairo_matrix_translate(@M, -(targetRect^.Left - WindowOrg.X), -(targetRect^.Top - WindowOrg.Y));
+  cairo_matrix_translate(@M, -LToDX(targetRect^.Left), -LToDY(targetRect^.Top));
   cairo_pattern_set_matrix(cairo_get_source(pcr), @M);
 
   //Use NEAREST filter for 1:1 scale to prevent bilinear blur
@@ -2593,7 +3095,7 @@ begin
   gdk_cairo_set_source_pixbuf(pcr, Image, 0, 0);
 
   with targetRect^ do
-    cairo_rectangle(pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
+    cairo_rectangle(pcr, LToDX(Left), LToDY(Top), LToDX(Right) - LToDX(Left), LToDY(Bottom) - LToDY(Top));
 
   cairo_pattern_set_filter(cairo_get_source(pcr), CAIRO_FILTER_NEAREST);
   cairo_paint(pcr);
@@ -2603,6 +3105,61 @@ procedure TGtk3DeviceContext.drawImage1(targetRect: PRect; image: PGdkPixBuf;
   sourceRect: PRect; mask: PGdkPixBuf; maskRect: PRect);
 var
   M: Tcairo_matrix_t;
+  MaskSurface: Pcairo_surface_t;
+
+  function BuildMaskA8: Pcairo_surface_t;
+  var
+    MaskW, MaskH, MaskInStride, MaskOutStride: gint;
+    MaskInPixels, MaskOutPixels: PByte;
+    InRow, OutRow: PByte;
+    X, Y, ByteIdx, BitIdx: Integer;
+    Bit: Byte;
+  begin
+    Result := nil;
+    if mask = nil then
+      exit;
+
+    MaskInStride := mask^.get_rowstride;
+    MaskInPixels := PByte(mask^.get_pixels);
+    MaskH := mask^.get_height;
+    MaskW := MaskInStride * 8;
+
+    if MaskW > Image^.get_width then
+      MaskW := Image^.get_width;
+
+    if MaskW <= 0 then
+      exit;
+
+    Result := cairo_image_surface_create(CAIRO_FORMAT_A8, MaskW, MaskH);
+
+    if cairo_surface_status(Result) <> CAIRO_STATUS_SUCCESS then
+    begin
+      cairo_surface_destroy(Result);
+      exit(nil);
+    end;
+
+    cairo_surface_flush(Result);
+    MaskOutStride := cairo_image_surface_get_stride(Result);
+    MaskOutPixels := PByte(cairo_image_surface_get_data(Result));
+
+    for Y := 0 to MaskH - 1 do
+    begin
+      InRow := MaskInPixels + Y * MaskInStride;
+      OutRow := MaskOutPixels + Y * MaskOutStride;
+      for X := 0 to MaskW - 1 do
+      begin
+        ByteIdx := X shr 3;
+        BitIdx := 7 - (X and 7);
+        Bit := (InRow[ByteIdx] shr BitIdx) and 1;
+        if Bit = 0 then
+          OutRow[X] := $FF
+        else
+          OutRow[X] := $00;
+      end;
+    end;
+    cairo_surface_mark_dirty(Result);
+  end;
+
 begin
   {$IFDEF VerboseGtk3DeviceContext}
   DebugLn('TGtk3DeviceContext.DrawImage ');
@@ -2614,18 +3171,16 @@ begin
   EnsureDefaultOperator;
   gdk_cairo_set_source_pixbuf(pcr, Image, 0, 0);
 
-  //No PixelOffset for image rendering - causes sub-pixel blur at integer coords,
-  //apply windowOrg translation.
   with targetRect^ do
-    cairo_rectangle(pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
+    cairo_rectangle(pcr, LToDX(Left), LToDY(Top), LToDX(Right) - LToDX(Left), LToDY(Bottom) - LToDY(Top));
 
   cairo_matrix_init_identity(@M);
   cairo_matrix_translate(@M, SourceRect^.Left, SourceRect^.Top);
   cairo_matrix_scale(@M,
-    (sourceRect^.Right - sourceRect^.Left) / (targetRect^.Right - targetRect^.Left),
-    (sourceRect^.Bottom - sourceRect^.Top) / (targetRect^.Bottom - targetRect^.Top)
+    (sourceRect^.Right - sourceRect^.Left) / (LToDX(targetRect^.Right) - LToDX(targetRect^.Left)),
+    (sourceRect^.Bottom - sourceRect^.Top) / (LToDY(targetRect^.Bottom) - LToDY(targetRect^.Top))
   );
-  cairo_matrix_translate(@M, -(targetRect^.Left - WindowOrg.X), -(targetRect^.Top - WindowOrg.Y));
+  cairo_matrix_translate(@M, -LToDX(targetRect^.Left), -LToDY(targetRect^.Top));
 
   cairo_pattern_set_matrix(cairo_get_source(pcr), @M);
 
@@ -2635,7 +3190,20 @@ begin
     cairo_pattern_set_filter(cairo_get_source(pcr), CAIRO_FILTER_NEAREST);
 
   cairo_clip(pcr);
-  cairo_paint(pcr);
+  if Assigned(mask) then
+  begin
+    //we must build cairo compatible mask, issue #42260 contains
+    //bitmaps examples.
+    MaskSurface := BuildMaskA8;
+    if MaskSurface <> nil then
+    begin
+      cairo_mask_surface(pcr, MaskSurface,
+        LToDX(targetRect^.Left), LToDY(targetRect^.Top));
+      cairo_surface_destroy(MaskSurface);
+    end else
+      cairo_paint(pcr);
+  end else
+    cairo_paint(pcr);
   cairo_restore(pcr);
 end;
 
@@ -2665,10 +3233,188 @@ begin
     Exit;
   end;
 
-  cairo_set_source_surface(pcr, ASurface, p^.X - WindowOrg.X, p^.Y - WindowOrg.Y);
+  cairo_set_source_surface(pcr, ASurface, LToDX(p^.X), LToDY(p^.Y));
 
   cairo_paint(pcr);
   cairo_surface_destroy(ASurface);
+end;
+
+procedure TGtk3DeviceContext.drawArcChordPie(x1,y1,x2,y2,aSx,aSy,aEx,aEy: Integer; const AShape: TGtk3ArcShape);
+var
+  dx1, dy1, dx2, dy2: Double;
+  dsx, dsy, dex, dey: Double;
+  dcx, dcy, drx, dry: Double;
+  startAngle, endAngle: Double;
+  dLeft, dTop, dRight, dBot: Double;
+  xInverted, yInverted, useArcCW: Boolean;
+begin
+  EnsureDefaultOperator;
+  dx1 := LToDX(x1);
+  dy1 := LToDY(y1);
+  dx2 := LToDX(x2);
+  dy2 := LToDY(y2);
+  dsx := LToDX(aSx);
+  dsy := LToDY(aSy);
+  dex := LToDX(aEx);
+  dey := LToDY(aEy);
+  if dx1 < dx2 then
+  begin
+    dLeft := dx1;
+    dRight := dx2;
+  end else
+  begin
+    dLeft := dx2;
+    dRight := dx1;
+  end;
+  if dy1 < dy2 then
+  begin
+    dTop := dy1;
+    dBot := dy2;
+  end else
+  begin
+    dTop := dy2;
+    dBot := dy1;
+  end;
+
+  drx := (dRight - dLeft) / 2.0;
+  dry := (dBot - dTop) / 2.0;
+  if (drx < 0.5) or (dry < 0.5) then
+    exit;
+
+  dcx := dLeft + drx;
+  dcy := dTop + dry;
+
+  xInverted := (FWindowExt.X <> 0) and (FViewPortExt.X <> 0) and ((FWindowExt.X < 0) <> (FViewPortExt.X < 0));
+  yInverted := (FWindowExt.Y <> 0) and (FViewPortExt.Y <> 0) and ((FWindowExt.Y < 0) <> (FViewPortExt.Y < 0));
+
+  //writeln('DC: drawArcChordPie: xinverted ',xinverted,' yinverted=',yinverted);
+  useArcCW := xInverted xor yInverted;
+  startAngle := ArcTan2((dsy - dcy) / dry, (dsx - dcx) / drx);
+  endAngle := ArcTan2((dey - dcy) / dry, (dex - dcx) / drx);
+
+  cairo_save(pcr);
+  cairo_translate(pcr, dcx + PixelOffset, dcy + PixelOffset);
+  cairo_scale(pcr, drx, dry);
+  cairo_new_path(pcr);
+  if useArcCW then
+  begin
+    if endAngle < startAngle then
+      endAngle := endAngle + 2.0 * Pi;
+    cairo_arc(pcr, 0, 0, 1, startAngle, endAngle);
+  end else
+  begin
+    if endAngle > startAngle then
+      endAngle := endAngle - 2.0 * Pi;
+    cairo_arc_negative(pcr, 0, 0, 1, startAngle, endAngle);
+  end;
+  case AShape of
+    asChord: cairo_close_path(pcr);
+    asPie:
+    begin
+      cairo_line_to(pcr, 0, 0);
+      cairo_close_path(pcr);
+    end;
+  end;
+
+  cairo_scale(pcr, 1.0/drx, 1.0/dry);
+
+  if AShape = asArc then
+  begin
+    ApplyPen;
+    cairo_stroke(pcr);
+  end else
+    FillAndStroke;
+  cairo_restore(pcr);
+end;
+
+procedure TGtk3DeviceContext.drawArcChordPieAngle(x1,y1,x2,y2,angle1_16,angle2_16: Integer; const AShape: TGtk3ArcShape);
+var
+  dx1, dy1, dx2, dy2: Double;
+  dcx, dcy, drx, dry: Double;
+  dLeft, dTop, dRight, dBot: Double;
+  startAngle, endAngle, ts, te, signX, signY: Double;
+  xInverted, yInverted, useArcCW: Boolean;
+begin
+  EnsureDefaultOperator;
+  dx1 := LToDX(x1);
+  dy1 := LToDY(y1);
+  dx2 := LToDX(x2);
+  dy2 := LToDY(y2);
+  if dx1 < dx2 then
+  begin
+    dLeft := dx1;
+    dRight := dx2;
+  end else
+  begin
+    dLeft := dx2;
+    dRight := dx1;
+  end;
+  if dy1 < dy2 then
+  begin
+    dTop := dy1;
+    dBot := dy2;
+  end else
+  begin
+    dTop := dy2;
+    dBot := dy1;
+  end;
+
+  drx := (dRight - dLeft) / 2.0;
+  dry := (dBot - dTop) / 2.0;
+  if (drx < 0.5) or (dry < 0.5) then
+    exit;
+  dcx := dLeft + drx;
+  dcy := dTop + dry;
+
+  xInverted := (FWindowExt.X <> 0) and (FViewPortExt.X <> 0) and ((FWindowExt.X < 0) <> (FViewPortExt.X < 0));
+  yInverted := (FWindowExt.Y <> 0) and (FViewPortExt.Y <> 0) and ((FWindowExt.Y < 0) <> (FViewPortExt.Y < 0));
+
+  useArcCW := xInverted xor yInverted xor (angle2_16 < 0);
+  if xInverted then
+    signX := -1.0
+  else
+    signX := 1.0;
+  if yInverted then
+    signY := -1.0
+  else
+    signY := 1.0;
+  ts := angle1_16 * Pi / (16.0 * 180.0);
+  te := (angle1_16 + angle2_16) * Pi / (16.0 * 180.0);
+  startAngle := ArcTan2(-Sin(ts) * signY, Cos(ts) * signX);
+  endAngle := ArcTan2(-Sin(te) * signY, Cos(te) * signX);
+
+  cairo_save(pcr);
+  cairo_translate(pcr, dcx + PixelOffset, dcy + PixelOffset);
+  cairo_scale(pcr, drx, dry);
+  cairo_new_path(pcr);
+
+  if useArcCW then
+  begin
+    if endAngle < startAngle then
+      endAngle := endAngle + 2.0 * Pi;
+    cairo_arc(pcr, 0, 0, 1, startAngle, endAngle);
+  end else
+  begin
+    if endAngle > startAngle then
+      endAngle := endAngle - 2.0 * Pi;
+    cairo_arc_negative(pcr, 0, 0, 1, startAngle, endAngle);
+  end;
+  case AShape of
+    asChord: cairo_close_path(pcr);
+    asPie:
+    begin
+      cairo_line_to(pcr, 0, 0);
+      cairo_close_path(pcr);
+    end;
+  end;
+  cairo_scale(pcr, 1.0/drx, 1.0/dry);
+  if AShape = asArc then
+  begin
+    ApplyPen;
+    cairo_stroke(pcr);
+  end else
+    FillAndStroke;
+  cairo_restore(pcr);
 end;
 
 procedure TGtk3DeviceContext.drawPolyLine(P: PPoint; NumPts: Integer);
@@ -2677,9 +3423,9 @@ var
 begin
   EnsureDefaultOperator;
   ApplyPen;
-  cairo_move_to(pcr, P[0].X - WindowOrg.X + PixelOffset, P[0].Y - WindowOrg.Y + PixelOffset);
+  cairo_move_to(pcr, LToDX(P[0].X) + PixelOffset, LToDY(P[0].Y) + PixelOffset);
   for i := 1 to NumPts-1 do
-    cairo_line_to(pcr, P[i].X - WindowOrg.X + PixelOffset, P[i].Y - WindowOrg.Y + PixelOffset);
+    cairo_line_to(pcr, LToDX(P[i].X) + PixelOffset, LToDY(P[i].Y) + PixelOffset);
   cairo_stroke(pcr);
 end;
 
@@ -2692,10 +3438,10 @@ begin
 
   cairo_new_path(pcr);
 
-  cairo_move_to(pcr, P[0].X - WindowOrg.X + PixelOffset, P[0].Y - WindowOrg.Y + PixelOffset);
+  cairo_move_to(pcr, LToDX(P[0].X) + PixelOffset, LToDY(P[0].Y) + PixelOffset);
 
   for i := 1 to NumPts - 1 do
-    cairo_line_to(pcr, P[i].X - WindowOrg.X + PixelOffset, P[i].Y - WindowOrg.Y + PixelOffset);
+    cairo_line_to(pcr, LToDX(P[i].X) + PixelOffset, LToDY(P[i].Y) + PixelOffset);
 
   cairo_close_path(pcr);
 
@@ -2738,19 +3484,17 @@ begin
   begin
     if i = 0 then
     begin
-      cairo_move_to(pcr, P[i].X - WindowOrg.X + PixelOffset, P[i].Y - WindowOrg.Y + PixelOffset);
+      cairo_move_to(pcr, LToDX(P[i].X) + PixelOffset, LToDY(P[i].Y) + PixelOffset);
       Inc(i);
     end
     else if not Continuous then
     begin
-      cairo_line_to(pcr, P[i].X - WindowOrg.X + PixelOffset, P[i].Y - WindowOrg.Y + PixelOffset);
+      cairo_line_to(pcr, LToDX(P[i].X) + PixelOffset, LToDY(P[i].Y) + PixelOffset);
       Inc(i);
     end;
 
-    cairo_curve_to(pcr,
-                   P[i].X - WindowOrg.X + PixelOffset, P[i].Y - WindowOrg.Y + PixelOffset,
-                   P[i + 1].X - WindowOrg.X + PixelOffset, P[i + 1].Y - WindowOrg.Y + PixelOffset,
-                   P[i + 2].X - WindowOrg.X + PixelOffset, P[i + 2].Y - WindowOrg.Y + PixelOffset);
+    cairo_curve_to(pcr, LToDX(P[i].X) + PixelOffset, LToDY(P[i].Y) + PixelOffset,
+      LToDX(P[i + 1].X) + PixelOffset, LToDY(P[i + 1].Y) + PixelOffset, LToDX(P[i + 2].X) + PixelOffset, LToDY(P[i + 2].Y) + PixelOffset);
     Inc(i, 3);
   end;
 
@@ -2787,6 +3531,7 @@ end;
 procedure TGtk3DeviceContext.fillRect(x, y, w, h: Integer; ABrush: HBRUSH);
 var
   ATempBrush: TGtk3Brush;
+  DevX, DevY, DevW, DevH: Integer;
 begin
   {$ifdef VerboseGtk3DeviceContext}
   //DebugLn('TGtk3DeviceContext.fillRect ',Format('x %d y %d w %d h %d',[x, y, w, h]));
@@ -2812,20 +3557,26 @@ begin
 
   applyBrush;
 
+  DevX := LToDX(x);
+  DevY := LToDY(y);
+  DevW := LToDX(x + w) - DevX;
+  DevH := LToDY(y + h) - DevY;
+
   if (w = 1) or (h = 1) then // #42049
   begin
-    cairo_rectangle(pcr, x - WindowOrg.X + PixelOffset, y - WindowOrg.Y + PixelOffset, w, h);
+    cairo_rectangle(pcr, DevX + PixelOffset, DevY + PixelOffset, DevW, DevH);
     cairo_fill(pcr);
   end
   else // original solution, ref.to #36374
   begin
-    cairo_rectangle(pcr, x - WindowOrg.X + PixelOffset, y - WindowOrg.Y + PixelOffset, w - 1, h - 1);
+    cairo_rectangle(pcr, DevX + PixelOffset, DevY + PixelOffset, DevW - 1, DevH - 1);
     if (CurrentBrush.Style <> BS_NULL) then
     begin
       cairo_fill_preserve(pcr); // Preserve path for border
       // Must paint border, filling is not enough
       SetSourceColor(FCurrentBrush.Color);
       cairo_set_line_width(pcr, 1);
+      cairo_set_dash(pcr, nil, 0, 0);
       cairo_stroke(pcr);
     end;
   end;
@@ -2878,36 +3629,31 @@ end;
 
 function TGtk3DeviceContext.RoundRect(X1, Y1, X2, Y2: Integer; RX, RY: Integer): Boolean;
 var
-  DX, DY,drx,dry: Double;
+  DX1, DY1, DX2, DY2, drx, dry: Double;
 begin
   Result := False;
-  cairo_surface_get_device_offset(cairo_get_target(pcr), @DX, @DY);
-  DX := DX+PixelOffset;
-  DY := DY+PixelOffset;
-  drx:=rx/2;
-  dry:=ry/2;
+  DX1 := LToDX(X1) + PixelOffset;
+  DY1 := LToDY(Y1) + PixelOffset;
+  DX2 := LToDX(X2) + PixelOffset;
+  DY2 := LToDY(Y2) + PixelOffset;
+  drx := (LToDX(X1 + RX) - LToDX(X1)) / 2.0;
+  dry := (LToDY(Y1 + RY) - LToDY(Y1)) / 2.0;
 
-  //Include window origin in the translate so all coords below are in cairo surface space
-  DX := DX - WindowOrg.X;
-  DY := DY - WindowOrg.Y;
-  cairo_translate(pcr, DX, DY);
-  try
-    cairo_new_path(pcr);
-    cairo_move_to(pcr, X1+dRX, Y1);
-    cairo_line_to(pcr, X2-dRX-PixelOffset, Y1);
-    EllipseArcPath(X2-dRX-PixelOffset, Y1+dRY, dRX, dRY, -PI/2, 0, True, True);
-    cairo_line_to(pcr, X2-PixelOffset, Y2-dRY-PixelOffset);
-    EllipseArcPath(X2-dRX-PixelOffset, Y2-dRY-PixelOffset, dRX, dRY, 0, PI/2, True, True);
-    cairo_line_to(pcr, X1+dRX, Y2-PixelOffset);
-    EllipseArcPath(X1+dRX, Y2-dRY-PixelOffset, dRX, dRY, PI/2, PI, True, True);
-    cairo_line_to(pcr, X1, Y1+dRX);
-    EllipseArcPath(X1+dRX, Y1+dRY, dRX, dRY, PI, PI*1.5, True, True);
-    cairo_close_path(pcr);
-    FillAndStroke;
-    Result := True;
-  finally
-    cairo_translate(pcr, -DX, -DY);
-  end;
+  cairo_new_path(pcr);
+  cairo_move_to(pcr, DX1+dRX, DY1);
+  cairo_line_to(pcr, DX2-dRX-PixelOffset, DY1);
+  EllipseArcPath(DX2-dRX-PixelOffset, DY1+dRY, dRX, dRY, -PI/2, 0, True, True);
+
+  cairo_line_to(pcr, DX2-PixelOffset, DY2-dRY-PixelOffset);
+  EllipseArcPath(DX2-dRX-PixelOffset, DY2-dRY-PixelOffset, dRX, dRY, 0, PI/2, True, True);
+  cairo_line_to(pcr, DX1+dRX, DY2-PixelOffset);
+  EllipseArcPath(DX1+dRX, DY2-dRY-PixelOffset, dRX, dRY, PI/2, PI, True, True);
+  cairo_line_to(pcr, DX1, DY1+dRX);
+  EllipseArcPath(DX1+dRX, DY1+dRY, dRX, dRY, PI, PI*1.5, True, True);
+  cairo_close_path(pcr);
+
+  FillAndStroke;
+  Result := True;
 end;
 
 function TGtk3DeviceContext.drawFrameControl(arect:TRect;uType,uState:cardinal):boolean;
@@ -2917,6 +3663,7 @@ var
   w:PgtkWidget;
   State: TGtkStateFlags;
   aOldAntiAlias: Tcairo_antialias_t;
+  dL, dT, dR, dB, dW, dH, t: Integer;
 begin
 
   Result := False;
@@ -2961,30 +3708,47 @@ begin
 
   path := w^.get_path;
 
-  with aRect do
+  dL := LToDX(aRect.Left);
+  dT := LToDY(aRect.Top);
+  dR := LToDX(aRect.Right);
+  dB := LToDY(aRect.Bottom);
+
+  if dL > dR then
   begin
-    if (uState and $1F) in [DFCS_BUTTONCHECK, DFCS_BUTTON3STATE] then
-    begin
-      aOldAntiAlias := cairo_get_antialias(pcr);
-      cairo_set_antialias(pcr, CAIRO_ANTIALIAS_BEST);
-      gtk_render_background(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-      gtk_render_frame(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-      gtk_render_check(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-      cairo_set_antialias(pcr, aOldAntiAlias);
-    end else
-    if (uState and DFCS_BUTTONRADIO) <> 0 then
-    begin
-      aOldAntiAlias := cairo_get_antialias(pcr);
-      cairo_set_antialias(pcr, CAIRO_ANTIALIAS_BEST);
-      gtk_render_background(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-      gtk_render_frame(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-      gtk_render_option(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-      cairo_set_antialias(pcr, aOldAntiAlias);
-    end else
-    begin
-      gtk_render_background(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-      gtk_render_frame(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-    end;
+    t := dL;
+    dL := dR;
+    dR := t;
+  end;
+  if dT > dB then
+  begin
+    t := dT;
+    dT := dB;
+    dB := t;
+  end;
+  dW := dR - dL;
+  dH := dB - dT;
+
+  if (uState and $1F) in [DFCS_BUTTONCHECK, DFCS_BUTTON3STATE] then
+  begin
+    aOldAntiAlias := cairo_get_antialias(pcr);
+    cairo_set_antialias(pcr, CAIRO_ANTIALIAS_BEST);
+    gtk_render_background(Context, pcr, dL, dT, dW, dH);
+    gtk_render_frame(Context, pcr, dL, dT, dW, dH);
+    gtk_render_check(Context, pcr, dL, dT, dW, dH);
+    cairo_set_antialias(pcr, aOldAntiAlias);
+  end else
+  if (uState and DFCS_BUTTONRADIO) <> 0 then
+  begin
+    aOldAntiAlias := cairo_get_antialias(pcr);
+    cairo_set_antialias(pcr, CAIRO_ANTIALIAS_BEST);
+    gtk_render_background(Context, pcr, dL, dT, dW, dH);
+    gtk_render_frame(Context, pcr, dL, dT, dW, dH);
+    gtk_render_option(Context, pcr, dL, dT, dW, dH);
+    cairo_set_antialias(pcr, aOldAntiAlias);
+  end else
+  begin
+    gtk_render_background(Context, pcr, dL, dT, dW, dH);
+    gtk_render_frame(Context, pcr, dL, dT, dW, dH);
   end;
   Context^.restore;
 
@@ -2993,28 +3757,53 @@ end;
 
 function TGtk3DeviceContext.drawFocusRect(const aRect: TRect): boolean;
 var
-  Context: PGtkStyleContext;
-  UnRefContext: boolean;
+  X1, Y1, X2, Y2, i, t: Integer;
 begin
   Result := False;
-  UnRefContext := False;
-  if Parent <> nil then
-    Context := Parent^.get_style_context
-  else
+  if not Assigned(pcr) then
+    Exit;
+  X1 := LToDX(aRect.Left);
+  Y1 := LToDY(aRect.Top);
+  X2 := LToDX(aRect.Right);
+  Y2 := LToDY(aRect.Bottom);
+
+  if X1 > X2 then
   begin
-    UnRefContext := True;
-    Context:=TGtkStyleContext.new();
-    Context^.add_class('button');
+    t := X1;
+    X1 := X2;
+    X2 := t;
   end;
-  if Context = nil then
+
+  if Y1 > Y2 then
   begin
-    DebugLn('WARNING: TGtk3WidgetSet.DrawFocusRect drawing focus on non widget context isn''t implemented.');
-    exit;
+    t := Y1;
+    Y1 := Y2;
+    Y2 := t;
   end;
-  with aRect do
-    gtk_render_focus(Context, pcr, Left - WindowOrg.X, Top - WindowOrg.Y, Right - Left, Bottom - Top);
-  if UnRefContext then
-    Context^.unref;
+
+  if (X2 <= X1) or (Y2 <= Y1) then
+    Exit;
+  cairo_save(pcr);
+  cairo_set_antialias(pcr, CAIRO_ANTIALIAS_NONE);
+  cairo_set_operator(pcr, CAIRO_OPERATOR_DIFFERENCE);
+  cairo_set_source_rgb(pcr, 1, 1, 1);
+  cairo_new_path(pcr);
+  i := X1;
+  while i < X2 do
+  begin
+    cairo_rectangle(pcr, i, Y1, 1, 1);
+    cairo_rectangle(pcr, i, Y2 - 1, 1, 1);
+    Inc(i, 2);
+  end;
+  i := Y1 + 2;
+  while i < Y2 - 1 do
+  begin
+    cairo_rectangle(pcr, X1, i, 1, 1);
+    cairo_rectangle(pcr, X2 - 1, i, 1, 1);
+    Inc(i, 2);
+  end;
+  cairo_fill(pcr);
+  cairo_restore(pcr);
   Result := True;
 end;
 
@@ -3082,19 +3871,29 @@ var
 begin
   if not Assigned(pcr) then
     exit(False);
-  X := X - WindowOrg.X;
-  Y := Y - WindowOrg.Y;
+  X := LToDX(X);
+  Y := LToDY(Y);
   EnsureDefaultOperator;
   ApplyPen;
 
   if FXorMode then
   begin
     cairo_new_path(pcr);
-    cairo_move_to(pcr, FLastPenX, FLastPenY);
-    cairo_line_to(pcr, X + PixelOffset, Y + PixelOffset);
-    cairo_stroke(pcr);
-    FLastPenX := X + PixelOffset;
-    FLastPenY := Y + PixelOffset;
+    if fCurrentPen.Width <= 1 then
+    begin
+      cairo_move_to(pcr, FLastPenX + PixelOffset, FLastPenY + PixelOffset);
+      cairo_line_to(pcr, X + PixelOffset, Y + PixelOffset);
+      cairo_stroke(pcr);
+      FLastPenX := X;
+      FLastPenY := Y;
+    end else
+    begin
+      cairo_move_to(pcr, FLastPenX, FLastPenY);
+      cairo_line_to(pcr, X + PixelOffset, Y + PixelOffset);
+      cairo_stroke(pcr);
+      FLastPenX := X + PixelOffset;
+      FLastPenY := Y + PixelOffset;
+    end;
     Result := True;
     Exit;
   end;
@@ -3157,18 +3956,22 @@ begin
         cairo_line_to(pcr,X+PixelOffset, Y+PixelOffset);
       end;
     end else
+    begin
+      cairo_move_to(pcr, FLastPenX, FLastPenY);
       cairo_line_to(pcr,X+PixelOffset, Y+PixelOffset);
+    end;
 
   end else
+  begin
+    cairo_move_to(pcr, FLastPenX, FLastPenY);
     cairo_line_to(pcr,X+PixelOffset, Y+PixelOffset);
+  end;
 
   if cairo_has_current_point(pcr)<>0 then
     cairo_get_current_point(pcr, @fLastPenX, @fLastPenY);
-  //issue #42082, stroke with pens width <= 1
-  if FXorMode or (fCurrentPen.Width <= 1) then
-    cairo_stroke(pcr)
-  else
-    cairo_stroke_preserve(pcr);
+  cairo_stroke(pcr);
+  if (not FXorMode) and (fCurrentPen.Width > 1) then
+    cairo_move_to(pcr, fLastPenX, fLastPenY);
   Result := True;
 end;
 
@@ -3188,17 +3991,16 @@ begin
     if cairo_has_current_point(pcr)<>0 then
     begin
       cairo_get_current_point(pcr, @dx, @dy);
-      OldPoint^.X := Round(dx) + WindowOrg.X;
-      OldPoint^.Y := Round(dy) + WindowOrg.Y;
+      OldPoint^.X := DToLX(Round(dx));
+      OldPoint^.Y := DToLY(Round(dy));
     end else
     begin
-      OldPoint^.X := Round(fLastPenX) + WindowOrg.X;
-      OldPoint^.Y := Round(fLastPenY) + WindowOrg.Y;
+      OldPoint^.X := DToLX(Round(fLastPenX));
+      OldPoint^.Y := DToLY(Round(fLastPenY));
     end;
   end;
-  //Convert logical coords to cairo surface coords
-  CairoX := X - WindowOrg.X;
-  CairoY := Y - WindowOrg.Y;
+  CairoX := LToDX(X);
+  CairoY := LToDY(Y);
   dx := CairoX;
   dy := CairoY;
   if CurrentPen.Width > 1 then
@@ -3216,28 +4018,13 @@ begin
 end;
 
 function TGtk3DeviceContext.SetClipRegion(ARgn: TGtk3Region): Integer;
-var
-  DevRgn: Pcairo_region_t;
 begin
   Result := SimpleRegion;
   if Assigned(pcr) then
   begin
     cairo_reset_clip(pcr);
-    {Apply WindowOrg offset to clip region, same as drawing functions do,
-     so clip and drawing land at the same device position. eg issue #42162,
-     now gtk3 works even better than gtk2 since it does not need
-     gtk define in virtualtrees, so more winapi compatible. zeljan}
-    if (WindowOrg.X <> 0) or (WindowOrg.Y <> 0) then
-    begin
-      DevRgn := cairo_region_copy(ARgn.FHandle);
-      cairo_region_translate(DevRgn, -WindowOrg.X, -WindowOrg.Y);
-      gdk_cairo_region(pcr, DevRgn);
-      cairo_region_destroy(DevRgn);
-    end
-    else
-      gdk_cairo_region(pcr, ARgn.FHandle);
+    gdk_cairo_region(pcr, ARgn.FHandle);
     cairo_clip(pcr);
-    //Mirror the clip region so GetClipRGN can return the exact region
     if FClipRegion <> nil then
       cairo_region_destroy(FClipRegion);
     FClipRegion := cairo_region_copy(ARgn.FHandle);
@@ -3331,6 +4118,8 @@ begin
 end;
 
 procedure TGtk3DeviceContext.Save;
+var
+  SavedState: PGtk3DCSavedState;
 begin
   cairo_save(pcr);
   //Push current FClipRegion so Restore can bring it back
@@ -3341,12 +4130,45 @@ begin
   //Push WindowOrg so Restore brings it back, SetWindowOrgEx no longer uses cairo_translate
   FClipStack.Add({%H-}Pointer(PtrInt(WindowOrg.X)));
   FClipStack.Add({%H-}Pointer(PtrInt(WindowOrg.Y)));
+  New(SavedState);
+  SavedState^.PenColor := FCurrentPen.FColor;
+  SavedState^.PenWidth := FCurrentPen.FWidth;
+  SavedState^.PenStyle := FCurrentPen.FStyle;
+  SavedState^.PenMode := FCurrentPen.FPenMode;
+  SavedState^.PenCosmetic := FCurrentPen.FCosmetic;
+  SavedState^.PenEndCap := FCurrentPen.FEndCap;
+  SavedState^.PenJoinStyle := FCurrentPen.FJoinStyle;
+  SavedState^.PenIsExtPen := FCurrentPen.FIsExtPen;
+  SavedState^.PenLogPen := FCurrentPen.LogPen;
+  SavedState^.PenExtPenStyle := FCurrentPen.ExtPenStyle;
+  SavedState^.PenExtPenBrush := FCurrentPen.ExtPenBrush;
+  SetLength(SavedState^.PenDashes, Length(FCurrentPen.Dashes));
+  if Length(FCurrentPen.Dashes) > 0 then
+    Move(FCurrentPen.Dashes[0], SavedState^.PenDashes[0],
+      Length(FCurrentPen.Dashes) * SizeOf(DWord));
+  SavedState^.BrushColor := FCurrentBrush.FColor;
+  SavedState^.BrushStyle := FCurrentBrush.FStyle;
+  SavedState^.BrushLogBrush := FCurrentBrush.LogBrush;
+  SavedState^.FontObj := FCurrentFont;
+  SavedState^.BkColor := FBkColor;
+  SavedState^.BkMode := FBkMode;
+  SavedState^.LastApplied := FLastApplied;
+  SavedState^.TextColor := FCurrentTextColor;
+  SavedState^.XorMode := FXorMode;
+  SavedState^.XorROP := FXorROP;
+  SavedState^.MapMode := FMapMode;
+  SavedState^.WindowExt := FWindowExt;
+  SavedState^.ViewPortExt := FViewPortExt;
+  SavedState^.ViewPortOrg := FViewPortOrg;
+  SavedState^.HasTransf := FHasTransf;
+  FSavedStateStack.Add(SavedState);
   inc(FDCSaveCounter);
 end;
 
 procedure TGtk3DeviceContext.Restore;
 var
   Saved: Pcairo_region_t;
+  SavedState: PGtk3DCSavedState;
 begin
   dec(FDCSaveCounter);
   cairo_restore(pcr);
@@ -3368,6 +4190,58 @@ begin
     if FClipRegion <> nil then
       cairo_region_destroy(FClipRegion);
     FClipRegion := Saved; //may be nil = no explicit clip
+  end;
+  if FSavedStateStack.Count > 0 then
+  begin
+    SavedState := PGtk3DCSavedState(FSavedStateStack.Last);
+    FSavedStateStack.Delete(FSavedStateStack.Count - 1);
+    FScratchPen.FColor := SavedState^.PenColor;
+    FScratchPen.FWidth := SavedState^.PenWidth;
+    FScratchPen.FStyle := SavedState^.PenStyle;
+    FScratchPen.FPenMode := SavedState^.PenMode;
+    FScratchPen.FCosmetic := SavedState^.PenCosmetic;
+    FScratchPen.FEndCap := SavedState^.PenEndCap;
+    FScratchPen.FJoinStyle := SavedState^.PenJoinStyle;
+    FScratchPen.FIsExtPen := SavedState^.PenIsExtPen;
+    FScratchPen.LogPen := SavedState^.PenLogPen;
+    FScratchPen.ExtPenStyle := SavedState^.PenExtPenStyle;
+    FScratchPen.ExtPenBrush := SavedState^.PenExtPenBrush;
+    SetLength(FScratchPen.Dashes, Length(SavedState^.PenDashes));
+    if Length(SavedState^.PenDashes) > 0 then
+      Move(SavedState^.PenDashes[0], FScratchPen.Dashes[0],
+        Length(SavedState^.PenDashes) * SizeOf(DWord));
+    FCurrentPen := FScratchPen;
+    FScratchBrush.FColor := SavedState^.BrushColor;
+    FScratchBrush.FStyle := SavedState^.BrushStyle;
+    FScratchBrush.LogBrush := SavedState^.BrushLogBrush;
+    FCurrentBrush := FScratchBrush;
+    FCurrentFont := SavedState^.FontObj;
+    SetBkColor(SavedState^.BkColor);
+    FBkMode := SavedState^.BkMode;
+    FCurrentTextColor := SavedState^.TextColor;
+    FLastApplied := SavedState^.LastApplied;
+    if FXorMode and (not SavedState^.XorMode) then
+      FlushPendingXor;
+    if (not FXorMode) and SavedState^.XorMode then
+    begin
+      FXorROP := SavedState^.XorROP;
+      FXorMode := True;
+      if SavedState^.XorROP = R2_NOTXORPEN then
+        SetXorMode(FXorSurface, CAIRO_OPERATOR_DIFFERENCE)
+      else
+        SetXorMode(FXorSurface, CAIRO_OPERATOR_XOR);
+    end;
+    FMapMode := SavedState^.MapMode;
+    FWindowExt := SavedState^.WindowExt;
+    FViewPortExt := SavedState^.ViewPortExt;
+    FViewPortOrg := SavedState^.ViewPortOrg;
+    FHasTransf := SavedState^.HasTransf;
+    case FLastApplied of
+      claPen: ApplyPen;
+      claBrush: ApplyBrush;
+      claFontColor: SetSourceColor(TColor(FCurrentTextColor));
+    end;
+    Dispose(SavedState);
   end;
 end;
 

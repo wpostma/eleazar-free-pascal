@@ -27,7 +27,6 @@ type
     _onOpenURLObserver: TCocoaAppOnOpenURLNotify;
     // Sandboxing
     {$ifdef COCOAPPRUNNING_OVERRIDEPROPERTY}
-    _isRunning : Boolean;
     _stopped : Boolean;
     {$endif}
   private
@@ -247,31 +246,27 @@ var
   Cancel: Boolean;
   Reason: NSAppleEventDescriptor;
 begin
-  Cancel := False;
+  Cancel:= False;
   // Check if it's a system-wide event
-  Reason := event.attributeDescriptorForKeyword(kEventParamReason);
-  if (Reason <> nil) and
-     ((Reason.typeCodeValue = kAEQuitAll) or
+  Reason := event.paramDescriptorForKeyword(kEventParamReason);
+  if (Reason = nil) or
+     (((Reason.typeCodeValue = kAEQuitAll) or
       (reason.typeCodeValue = kAEReallyLogOut) or
       (reason.typeCodeValue = kAERestart) or
-      (reason.typeCodeValue = kAEShutDown)) then
+      (reason.typeCodeValue = kAEShutDown))) then
   begin
     Application.IntfQueryEndSession(Cancel);
     if not Cancel then
       Application.IntfEndSession;
   end;
-  // Try to quit
-  if not Cancel then
-  begin
-    if Assigned(CocoaConfigApplication.events.onQuitApp) then
-      CocoaConfigApplication.events.onQuitApp(PtrInt(nil))
-    else if Assigned(Application.MainForm) then
-      Application.MainForm.Close
-    else
+
+  if NOT Cancel then begin
+    if NOT Application.Terminated then
       Application.Terminate;
     if Assigned(WakeMainThread) then
       WakeMainThread(nil);
   end;
+
   // Let caller know if the shutdown was cancelled
   if (not Application.Terminated) and (replyEvent.descriptorType <> typeNull) then
     replyEvent.setParamDescriptor_forKeyword(NSAppleEventDescriptor.descriptorWithInt32(userCanceledErr), keyErrorNumber);
@@ -291,154 +286,93 @@ begin
 end;
 {$endif}
 
-procedure ForwardMouseMove(app: NSApplication; theEvent: NSEvent);
-var
-  w   : NSWindow;
-  ev  : NSEvent;
-  p   : NSPoint;
-  wfr : NSRect;
-begin
-  if not app.isActive then
-    exit;
-
-  p := theEvent.mouseLocation;
-  w := TCocoaWindowUtil.getWindowAtPos(p);;
-
-  if Assigned(w) then
-  begin
-    wfr := w.contentRectForFrameRect(w.frame);
-    // if mouse outside of ClientFrame of Window,
-    // Cursor should be forced to default.
-    // see also: https://gitlab.com/freepascal.org/lazarus/lazarus/-/issues/40515
-    if not NSPointInRect(p, wfr) then
-    begin
-      if Screen.Cursor=crDefault then
-        CursorHelper.ForceSetDefaultCursor
-      else
-        CursorHelper.SetScreenCursor;
-      Application.DoBeforeMouseMessage( nil );
-    end;
-  end
-  else
-  begin
-    Application.DoBeforeMouseMessage( nil );
-    Exit;
-  end;
-
-  if (not Assigned(theEvent.window)) or (w=theEvent.window) then
-    Exit;
-
-  p.x := p.x - w.frame.origin.x;
-  p.y := p.y - w.frame.origin.y;
-  ev := NSEvent.mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure(
-    theEvent.type_,
-    p,
-    theEvent.modifierFlags,
-    theEvent.timestamp,
-    w.windowNumber,
-    theEvent.context,
-    theEvent.eventNumber,
-    theEvent.clickCount,
-    theEvent.pressure
-  );
-  w.sendEvent(ev);
-end;
-
 procedure TCocoaApplication.sendEvent(theEvent: NSEvent);
 var
   cb : ICommonCallback;
-  wnd: TCocoaWindow;
   allowcocoa : Boolean;
   idx: integer;
   win : NSWindow;
   responder : NSResponder;
+
+  procedure init;
+  begin
+    idx := CocoaWidgetSetBaseService.countWaitingReleasedLCLObjects;
+
+    responder := nil;
+    cb := nil;
+
+    win:= theEvent.window;
+    if NOT Assigned(win) then
+      win := self.keyWindow;
+
+    if NOT Assigned(win) then
+      Exit;
+
+    responder:= win.firstResponder;
+    cb:= responder.lclGetCallback;
+  end;
+
+  procedure deinit;
+  begin
+    CocoaWidgetSetBaseService.releaseWaitingLCLObjects(idx);
+  end;
+
+  procedure setCocoaOnlyStateBeforeCocoa;
+  begin
+    case theEvent.type_ of
+      NSKeyDown:
+        // when NSKeyDown, always reset CocoaOnlyState
+        if responder.conformsToProtocol(objcprotocol(NSTextInputClientProtocol)) then
+          CocoaWidgetSetState.CocoaOnlyState := NSTextInputClientProtocol(responder).hasMarkedText
+        else
+          CocoaWidgetSetState.CocoaOnlyState := false;
+      NSKeyUp:
+        // when NSKeyUp, reset CocoaOnlyState only if it's false (last KeyDown set)
+        // keep true if CocoaOnlyState=true
+        if NOT CocoaWidgetSetState.CocoaOnlyState then begin
+          if responder.conformsToProtocol(objcprotocol(NSTextInputClientProtocol)) then
+            CocoaWidgetSetState.CocoaOnlyState := NSTextInputClientProtocol(responder).hasMarkedText;
+        end;
+    end;
+  end;
+
+  procedure setCocoaOnlyStateAfterCocoa;
+  begin
+    case theEvent.type_ of
+      NSKeyDown,
+      NSKeyUp,
+      NSFlagsChanged: ;
+      else
+        Exit;
+    end;
+
+    if CocoaWidgetSetState.CocoaOnlyState then
+      Exit;
+
+    // retest IME state
+    if responder.conformsToProtocol(objcprotocol(NSTextInputClientProtocol)) then
+      CocoaWidgetSetState.CocoaOnlyState:= NSTextInputClientProtocol(responder).hasMarkedText;
+  end;
+
 begin
   {$ifdef COCOALOOPNATIVE}
   try
   {$endif}
-  idx := CocoaWidgetSetBaseService.countWaitingReleasedLCLObjects;
-  win := theEvent.window;
-  if not Assigned(win) then win := self.keyWindow;
-
-  responder := nil;
-  cb := nil;
-
-  if Assigned(win) then
-  begin
-    responder := win.firstResponder;
-    cb := responder.lclGetCallback;
-    if Assigned(cb) then
-    begin
-      case theEvent.type_ of
-        NSKeyDown:
-          // when NSKeyDown, always reset CocoaOnlyState
-          if responder.conformsToProtocol(objcprotocol(NSTextInputClientProtocol)) then
-            cb.CocoaOnlyState := NSTextInputClientProtocol(responder).hasMarkedText
-          else
-            cb.CocoaOnlyState := false;
-        NSKeyUp:
-          // when NSKeyUp, reset CocoaOnlyState only if it's false (last KeyDown set)
-          // keep true if CocoaOnlyState=true
-          if not cb.CocoaOnlyState then
-          begin
-            if responder.conformsToProtocol(objcprotocol(NSTextInputClientProtocol)) then
-              cb.CocoaOnlyState := NSTextInputClientProtocol(responder).hasMarkedText;
-          end;
-      end;
-    end;
-  end;
-
+  init;
   try
-    if (theEvent.type_ = NSKeyDown) or (theEvent.type_ = NSKeyUp) or
-       (theEvent.type_ = NSFlagsChanged) then begin
-      if Assigned(cb) then
-      begin
-        try
-          if win.isKindOfClass_(TCocoaWindow) then begin
-            wnd := TCocoaWindow(win);
-            wnd._keyEvCallback := cb;
-          end
-          else
-            wnd := nil;
-
-          if cb.IsCocoaOnlyState then
-          begin
-            // in IME state
-            inherited sendEvent(theEvent);
-          end
-          else
-          begin
-            // not in IME state
-            cb.KeyEvBefore(theEvent, allowcocoa);
-            // may be triggered into IME state
-            if allowcocoa then
-              inherited sendEvent(theEvent);
-            // retest IME state
-            if responder.conformsToProtocol(objcprotocol(NSTextInputClientProtocol)) then
-              cb.CocoaOnlyState := NSTextInputClientProtocol(responder).hasMarkedText;
-            // if in IME state, pass KeyEvAfter
-            if not cb.CocoaOnlyState then
-              cb.KeyEvAfter;
-          end;
-        finally
-          if Assigned(wnd) then
-            wnd._keyEvCallback := nil;
-        end;
-        Exit;
-      end;
+    if Assigned(cb) then begin
+      setCocoaOnlyStateBeforeCocoa;
+      allowCocoa:= cb.handleEventBeforeCocoa( theEvent );
+      // may be triggered into IME state
+      if allowCocoa then
+        inherited sendEvent(theEvent);
+      setCocoaOnlyStateAfterCocoa;
+      cb.handleEventAfterCocoa( theEvent );
+    end else begin
+      inherited sendEvent(theEvent);
     end;
-
-    inherited sendEvent(theEvent);
-
-    if (theEvent.type_ = NSMouseMoved) then ForwardMouseMove(Self, theEvent);
-
-     // todo: this should be called for "Default" or "Modal" loops
-     NSApp.updateWindows;
-
   finally
-
-    CocoaWidgetSetBaseService.releaseWaitingLCLObjects(idx);
-
+    deinit;
   end;
   {$ifdef COCOALOOPNATIVE}
     if CocoaWidgetSet.FTerminating then stop(nil);
@@ -466,10 +400,68 @@ type
 function TCocoaApplication.nextEventMatchingMask_untilDate_inMode_dequeue(
   mask: NSUInteger; expiration: NSDate; mode: NSString; deqFlag: LCLObjCBoolean
   ): NSEvent;
-var
-  cb : ICommonCallback;
+
+  function callAppHighestHandler( const event: NSEvent ): NSEvent;
+  begin
+    {
+      Monitors from NSEvent.addLocalMonitorForEvents aren't called until
+      NSApplication.sendEvent, so it's not early enough to capture the tracking
+      run loop behavior below or to prevent key events going into KeyEvBefore, and
+      Application.OnUserInput doesn't allow filtering messages.
+      see also !351
+    }
+    Result:= event;
+    if NOT Assigned(Result) then
+      Exit;
+    if NOT Assigned(CocoaConfigApplication.events.highestHandler) then
+      Exit;
+    if CocoaConfigApplication.events.highestHandler(Result) then
+      Result:= nil;
+  end;
+
+  function processWakeupEvent( const event: NSEvent ): NSEvent;
+  begin
+    Result:= event;
+    if (Result.type_=NSApplicationDefined) and (Result.subtype=LazarusApplicationDefinedSubtypeWakeup) then
+      Result:= nil;
+  end;
+
+  function processTrackingMode( const event: NSEvent ): NSEvent;
+  var
+    trackedControl: NSObject;
+    cb : ICommonCallback;
+  begin
+    Result:= event;
+    trackedControl:= CocoaWidgetSetState.mouseEvent.trackedControl;
+
+    if NOT Assigned(trackedControl) then
+      Exit;
+
+    if (mode<>NSEventTrackingRunLoopMode) and NOT mode.isEqualToString(NSEventTrackingRunLoopMode) then
+      Exit;
+
+    if Result.type_ = NSLeftMouseUp then begin
+      //todo: send callback!
+      CocoaWidgetSetState.mouseEvent.trackedControl:= nil;
+      Exit;
+    end;
+
+    if NOT isMouseMoveEvent(Result.type_) then
+      Exit;
+
+    cb:= trackedControl.lclGetCallback;
+    if NOT Assigned(cb) then
+      Exit;
+
+    // if the mouse event was handled by LCL - just don't return it back to Cocoa
+    // i.e. needed for LCL to handle MouseMove events during DragAndDrop
+    // Cocoa should not process the mouseMove at this time!
+    if cb.MouseMove(Result) then
+      Result:= nil;
+  end;
+
 begin
-  CocoaWidgetSetState.prevKeyModifiers  := CocoaWidgetSetState.savedKeyModifiers;
+  CocoaWidgetSetState.keyEvent.prevModifiers:= CocoaWidgetSetState.keyEvent.savedModifiers;
 
   {$ifdef COCOALOOPHIJACK}
   if not isrun and Assigned(aloop) then begin
@@ -477,7 +469,7 @@ begin
     Result := nil;
     aloop();
     stop(nil); // this should stop the main loop
-    LoopHiJackEnded := true;
+    CocoaWidgetSetState.LoopHiJackEnded := true;
     exit;
   end;
   {$endif}
@@ -491,52 +483,22 @@ begin
     expiration, mode, deqFlag);
   {$endif}
 
-  {
-    Monitors from NSEvent.addLocalMonitorForEvents aren't called until
-    NSApplication.sendEvent, so it's not early enough to capture the tracking
-    run loop behavior below or to prevent key events going into KeyEvBefore, and
-    Application.OnUserInput doesn't allow filtering messages.
-    see also !351
-  }
-  if Assigned(Result) and Assigned(CocoaConfigApplication.events.highestHandler) then begin
-    if CocoaConfigApplication.events.highestHandler(Result) then
-      Exit;
-  end;
+  Result:= callAppHighestHandler( Result );
+  if NOT Assigned(Result) then
+    Exit;
 
-  if (Result.type_=NSApplicationDefined) and (Result.subtype=LazarusApplicationDefinedSubtypeWakeup) then
-    Result:= nil;
+  Result:= processWakeupEvent( Result );
 
-  if not Assigned(Result) then
-  begin
+  if NOT Assigned(Result) then begin
     {$ifdef COCOALOOPNATIVE}
     if Assigned(Application) then Application.Idle(true);
     {$endif}
     Exit;
   end;
 
-  CocoaWidgetSetState.savedKeyModifiers := Result.modifierFlags;
+  CocoaWidgetSetState.keyEvent.savedModifiers := Result.modifierFlags;
 
-  if ((mode = NSEventTrackingRunLoopMode) or mode.isEqualToString(NSEventTrackingRunLoopMode))
-    and Assigned(TrackedControl)
-  then
-  begin
-    if Result.type_ = NSLeftMouseUp then
-    begin
-      //todo: send callback!
-      TrackedControl := nil;
-    end
-    else
-    if isMouseMoveEvent(Result.type_) then
-    begin
-      cb := TrackedControl.lclGetCallback;
-      if Assigned(cb) then begin
-        // if the mouse event was handled by LCL - just don't return it back to Cocoa
-        // i.e. needed for LCL to handle MouseMove events during DragAndDrop
-        // Cocoa should not process the mouseMove at this time!
-        if cb.MouseMove(Result) then Result := nil;
-      end;
-    end;
-  end;
+  Result:= processTrackingMode( Result );
 end;
 
 procedure TCocoaApplication.lclSyncCheck(arg: id);

@@ -47,6 +47,7 @@ function GetDefaultGlyph(ResourceName: string; ScalePercent: Integer;
 var
   LRes: TLResource;
   OrigName: string;
+  aColor: TColor;
 begin
   OrigName := ResourceName;
   if ScalePercent<>100 then
@@ -62,9 +63,10 @@ begin
   if (Result is TBitmap) and not Result.Transparent // BMP left-bottom transparency
   and (Result.Width>0) and (Result.Height>0) then
   begin
+    aColor:=Result.Canvas.Pixels[0, Result.Height-1];
     Result.Transparent := True;
     Result.TransparentMode := tmFixed;
-    Result.TransparentColor := Result.Canvas.Pixels[0, Result.Height-1];
+    Result.TransparentColor := aColor;
   end;
   //if Result=nil then
   //  DebugLn(['[GetDefaultGlyph] MISSING "', ResourceName, '" (base="', OrigName,

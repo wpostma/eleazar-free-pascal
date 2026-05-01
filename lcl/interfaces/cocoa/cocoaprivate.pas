@@ -25,10 +25,71 @@ interface
 
 uses
   Types, Classes, SysUtils, LCLType, Controls, Forms, Graphics,
+  LCLMessageGlue, LMessages,
   MacOSAll, CocoaAll,
   CocoaConfig, Cocoa_Extra, CocoaUtils;
 
 type
+
+  { TCocoaKeyEventState }
+
+  TCocoaKeyEventState = record
+    keyCode: Word;                  // LCL Key Code
+    charCode: Word;                 // Ascii char, when possible (xx_(SYS)CHAR)
+    keyData: PtrInt;                // Modifiers (ctrl, alt, mouse buttons...)
+    utf8Character: TUTF8Char;       // char to send via IntfUtf8KeyPress
+    shouldSendCharMessage: Boolean; // Should we send char?
+    isSysKey: Boolean;              // Is alt (option) key down?
+    isKeyDown : Boolean;
+    handled: Boolean;
+
+    // Store state of key modifiers so that we can emulate keyup/keydown
+    // of keys like control, option, command, caps lock, shift
+    prevModifiers : NSUInteger;
+    savedModifiers : NSUInteger;
+  end;
+
+  { TCocoaMouseEventState }
+
+  TCocoaMouseEventState = record
+    isLastWheelHorz: Boolean;
+    lastDownUpTime: NSTimeInterval; // the last processed mouse Event
+    lastMouseWithForce: Boolean;
+
+    // todo: this should be a threadvar
+    trackedControl: NSObject;
+  end;
+
+  { TCocoaWidgetSetState }
+
+  TCocoaWidgetSetState = class
+  private
+    _lclSendingScrollWheelCount: Integer;
+    _isCocoaOnlyState: Boolean;
+  public
+    keyEvent: TCocoaKeyEventState;
+    mouseEvent: TCocoaMouseEventState;
+
+    currentKeyWindow: NSWindow;
+    killingFocus: Boolean;
+
+    lclCaptureControl: HWND;
+
+    {$ifdef COCOALOOPHIJACK}
+    // The flag is set to true once hi-jacked loop is finished (at the end of app)
+    // The flag is checked in Menus to avoid "double" Cmd+Q menu
+    LoopHiJackEnded: Boolean;
+    {$endif}
+  public
+    procedure releaseCapture; inline;
+
+    procedure lclBeginSendingScrollWheel; inline;
+    procedure lclEndSendingScrollWheel; inline;
+    function isLCLSendingScrollWheel: Boolean; inline;
+
+    // only Cocoa Event Mechanism (no LCL Event), if the IME is in use
+    property CocoaOnlyState: Boolean read _isCocoaOnlyState write _isCocoaOnlyState;
+  end;
 
   { TCocoaViewUtil }
 
@@ -58,7 +119,7 @@ type
 
   TCocoaControlUtil = class
   public
-    class procedure setStringValue(const c: NSControl; const S: String); inline;
+    class procedure setStringValue(const c: NSControl; const S: String);
     class procedure setStringValueAndSendEvent(const ctrl: NSControl; const text: String);
     class function getStringValue(const c: NSControl): String; inline;
     class function toMacOSTitle(const ATitle: String): NSString;
@@ -72,79 +133,69 @@ type
   { ICommonCallback }
 
   ICommonCallback = interface
+    // core event handle
+    function handleEventBeforeCocoa( const theEvent: NSEvent ): Boolean;
+    procedure handleEventAfterCocoa( const theEvent: NSEvent );
+
     // mouse events
-    function MouseUpDownEvent(Event: NSEvent; AForceAsMouseUp: Boolean = False; AOverrideBlock: Boolean = False): Boolean;
-    procedure MouseClick;
-    function MouseMove(Event: NSEvent): Boolean;
+    function MouseUpDownEvent(
+      const Event: NSEvent;
+      const AForceAsMouseUp: Boolean = False;
+      const AOverrideBlock: Boolean = False): Boolean;
+    function MouseMove(const Event: NSEvent): Boolean;
+    function scrollWheel(const Event: NSEvent): Boolean;
+    procedure scroll(
+      const isVert: Boolean;
+      const Pos: Integer;
+      const AScrollPart: NSScrollerPart = NSScrollerNoPart);
 
-    // KeyEvXXX methods were introduced to allow a better control
-    // over when Cocoa keys processing is being called.
-    // (The initial KeyEvent() replicates Carbon implementation, and it's not
-    // suitable for Cocoa, due to the use of OOP and the extual "inherited Key..."needs to be called
-    // where for Carbon there's a special fucntion to call the "next event handler" present)
-    //
-    // The desired use is as following:
-    // Call KeyEvPrepare and pass NSEvent object
-    // after that call KeyEvBefore and pass a flag if AllowCocoaHandle
-    //
-    // The call would populate the flag. If it's "True" you should call "inherited" method (to let Cocoa handle the key).
-    // If the flag returned "False", you should not call inherited.
-    //
-    // No matter what the flag value was you should call KeyEvAfter.
-    procedure KeyEvBefore(Event: NSEvent; out AllowCocoaHandle: boolean);
-    procedure KeyEvAfter;
-    procedure KeyEvAfterDown(out AllowCocoaHandle: boolean);
-    procedure KeyEvHandled;
-    procedure SetTabSuppress(ASuppress: Boolean);
+    procedure frameDidChange(const sender: id);
+    procedure boundsDidChange(const sender: id);
 
-    // only Cocoa Event Mechanism (no LCL Event), if the IME is in use
-    function IsCocoaOnlyState: Boolean;
-    procedure SetCocoaOnlyState( state:Boolean );
+    procedure Draw(const ctx: NSGraphicsContext; const bounds, dirty: NSRect);
+    procedure DrawOverlay(const ctx: NSGraphicsContext; const bounds, dirty: NSRect);
 
-    function scrollWheel(Event: NSEvent): Boolean;
-    function CanFocus: Boolean;
-    // size, pos events
-    procedure frameDidChange(sender: id);
-    procedure boundsDidChange(sender: id);
-    // misc events
-    procedure Draw(ctx: NSGraphicsContext; const bounds, dirty: NSRect);
-    procedure DrawBackground(ctx: NSGraphicsContext; const bounds, dirty: NSRect);
-    procedure DrawOverlay(ctx: NSGraphicsContext; const bounds, dirty: NSRect);
-    procedure BecomeFirstResponder;
-    procedure ResignFirstResponder;
-    procedure DidBecomeKeyNotification;
-    procedure DidResignKeyNotification;
-    function SendOnEditCut: Boolean;
-    function SendOnEditPaste: Boolean;
-    procedure SendOnChange;
-    procedure SendOnTextChanged;
-    procedure scroll(isVert: Boolean; Pos: Integer; AScrollPart: NSScrollerPart = NSScrollerNoPart);
-    // non event methods
-    function DeliverMessage(Msg: Cardinal; WParam: WParam; LParam: LParam): LResult;
     function GetPropStorage: TStringList;
     function GetContext: HDC;
     function GetTarget: TObject;
-    function GetHasCaret: Boolean;
     function GetCallbackObject: TObject;
-    procedure SetHasCaret(AValue: Boolean);
-    function GetIsOpaque: Boolean;
-    procedure SetIsOpaque(AValue: Boolean);
-    function GetShouldBeEnabled: Boolean;
+    function HandleFrame: NSView;
     // the method is called, when handle is being destroyed.
     // the callback object to stay alive a little longer than LCL object (Target)
     // thus it needs to know that LCL object has been destroyed.
     // After this called has been removed, any Cocoa events should not be
     // forwarded to LCL target
     procedure RemoveTarget;
+  end;
 
-    procedure InputClientInsertText(const utf8: string);
+  { TCocoaLCLMessageUtil }
 
-    function HandleFrame: NSView;
+  TCocoaLCLMessageUtil = class
+  public
+    class function deliverMessage(
+      const control: NSObject;
+      var msg ): LRESULT;
+    class function deliverMessage(
+      const control: NSObject;
+      const msg: Cardinal;
+      const WParam: WParam;
+      const LParam: LParam ): LResult;
 
-    // properties
-    property HasCaret: Boolean read GetHasCaret write SetHasCaret;
-    property IsOpaque: Boolean read GetIsOpaque write SetIsOpaque;
-    property CocoaOnlyState: Boolean read IsCocoaOnlyState write SetCocoaOnlyState;
+    class procedure BecomeFirstResponder( const cb: ICommonCallback ); overload;
+    class procedure BecomeFirstResponder( const control: NSObject ); overload;
+    class procedure ResignFirstResponder( const cb: ICommonCallback ); overload;
+    class procedure ResignFirstResponder( const control: NSObject ); overload;
+    class procedure DidBecomeKeyNotification( const control: NSObject );
+    class procedure DidResignKeyNotification( const control: NSObject );
+    class function SendOnEditCut( const control: NSObject ): Boolean;
+    class function SendOnEditPaste( const control: NSObject ): Boolean;
+    class procedure SendOnChange( const control: NSObject );
+    class procedure SendOnTextChanged( const control: NSObject );
+
+    class function IntfUTF8KeyPress(
+      const control: NSObject;
+      const str: string;
+      const isSysKey: Boolean ): Boolean;
   end;
 
   { LCLObjectExtension }
@@ -181,7 +232,6 @@ type
     procedure lclClearCallback; message 'lclClearCallback';
     function lclGetPropStorage: TStringList; message 'lclGetPropStorage';
     function lclGetTarget: TObject; message 'lclGetTarget';
-    function lclDeliverMessage(Msg: Cardinal; WParam: WParam; LParam: LParam): LResult; message 'lclDeliverMessage:::';
     function lclContentView: NSView; message 'lclContentView';
     procedure lclOffsetMousePos(var Point: NSPoint); message 'lclOffsetMousePos:';
     procedure lclExpectedKeys(var wantTabs, wantArrows, wantReturn, wantAll: Boolean); message 'lclExpectedKeys::::';
@@ -219,19 +269,36 @@ type
   end;
 
 var
-  // todo: this should be a threadvar
-  TrackedControl : NSObject = nil;
-
-  {$ifdef COCOALOOPHIJACK}
-  // The flag is set to true once hi-jacked loop is finished (at the end of app)
-  // The flag is checked in Menus to avoid "double" Cmd+Q menu
-  LoopHiJackEnded : Boolean = false;
-  {$endif}
+  CocoaWidgetSetState: TCocoaWidgetSetState;
 
 implementation
 
 type
   TWinControlAccess = class(TWinControl);
+
+{ TCocoaWidgetSetState }
+
+procedure TCocoaWidgetSetState.releaseCapture;
+begin
+  self.lclCaptureControl:= 0;
+end;
+
+procedure TCocoaWidgetSetState.lclBeginSendingScrollWheel;
+begin
+  inc( _lclSendingScrollWheelCount );
+end;
+
+procedure TCocoaWidgetSetState.lclEndSendingScrollWheel;
+begin
+  dec( _lclSendingScrollWheelCount );
+end;
+
+function TCocoaWidgetSetState.isLCLSendingScrollWheel: Boolean;
+begin
+  Result:= _lclSendingScrollWheelCount > 0;
+end;
+
+{ TCocoaViewUtil }
 
 class function TCocoaViewUtil.isLCLEnabled(obj: NSObject): Boolean;
 begin
@@ -256,18 +323,18 @@ end;
 
 class function TCocoaViewUtil.canLCLFocus(v: NSView): Boolean;
 var
-  cb: ICommonCallback;
+  target: TControl;
 begin
-  if Assigned(v) then
-  begin
-    cb := v.lclGetCallback;
-    if Assigned(cb) then
-      Result := cb.CanFocus
-    else
-      Result := true;
-  end
-  else
-    Result := false;
+  Result:= False;
+  if NOT Assigned(v) then
+    Exit;
+
+  Result:= True;
+  target:= TControl( v.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+
+  Result:= NOT (csDesigning in Target.ComponentState);
 end;
 
 class function TCocoaViewUtil.getSuperViewHeight(const view: NSView
@@ -394,7 +461,7 @@ end;
 
 { TCocoaControlUtil }
 
-class procedure TCocoaControlUtil.setStringValue(const c: NSControl; const S: String); inline;
+class procedure TCocoaControlUtil.setStringValue(const c: NSControl; const S: String);
 var
   ns: NSString;
 begin
@@ -418,8 +485,8 @@ var
 begin
   TCocoaControlUtil.setStringValue(ctrl, text);
   cb:= ctrl.lclGetcallback;
-  if Assigned(cb) then // cb.SendOnChange;
-    cb.SendOnTextChanged;
+  if Assigned(cb) then
+    TCocoaLCLMessageUtil.SendOnTextChanged(ctrl);
 end;
 
 class function TCocoaControlUtil.getStringValue(const c: NSControl): String; inline;
@@ -450,6 +517,182 @@ begin
     Result:= NSString.string_ // empty string
   else
     Result:= NSString.stringWithUTF8String( @t[1] );
+end;
+
+{ TCocoaLCLMessageUtil }
+
+class function TCocoaLCLMessageUtil.deliverMessage(
+  const control: NSObject;
+  var msg ): LRESULT;
+var
+  target: TControl;
+begin
+  target:= TControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+  Result:= LCLMessageGlue.DeliverMessage(target, msg);
+end;
+
+class function TCocoaLCLMessageUtil.deliverMessage(
+  const control: NSObject;
+  const msg: Cardinal;
+  const WParam: WParam;
+  const LParam: LParam): LResult;
+var
+  message: TLMessage;
+begin
+  Message.Msg := Msg;
+  Message.WParam := WParam;
+  Message.LParam := LParam;
+  Message.Result := 0;
+  Result := TCocoaLCLMessageUtil.deliverMessage(control, message);
+end;
+
+class procedure TCocoaLCLMessageUtil.BecomeFirstResponder( const cb: ICommonCallback);
+var
+  target: TControl;
+begin
+  if NOT Assigned(cb) then
+    Exit;
+
+  target:= TControl( cb.GetTarget );
+  if NOT Assigned(target) then
+    Exit;
+
+  // LCL is unable to determine the "already focused" message
+  // thus Cocoa related code is doing that.
+
+  //if not Target.Focused then
+    LCLSendSetFocusMsg(target);
+end;
+
+class procedure TCocoaLCLMessageUtil.BecomeFirstResponder( const control: NSObject );
+var
+  target: TControl;
+begin
+  target:= TControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+
+  LCLSendSetFocusMsg(target);
+end;
+
+class procedure TCocoaLCLMessageUtil.ResignFirstResponder( const cb: ICommonCallback );
+var
+  target: TControl;
+begin
+  if NOT Assigned(cb) then
+    Exit;
+
+  target:= TControl( cb.GetTarget );
+  if NOT Assigned(target) then
+    Exit;
+
+  CocoaWidgetSetState.killingFocus:= true;
+  try
+    LCLSendKillFocusMsg(target);
+  finally
+    CocoaWidgetSetState.killingFocus:= false;
+  end;
+end;
+
+class procedure TCocoaLCLMessageUtil.ResignFirstResponder( const control: NSObject );
+begin
+  TCocoaLCLMessageUtil.ResignFirstResponder( control.lclGetCallback );
+end;
+
+class procedure TCocoaLCLMessageUtil.DidBecomeKeyNotification( const control: NSObject );
+var
+  target: TControl;
+begin
+  target:= TControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+
+  LCLSendActivateMsg(target, WA_ACTIVE, false);
+  LCLSendSetFocusMsg(target);
+end;
+
+class procedure TCocoaLCLMessageUtil.DidResignKeyNotification( const control: NSObject );
+var
+  target: TControl;
+begin
+  target:= TControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+
+  if not Assigned(Target) then Exit;
+  LCLSendActivateMsg(Target, WA_INACTIVE, false);
+  LCLSendKillFocusMsg(Target);
+end;
+
+class function TCocoaLCLMessageUtil.SendOnEditCut(const control: NSObject): Boolean;
+var
+  target: TControl;
+begin
+  Result:= false;
+  target:= TControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+  Result:= SendSimpleMessage(target, LM_CUT)=0;
+end;
+
+class function TCocoaLCLMessageUtil.SendOnEditPaste(const control: NSObject): Boolean;
+var
+  target: TControl;
+begin
+  Result:= false;
+  target:= TControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+  Result:= SendSimpleMessage(target, LM_PASTE)=0;
+end;
+
+class procedure TCocoaLCLMessageUtil.SendOnChange(const control: NSObject);
+var
+  target: TControl;
+begin
+  target:= TControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+  SendSimpleMessage(target, LM_CHANGED);
+end;
+
+class procedure TCocoaLCLMessageUtil.SendOnTextChanged(const control: NSObject);
+var
+  target: TControl;
+begin
+  target:= TControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+  SendSimpleMessage(target, CM_TEXTCHANGED);
+end;
+
+class function TCocoaLCLMessageUtil.IntfUTF8KeyPress(
+  const control: NSObject;
+  const str: String;
+  const isSysKey: Boolean ): Boolean;
+var
+  target: TWinControl;
+  i : integer;
+  c : integer;
+  ch : TUTF8Char;
+begin
+  Result:= False;
+  target:= TWinControl( control.lclGetTarget );
+  if NOT Assigned(target) then
+    Exit;
+
+  if (str = '') then
+    Exit;
+
+  i:=1;
+  while (i<=length(str)) do begin
+    c := Utf8CodePointLen(@str[i], length(str)-i+1, False);
+    ch := Copy(str, i, c);
+    Result:= target.IntfUTF8KeyPress(ch, 1, isSysKey);
+    inc(i, c);
+  end;
 end;
 
 { LCLObjectExtension }
@@ -556,17 +799,6 @@ begin
     Result := nil;
 end;
 
-function LCLObjectExtension.lclDeliverMessage(Msg: Cardinal; WParam: WParam; LParam: LParam): LResult;
-var
-  Callback: ICommonCallback;
-begin
-  Callback := lclGetCallback;
-  if Assigned(Callback) then
-    Result := Callback.DeliverMessage(Msg, WParam, LParam)
-  else
-    Result := 0;
-end;
-
 function LCLObjectExtension.lclContentView: NSView;
 begin
   Result := nil;
@@ -599,36 +831,7 @@ begin
   Result := false;
 end;
 
-{ LCLControlExtension }
-
-function RectToViewCoord(view: NSView; const r: TRect): NSRect;
-var
-  b: NSRect;
-begin
-  b := view.bounds;
-  Result.origin.x := r.Left;
-  Result.size.width := r.Right - r.Left;
-  Result.size.height := r.Bottom - r.Top;
-  if Assigned(view) and (view.isFlipped) then
-    Result.origin.y := r.Top
-  else
-    Result.origin.y := b.size.height - r.Bottom;
-end;
-
-function LCLControlExtension.lclIsEnabled:Boolean;
-begin
-  Result := IsEnabled;
-end;
-
-procedure LCLControlExtension.lclSetEnabled(AEnabled:Boolean);
-begin
-  {$ifdef BOOLFIX}
-  SetEnabled_( Ord(AEnabled and NSViewIsLCLEnabled(self.superview) ));
-  {$else}
-  SetEnabled( AEnabled and TCocoaViewUtil.isLCLEnabled(self.superview) );
-  {$endif}
-  inherited lclSetEnabled(AEnabled);
-end;
+{ LCLViewExtension }
 
 function LCLViewExtension.lclInitWithCreateParams(const AParams: TCreateParams): id;
 var
@@ -642,11 +845,9 @@ begin
   if (AParams.WndParent <> 0) then
     p := NSView(AParams.WndParent).lclContentView;
 
-  if Assigned(p) and p.isFlipped then
-    TCocoaTypeUtil.toRect(Types.Bounds(AParams.X, AParams.Y, AParams.Width, AParams.Height),
-      p.frame.size.height, ns)
-  else
-    ns := NSMakeRect(AParams.X, AParams.Y, AParams.Width, AParams.Height);
+  ns:= TCocoaTypeUtil.toRect(
+    Types.Bounds(AParams.X, AParams.Y, AParams.Width, AParams.Height),
+    p );
 
   {$IFDEF COCOA_DEBUG_SETBOUNDS}
   if Assigned(p) then
@@ -686,12 +887,18 @@ end;
 
 procedure LCLViewExtension.lclSetEnabled(AEnabled: Boolean);
 var
-  cb : ICommonCallback;
-  obj : NSObject;
+  v: NSView;
+  target: TControl;
+  newEnabled: Boolean;
 begin
-  for obj in subviews do begin
-    cb := obj.lclGetCallback;
-    obj.lclSetEnabled(AEnabled and ((not Assigned(cb)) or cb.GetShouldBeEnabled) );
+  for v in subviews do begin
+    newEnabled:= AEnabled;
+    if newEnabled then begin
+      target:= TControl( v.lclGetTarget );
+      if Assigned(target) and NOT target.Enabled then
+        newEnabled:= False;
+    end;
+    v.lclSetEnabled( newEnabled );
   end;
 end;
 
@@ -722,11 +929,10 @@ procedure LCLViewExtension.lclInvalidateRect(const r:TRect);
 var
   view : NSView;
 begin
-  view:=lclContentView;
-  if Assigned(view) then
-    view.setNeedsDisplayInRect(RectToViewCoord(view, r))
-  else
-    self.setNeedsDisplayInRect(RectToViewCoord(Self, r));
+  view:= self.lclContentView;
+  if NOT Assigned(view) then
+    view:= Self;
+  view.setNeedsDisplayInRect( TCocoaTypeUtil.toRect(r, view) )
   //todo: it might be necessary to always invalidate self
   //      just need to get offset of the contentView relative for self
 end;
@@ -756,11 +962,7 @@ var
 begin
   // Convert from View-lcl to View-cocoa
   rect.size:= NSZeroSize;
-  rect.origin.x:= X;
-  if isFlipped then
-    rect.origin.y:= Y
-  else
-    rect.origin.y:= frame.size.height - y;
+  rect.origin:= TCocoaTypeUtil.toPoint( TPoint.Create(X,Y), self );
 
   // Convert from View-cocoa to Window-cocoa
   rect.origin:= self.convertPoint_ToView( rect.origin, nil );
@@ -779,6 +981,7 @@ end;
 procedure LCLViewExtension.lclScreenToLocal(var X, Y: Integer);
 var
   P: NSPoint;
+  lclPoint: TPoint;
 begin
   // 1. convert from screen to window
   // use window function to onvert from Screen-lcl to Window-lcl
@@ -792,11 +995,9 @@ begin
   P := convertPoint_FromView(P, nil);
 
   // Convert from View-cocoa to View-lcl
-  X := Round(P.x);
-  if isFlipped then
-    Y := Round(p.y)
-  else
-    Y := Round(frame.size.height-P.y);   // convert to Cocoa system
+  lclPoint:= TCocoaTypeUtil.toPoint( P, self );
+  X:= lclPoint.X;
+  Y:= lclPoint.Y;
 end;
 
 function LCLViewExtension.lclParent:id;
@@ -805,34 +1006,20 @@ begin
 end;
 
 function LCLViewExtension.lclFrame: TRect;
-var
-  v: NSView;
 begin
-  v := superview;
-  if Assigned(v) and not v.isFlipped then
-    TCocoaTypeUtil.toRect(frame, v.frame.size.height, Result)
-  else
-    Result := TCocoaTypeUtil.toRect(frame);
+  Result:= TCocoaTypeUtil.toRect(self.frame, superview);
   TCocoaViewUtil.addLayoutDelta( lclGetFrameToLayoutDelta, Result);
 end;
 
 procedure LCLViewExtension.lclSetFrame(const r: TRect);
 var
   ns: NSRect;
-  svHeight: CGFloat;
   rr : TRect;
 begin
   rr := r;
   TCocoaViewUtil.subLayoutDelta( lclGetFrameToLayoutDelta, rr);
 
-  svHeight := TCocoaViewUtil.getSuperViewHeight(Self);
-  if Assigned(superview) and not superview.isFlipped then
-  begin
-    TCocoaTypeUtil.toRect(rr, svHeight, ns)
-  end
-  else
-    ns := TCocoaTypeUtil.toRect(rr);
-
+  ns := TCocoaTypeUtil.toRect(rr, superview);
   if ns.size.width<1 then ns.size.width:=1;
   if ns.size.height<1 then ns.size.height:=1;
 
@@ -882,6 +1069,29 @@ begin
   Point.X := Point.X - dlt.Left;
   Point.Y := Point.Y - dlt.Top;
 end;
+
+{ LCLControlExtension }
+
+function LCLControlExtension.lclIsEnabled:Boolean;
+begin
+  Result := IsEnabled;
+end;
+
+procedure LCLControlExtension.lclSetEnabled(AEnabled:Boolean);
+begin
+  {$ifdef BOOLFIX}
+  SetEnabled_( Ord(AEnabled and NSViewIsLCLEnabled(self.superview) ));
+  {$else}
+  SetEnabled( AEnabled and TCocoaViewUtil.isLCLEnabled(self.superview) );
+  {$endif}
+  inherited lclSetEnabled(AEnabled);
+end;
+
+initialization
+  CocoaWidgetSetState:= TCocoaWidgetSetState.Create;
+
+finalization
+  FreeAndNil( CocoaWidgetSetState );
 
 end.
 

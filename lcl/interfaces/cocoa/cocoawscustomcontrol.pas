@@ -12,9 +12,8 @@ uses
   WSControls, LCLType, LCLMessageGlue, LMessages, LCLProc, LCLIntf, Graphics, Forms,
   CocoaAll,
   CocoaConfig, CocoaPrivate,
-  CocoaCustomControl, CocoaScrollers, CocoaWSScrollers, CocoaFullControlEdit,
-  CocoaCursor, CocoaCaret,
-  CocoaCommonCallback;
+  CocoaCustomControl, CocoaScrolling, CocoaWSScrolling,
+  CocoaFullControlEdit, CocoaCursor, CocoaCaret, CocoaCommonCallback;
 
 type
 
@@ -23,7 +22,9 @@ type
   // CallBack for LCL Full Control Edit (such as SynEdit/ATSynEdit)
   TLCLFullControlEditCallBack = class(TLCLCommonCallBack)
   protected
-    procedure KeyEvPrepare(Event: NSEvent); override;
+    procedure createKeyStateFromKeyUpDown(
+      const event: NSEvent;
+      var state: TCocoaKeyEventState ); override;
   end;
 
   { TCocoaWSCustomControl }
@@ -90,10 +91,12 @@ end;
      and NSInputContext.sendEvent() will be called in it,
      and function in NSTextInputClient will be called.
 }
-procedure TLCLFullControlEditCallback.KeyEvPrepare(Event: NSEvent);
+procedure TLCLFullControlEditCallBack.createKeyStateFromKeyUpDown(
+  const event: NSEvent;
+  var state: TCocoaKeyEventState );
 begin
-  inherited;
-  _sendChar := false;
+  inherited createKeyStateFromKeyUpDown( event, state );
+  state.shouldSendCharMessage:= False;
 end;
 
 { TCocoaWSCustomControl }
@@ -124,14 +127,13 @@ begin
     ctrl := TCocoaCustomControlWithBaseInputClient.alloc.lclInitWithCreateParams(AParams);
     lcl := TLCLCommonCallback.Create(ctrl, AWinControl);
   end;
-  lcl.BlockCocoaUpDown := true;
-  lcl.BlockCocoaKeyBeep := true; // prevent "dings" on keyDown for custom controls (i.e. SynEdit)
+  lcl.traits:= [TCocoaCbTrait.blockUpDown];
   ctrl.callback := lcl;
 
-  sl := TCocoaWSScrollerUtil.embedInManualScrollView(ctrl);
+  sl := TCocoaWSScrollingUtil.embedInManualScrollView(ctrl);
   sl.callback := ctrl.callback;
 
-  hs := TCocoaWSScrollerUtil.embedInManualScrollHost(sl);
+  hs := TCocoaWSScrollingUtil.embedInManualScrollHost(sl);
   hs.callback := ctrl.callback;
   lcl.SetHandleFrame(hs);
 

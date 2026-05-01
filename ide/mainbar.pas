@@ -38,10 +38,10 @@ uses
 {$IFDEF IDE_MEM_CHECK}
   MemCheck,
 {$ENDIF}
-  Classes, SysUtils, Math,
+  Classes, SysUtils, Math, System.UITypes,
   // LCL
   Forms, Controls, Menus, ComCtrls, ExtCtrls, LMessages, LCLDiagServer,
-{$IF DEFINED(LCLGtk) OR DEFINED(LCLQt)}
+{$IF DEFINED(LCLGtk) OR DEFINED(LCLQt) OR DEFINED(LCLGtk3)}
   LCLIntf,
 {$ENDIF}
   // LazUtils
@@ -572,7 +572,7 @@ begin
 end;
 
 function TMainIDEBar.CalcNonClientHeight: Integer;
-{$IF DEFINED(LCLGtk) OR DEFINED(LCLQt)}
+{$IF DEFINED(LCLGtk) OR DEFINED(LCLQt) OR DEFINED(LCLGtk3)}
 var
   WindowRect, WindowClientRect: TRect;
 {$ENDIF}
@@ -593,8 +593,8 @@ begin
   if not Showing then
     Exit(0);
 
-  {$IF DEFINED(LCLGtk) OR DEFINED(LCLQt)}
-  //Gtk + Qt
+  {$IF DEFINED(LCLGtk) OR DEFINED(LCLQt) OR DEFINED(LCLGtk3)}
+  //Gtk + Qt + Gtk3
   //retrieve real main menu height because
   // - Gtk, Qt:  SM_CYMENU does not work
   LclIntf.GetWindowRect(Handle, WindowRect{%H-});

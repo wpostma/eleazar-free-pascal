@@ -4,6 +4,7 @@ procedure LCLGtkButtonGetPreferredWidth(widget: PGtkWidget; min_width, nat_width
 var
   AControl: TGtk3Widget;
   ParentClass: PGtkWidgetClass;
+  LCLW: Integer;
 begin
   if not Assigned(min_width) or not Assigned(nat_width) then
   begin
@@ -24,35 +25,55 @@ begin
     Exit;
   end;
 
-  // Call parent class implementation
   ParentClass^.get_preferred_width(widget, min_width, nat_width);
 
   AControl := TGtk3Widget(HwndFromGtkWidget(widget));
-  if not Assigned(AControl) then
-  begin
-    DebugLn('Error: cannot get TGtk3Widget for widget parameter.');
+  if not Assigned(AControl) or not Assigned(AControl.LCLObject) then
     Exit;
+
+  if AControl.LCLObject.AutoSize then
+  begin
+    if (AControl.LCLWidth > 0) and (nat_width^ > AControl.LCLWidth) then
+      nat_width^ := AControl.LCLWidth;
+    min_width^ := 1;
+  end
+  else
+  begin
+    if AControl.LCLWidth > 0 then
+      LCLW := AControl.LCLWidth
+    else
+      LCLW := AControl.LCLObject.Width;
+
+    if LCLW > 0 then
+    begin
+      if min_width^ > LCLW then
+        min_width^ := LCLW;
+      nat_width^ := LCLW;
+    end;
   end;
 
-  // we respect ws width of button if autosize is true.
-  if AControl.LCLObject.AutoSize and (AControl.LCLWidth = 0) then
-    exit;
-  // Custom width handling
-  if AControl.LCLWidth = 0 then
-  begin
-    min_width^ := Max(min_width^ div 2, AControl.LCLObject.Width);
-    nat_width^ := Max(min_width^, AControl.LCLObject.Width);
-  end else
-  begin
-    min_width^ := Max(min_width^ div 2, AControl.LCLWidth);
-    nat_width^ := Max(min_width^, AControl.LCLWidth);
-  end;
+  if Assigned(AControl.LCLObject.Constraints) then
+    with AControl.LCLObject.Constraints do
+    begin
+      if MaxWidth > 0 then
+      begin
+        if min_width^ > MaxWidth then min_width^ := MaxWidth;
+        if nat_width^ > MaxWidth then nat_width^ := MaxWidth;
+      end;
+      if MinWidth > 0 then
+      begin
+        if min_width^ < MinWidth then min_width^ := MinWidth;
+        if nat_width^ < MinWidth then nat_width^ := MinWidth;
+      end;
+    end;
+  if nat_width^ < min_width^ then nat_width^ := min_width^;
 end;
 
 procedure LCLGtkButtonGetPreferredHeight(widget: PGtkWidget; min_height, nat_height: Pgint); cdecl;
 var
   AControl: TGtk3Widget;
   ParentClass: PGtkWidgetClass;
+  LCLH: Integer;
 begin
   if not Assigned(min_height) or not Assigned(nat_height) then
   begin
@@ -73,30 +94,139 @@ begin
     Exit;
   end;
 
-  // Call parent class implementation
   ParentClass^.get_preferred_height(widget, min_height, nat_height);
 
   AControl := TGtk3Widget(HwndFromGtkWidget(widget));
-  if not Assigned(AControl) then
-  begin
-    DebugLn('Error: cannot get TGtk3Widget for widget parameter.');
+  if not Assigned(AControl) or not Assigned(AControl.LCLObject) then
     Exit;
+
+  if not AControl.LCLObject.AutoSize then
+  begin
+    if AControl.LCLHeight > 0 then
+      LCLH := AControl.LCLHeight
+    else
+      LCLH := AControl.LCLObject.Height;
+
+    if LCLH > 0 then
+    begin
+      if min_height^ > LCLH then
+        min_height^ := LCLH;
+      nat_height^ := LCLH;
+    end;
   end;
 
- // we respect ws height if autosize is true.
-  if AControl.LCLObject.AutoSize and (AControl.LCLObject.BorderSpacing.InnerBorder = 0) then
-    exit;
+  if Assigned(AControl.LCLObject.Constraints) then
+    with AControl.LCLObject.Constraints do
+    begin
+      if MaxHeight > 0 then
+      begin
+        if min_height^ > MaxHeight then min_height^ := MaxHeight;
+        if nat_height^ > MaxHeight then nat_height^ := MaxHeight;
+      end;
+      if MinHeight > 0 then
+      begin
+        if min_height^ < MinHeight then min_height^ := MinHeight;
+        if nat_height^ < MinHeight then nat_height^ := MinHeight;
+      end;
+    end;
+  if nat_height^ < min_height^ then nat_height^ := min_height^;
+end;
 
-  // Custom height handling
-  if AControl.LCLHeight = 0 then
+var
+  LCLGtkButtonCssProvider: PGtkCssProvider = nil;
+
+const
+  LCLBtnTightClass: PChar = 'lcl-tight';
+  LCLBtnExtWKey: PChar = 'lcl-theme-extw';
+  LCLBtnExtHKey: PChar = 'lcl-theme-exth';
+  LCLButtonCssData: PChar =
+    'button.lcl-tight, button.lcl-tight.text-button, button.lcl-tight.image-button {' +
+    '  transition: none;' +
+    '  padding-left: 0;' +
+    '  padding-right: 0;' +
+    '  padding-top: 0;' +
+    '  padding-bottom: 0;' +
+    '  margin: 0;' +
+    '  min-width: 0;' +
+    '  min-height: 0;' +
+    '}';
+
+procedure LCLGtkButtonEnsureCssProvider(widget: PGtkWidget);
+var
+  Err: PGError;
+  Ok: gboolean;
+  AControl: TGtk3Widget;
+  ALclObj: TObject;
+begin
+  if LCLGtkButtonCssProvider <> nil then
+    Exit;
+  LCLGtkButtonCssProvider := gtk_css_provider_new;
+  Err := nil;
+  Ok := gtk_css_provider_load_from_data(LCLGtkButtonCssProvider, LCLButtonCssData, -1, @Err);
+  if not Ok then
   begin
-    min_height^ := Max(min_height^ div 2, AControl.LCLObject.Height);
-    nat_height^ := Max(min_height^, AControl.LCLObject.Height);
-  end else
-  begin
-    min_height^ := Max(min_height^ div 2, AControl.LCLHeight);
-    nat_height^ := Max(min_height^, AControl.LCLHeight);
+    ALclObj := nil;
+    AControl := TGtk3Widget(HwndFromGtkWidget(widget));
+    if Assigned(AControl) then
+      ALclObj := AControl.LCLObject;
+    if Assigned(Err) then
+      DebugLn('Gtk3: LCLGtkButton CSS provider load_from_data failed (',
+        DbgSName(ALclObj), '): ', Err^.message)
+    else
+      DebugLn('Gtk3: LCLGtkButton CSS provider load_from_data failed (',
+        DbgSName(ALclObj), ')');
   end;
+  if Assigned(Err) then
+    g_error_free(Err);
+  gtk_style_context_add_provider_for_screen(gdk_screen_get_default,
+    PGtkStyleProvider(LCLGtkButtonCssProvider),
+    GTK_STYLE_PROVIDER_PRIORITY_USER);
+end;
+
+procedure LCLGtkButtonSizeAllocate(widget: PGtkWidget; allocation: PGtkAllocation); cdecl;
+var
+  ParentClass: PGtkWidgetClass;
+  StyleCtx: PGtkStyleContext;
+  Padding, Border, Margin: TGtkBorder;
+  ExtentsW, ExtentsH: Integer;
+  NeedTight, HasTight: Boolean;
+begin
+  if not Gtk3IsWidget(widget) or not Assigned(allocation) then
+    Exit;
+
+  LCLGtkButtonEnsureCssProvider(widget);
+
+  StyleCtx := widget^.get_style_context;
+  if Assigned(StyleCtx) then
+  begin
+    HasTight := StyleCtx^.has_class(LCLBtnTightClass);
+    if not HasTight then
+    begin
+      StyleCtx^.get_padding(StyleCtx^.get_state, @Padding);
+      StyleCtx^.get_border(StyleCtx^.get_state, @Border);
+      StyleCtx^.get_margin(StyleCtx^.get_state, @Margin);
+      ExtentsW := Padding.left + Padding.right + Border.left + Border.right + Margin.left + Margin.right;
+      ExtentsH := Padding.top + Padding.bottom + Border.top + Border.bottom + Margin.top + Margin.bottom;
+      g_object_set_data(PGObject(widget), LCLBtnExtWKey, Pointer(PtrInt(ExtentsW)));
+      g_object_set_data(PGObject(widget), LCLBtnExtHKey, Pointer(PtrInt(ExtentsH)));
+    end else
+    begin
+      ExtentsW := PtrInt(g_object_get_data(PGObject(widget), LCLBtnExtWKey));
+      ExtentsH := PtrInt(g_object_get_data(PGObject(widget), LCLBtnExtHKey));
+    end;
+    NeedTight := (allocation^.width <= ExtentsW) or (allocation^.height <= ExtentsH);
+    if NeedTight <> HasTight then
+    begin
+      if NeedTight then
+        StyleCtx^.add_class(LCLBtnTightClass)
+      else
+        StyleCtx^.remove_class(LCLBtnTightClass);
+    end;
+  end;
+
+  ParentClass := PGtkWidgetClass(g_type_class_peek_parent(widget^.g_type_instance.g_class));
+  if Assigned(ParentClass) and Assigned(ParentClass^.size_allocate) then
+    ParentClass^.size_allocate(widget, allocation);
 end;
 
 procedure LCLGtkButtonClassInit(klass: PGTypeClass; {%H-}data: Pointer); cdecl;
@@ -106,14 +236,12 @@ begin
   AWidgetClass := PGtkWidgetClass(klass);
   AWidgetClass^.get_preferred_width := @LCLGtkButtonGetPreferredWidth;
   AWidgetClass^.get_preferred_height := @LCLGtkButtonGetPreferredHeight;
+  AWidgetClass^.size_allocate := @LCLGtkButtonSizeAllocate;
 end;
 
 procedure LCLGtkButtonInstanceInit({%H-}instance: PGTypeInstance; {%H-}klass: PGTypeClass); cdecl;
-//var
-//  buttonWidget: PGtkButton;
 begin
-  //buttonWidget := PGtkButton(instance);
-  // Custom initialization logic (if needed)
+  //
 end;
 
 var

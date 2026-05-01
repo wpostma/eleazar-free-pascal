@@ -88,16 +88,22 @@ begin
 
     if not barcallback.GetBarItem(i, txt, w, al) then Continue;
 
-    if i = cnt - 1 then w := r.Right - x;
+    if i = cnt - 1 then
+      w := r.Right - x;
     nr.size.width := w;
     nr.origin.x := x;
 
-    // dr - draw rect. should be 1 pixel wider
-    // and 1 pixel taller, than the actual rect.
-    // to produce a better visual effect
+    {
+      dr - draw rect. should be 1 pixel wider
+      and 1 pixel taller, than the actual rect.
+      to produce a better visual effect.  However
+      don't increase width of final panel, or its
+      right hand edge will be mistakenly clipped.
+    }
     dr := nr;
-    dr.size.width := dr.size.width + 1;
-    dr.size.height := dr.size.height + 1;
+    if i < cnt - 1 then
+      dr.size.width := dr.size.width + 1;
+    dr.size.height := dr.size.height + 2;
     dr.origin.y := dr.origin.y-1;
 
     cs := NSStringUtf8(txt);
@@ -121,9 +127,9 @@ end;
 
 function TStatusBarCallback.GetBarsCount: Integer;
 begin
-  if TStatusBar(Target).SimplePanel
+  if TStatusBar(target).SimplePanel
     then Result := 1
-    else Result := TStatusBar(Target).Panels.Count;
+    else Result := TStatusBar(target).Panels.Count;
 end;
 
 function TStatusBarCallback.GetBarItem(idx: Integer; var txt: String;
@@ -131,7 +137,7 @@ function TStatusBarCallback.GetBarItem(idx: Integer; var txt: String;
 var
   sb : TStatusBar;
 begin
-  sb := TStatusBar(Target);
+  sb := TStatusBar(target);
   if sb.SimplePanel then begin
     Result := idx = 0;
     if not Result then Exit;
@@ -158,7 +164,7 @@ var
   fr  : TRect;
   sv  : Integer;
 begin
-  sb := TStatusBar(Target);
+  sb := TStatusBar(target);
   if sb.SimplePanel then Exit;
   if (idx<0) or (idx >= sb.Panels.Count) then Exit;
   if sb.Panels[idx].Style <> psOwnerDraw then Exit;
@@ -168,15 +174,15 @@ begin
   try
     FillChar(msg, sizeof(msg), 0);
     FillChar(dr, sizeof(dr), 0);
-    msg.Ctl := Target.Handle;
+    msg.Ctl := target.Handle;
     msg.Msg := LM_DRAWITEM;
     msg.DrawItemStruct := @dr;
     dr.itemID := idx;
     dr._hDC := HDC(ctx);
     dr.rcItem := r;
-    fr := NSView(Owner).lclFrame;
+    fr := NSView(_owner).lclFrame;
     ctx.InitDraw(fr.Right-fr.Left, fr.Bottom-fr.Top);
-    LCLMessageGlue.DeliverMessage(Target, msg);
+    LCLMessageGlue.DeliverMessage(target, msg);
   finally
     ctx.RestoreDC(sv);
     ctx.Free;

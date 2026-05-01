@@ -1467,7 +1467,7 @@ begin
 
             if FuncNode<>nil then
               NewItem.ResultType:=
-                CurrentIdentifierList.StartContext.Tool.ExtractIdentifier(FuncNode.StartPos);
+                CurrentIdentifierList.StartContext.Tool.ExtractIdentifier(FuncNode.StartPos,false); // allow &type
             CurrentIdentifierList.Add(NewItem);
           end;
         end;
@@ -1780,8 +1780,6 @@ procedure TIdentCompletionTool.GatherPredefinedIdentifiers(CleanPos: integer;
   end;
 
 var
-  NewItem: TIdentifierListItem;
-  ProcNode, FuncNode, ResNode: TCodeTreeNode;
   HiddenUnits: String;
   p: PChar;
   SystemTool: TFindDeclarationTool;

@@ -38,11 +38,11 @@ uses
   // CodeTools
   CodeToolManager,
   // IdeIntf
-  IdeIntfStrConsts, IDEImagesIntf, IDEMsgIntf, LazIDEIntf, IDEDialogs,
+  IdeIntfStrConsts, IDEImagesIntf, LazIDEIntf,
   // IDE
   LazarusIDEStrConsts,
   // Converter
-  ConvertBase, MissingUnits, ReplaceNamesUnit, ReplaceFuncsUnit;
+  ConvertBase, ReplaceNamesUnit, ReplaceFuncsUnit;
 
 type
 
@@ -51,7 +51,7 @@ type
   TConvertSettingsGui = class(TConvertSettings)
   private
   public
-    constructor Create(const ATitle: string);
+    constructor Create(const ATitle: string); override;
     destructor Destroy; override;
     function RunSettingsForm(ACacheUnitsThread: TCacheUnitsThread): TModalResult; override;
   end;

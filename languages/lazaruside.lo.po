@@ -2326,11 +2326,6 @@ msgstr "Debugger"
 msgid "Editor"
 msgstr "ບັນນາທິການ"
 
-#: lazarusidestrconsts.dlggroupenvironment
-msgctxt "lazarusidestrconsts.dlggroupenvironment"
-msgid "Environment"
-msgstr "ສະພາບແວດລ້ອມ"
-
 #: lazarusidestrconsts.dlggroupundo
 msgid "Group Undo"
 msgstr "Group Undo"
@@ -5188,10 +5183,6 @@ msgstr "ປະຖິ້ມການປ່ຽນແປງບໍ່?"
 msgid "Abort all loading"
 msgstr "ຍົກເລີກການໂຫຼດທັງໝົດ"
 
-#: lazarusidestrconsts.lisaborted
-msgid "Aborted"
-msgstr "ຖືກຍົກເລີກ"
-
 #: lazarusidestrconsts.lisabortloadingproject
 msgid "Abort loading project"
 msgstr "ຍົກເລີກການໂຫຼດໂປຣເຈັກ"
@@ -5521,18 +5512,17 @@ msgstr "ແຕ້ມລາຍການທີ່ເລືອກໃຫ້ຢູ່
 msgid "Always ignore"
 msgstr "ບໍ່ສົນໃຈສະເໝີ"
 
+#: lazarusidestrconsts.lisalwaysopensymlink
+msgid "Always Open Symlink"
+msgstr ""
+
+#: lazarusidestrconsts.lisalwaysopentarget
+msgid "Always Open Target"
+msgstr ""
+
 #: lazarusidestrconsts.lisamacrowiththisnamealreadyexists
 msgid "A macro with this name already exists."
 msgstr "macro ທີ່ມີຊື່ນີ້ມີຢູ່ແລ້ວ."
-
-#: lazarusidestrconsts.lisambiguousfilefound
-msgid "Ambiguous file found"
-msgstr "ພົບໄຟລ໌ທີ່ບໍ່ຊັດເຈນ"
-
-#: lazarusidestrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
-#, object-pascal-format
-msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
-msgstr "ພົບໄຟລ໌ທີ່ບໍ່ຊັດເຈນ: \"%s\"%sໄຟລ໌ນີ້ອາດຈະເຂົ້າໃຈຜິດກັບ \"%s\"%sລຶບໄຟລ໌ທີ່ບໍ່ຊັດເຈນນີ້ບໍ່?"
 
 #: lazarusidestrconsts.lisanchorbottomtobottomside
 msgid "Anchor bottom side to bottom side of sibling. Use BorderSpacing to set a distance. BorderSpacing of sibling is ignored."
@@ -5754,13 +5744,13 @@ msgstr "Build modes ຂອງໂປຣເຈັກທີ່ມີຢູ່"
 msgid "Make backup of changed files"
 msgstr "ສ້າງສຳຮອງຂອງໄຟລ໌ທີ່ປ່ຽນແປງ"
 
-#: lazarusidestrconsts.lisbackupfilefailed
-msgid "Backup file failed"
-msgstr "ການສຳຮອງໄຟລ໌ລົ້ມເຫຼວ"
-
 #: lazarusidestrconsts.lisbackuphint
 msgid "Creates a Backup directory under project directory"
 msgstr "ສ້າງໄດເຣັກທໍຣີ Backup ພາຍໃຕ້ໄດເຣັກທໍຣີໂປຣເຈັກ"
+
+#: lazarusidestrconsts.lisbasepkg
+msgid "Base package, cannot be uninstalled"
+msgstr ""
 
 #: lazarusidestrconsts.lisbddchangingthepackagenameorversionbreaksdependencies
 #, object-pascal-format
@@ -5906,10 +5896,6 @@ msgstr "ສ້າງ (Build)"
 msgid "Build Date"
 msgstr "ວັນທີ Build"
 
-#: lazarusidestrconsts.lisbuildide
-msgid "Build IDE"
-msgstr "ສ້າງ IDE"
-
 #: lazarusidestrconsts.lisbuildidewithpackages
 msgid "Build IDE with packages. Optional compiler options will be passed after the options from used build mode and can be specified here or with the --opt option."
 msgstr "ສ້າງ IDE ພ້ອມແພັກເກັດ. ຕົວເລືອກ compiler ເພີ່ມເຕີມຈະຖືກສົ່ງຕໍ່ຫຼັງຈາກຕົວເລືອກຈາກ build mode ທີ່ໃຊ້ ແລະ ສາມາດລະບຸໄດ້ທີ່ນີ້ ຫຼື ດ້ວຍຕົວເລືອກ --opt."
@@ -5917,10 +5903,6 @@ msgstr "ສ້າງ IDE ພ້ອມແພັກເກັດ. ຕົວເລ�
 #: lazarusidestrconsts.lisbuilding
 msgid "Building"
 msgstr "ກຳລັງສ້າງ"
-
-#: lazarusidestrconsts.lisbuildinglazarusfailed
-msgid "Building Lazarus failed"
-msgstr "ການສ້າງ Lazarus ລົ້ມເຫຼວ"
 
 #: lazarusidestrconsts.lisbuildmode
 #, object-pascal-format
@@ -5998,21 +5980,6 @@ msgstr "ບໍ່ສາມາດສ້າງຟາຍລ໌ \"%s\""
 msgid "Cannot delete last mode."
 msgstr "ບໍ່ສາມາດລຶບໂໝດສຸດທ້າຍໄດ້."
 
-#: lazarusidestrconsts.liscannotexecute
-#, object-pascal-format
-msgid "cannot execute \"%s\""
-msgstr "ບໍ່ສາມາດປະຕິບັດການ \"%s\""
-
-#: lazarusidestrconsts.liscannotfind
-#, object-pascal-format
-msgid "Cannot find %s"
-msgstr "ບໍ່ສາມາດຊອກຫາ %s"
-
-#: lazarusidestrconsts.liscannotfindexecutable
-#, object-pascal-format
-msgid "cannot find executable \"%s\""
-msgstr "ບໍ່ສາມາດຊອກຫາຟາຍລ໌ໂປຣແກຣມ \"%s\""
-
 #: lazarusidestrconsts.liscannotfindlazarusstarter
 #, object-pascal-format
 msgid "Cannot find Lazarus starter:%s%s"
@@ -6040,11 +6007,6 @@ msgstr "ບໍ່ສາມາດທົດສອບຄອມໄພເລີໃນ
 #: lazarusidestrconsts.liscanonlychangetheclassoftcomponents
 msgid "Can only change the class of TComponents."
 msgstr "ສາມາດປ່ຽນຄລາສຂອງ TComponents ໄດ້ເທົ່ານັ້ນ."
-
-#: lazarusidestrconsts.liscantfindavalidppu
-#, object-pascal-format
-msgid "Can't find a valid %s.ppu"
-msgstr "ບໍ່ສາມາດຊອກຫາ %s.ppu ທີ່ຖືກຕ້ອງ"
 
 #: lazarusidestrconsts.liscaptioncomparefiles
 msgid "Compare files (not for creating patches)"
@@ -6544,17 +6506,6 @@ msgctxt "lazarusidestrconsts.lischeckfordiskfilechangesviacontent"
 msgid "Check for disk file changes via content rather than timestamp"
 msgstr "ກວດສອບການປ່ຽນແປງຟາຍລ໌ໃນດິດຜ່ານເນື້ອຫາແທນທີ່ຈະເປັນເວລາ (timestamp)"
 
-#: lazarusidestrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
-#, object-pascal-format
-msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
-msgstr ". ກວດສອບວ່າແພັກເກດ %s ສ້າງ %s.ppu ຫຼື ບໍ່, ກວດສອບວ່າບໍ່ມີຫຍັງລຶບຟາຍລ໌ນີ້ ແລະ ກວດສອບວ່າບໍ່ມີສອງແພັກເກດເຂົ້າເຖິງຊອດໂຄດຂອງຢູນິດ."
-
-#: lazarusidestrconsts.lischeckifpackageisinthedependencies
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischeckifpackageisinthedependencies"
-msgid ". Check if package %s is in the dependencies"
-msgstr ". ກວດສອບວ່າແພັກເກດ %s ຢູ່ໃນ dependencies ຫຼື ບໍ່"
-
 #: lazarusidestrconsts.lischeckifthenexttokeninsourceisanendandifnotreturnsl
 msgid "Check if the next token in source is an \"end\" and if not return \"LineEnding + end; + LineEnding\"."
 msgstr "ກວດສອບວ່າ token ຕໍ່ໄປໃນຊອດໂຄດແມ່ນ \"end\" ຫຼື ບໍ່ ແລະ ຖ້າບໍ່ແມ່ນ ໃຫ້ສົ່ງຄ່າ \"LineEnding + end; + LineEnding\"."
@@ -6562,12 +6513,6 @@ msgstr "ກວດສອບວ່າ token ຕໍ່ໄປໃນຊອດໂຄ�
 #: lazarusidestrconsts.lischeckoptions
 msgid "Check options"
 msgstr "ຕົວເລືອກການກວດສອບ"
-
-#: lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme"
-msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
-msgstr ". ກວດສອບ path ຄົ້ນຫາຂອງແພັກເກດ %s, ລອງ clean rebuild, ກວດສອບພາກສ່ວນ implementation uses."
 
 #: lazarusidestrconsts.lischeckthenexttokeninsourceandaddasemicolonifneeded
 msgid "Check the next token in source and add a semicolon if needed."
@@ -6768,10 +6713,6 @@ msgstr "Syntax ແບບງ່າຍ (ເຊັ່ນ: * ແທນ .*)"
 msgid "&Clean all"
 msgstr "&ລ້າງທັງໝົດ"
 
-#: lazarusidestrconsts.liscleanlazarussource
-msgid "Clean Lazarus Source"
-msgstr "ລ້າງຊອດໂຄດ Lazarus"
-
 #: lazarusidestrconsts.liscleanonlyonce
 msgid "Switch to \"automatic\" mode after building"
 msgstr "ປ່ຽນເປັນໂໝດ \"ອັດຕະໂນມັດ\" ຫຼັງຈາກສ້າງ"
@@ -6792,11 +6733,6 @@ msgstr "ລ້າງ + lazbuild"
 #: lazarusidestrconsts.liscleanupmode
 msgid "Clean up mode"
 msgstr "ໂໝດການລ້າງ"
-
-#: lazarusidestrconsts.liscleanuppackage
-#, object-pascal-format
-msgid "Clean up package \"%s\"."
-msgstr "ລ້າງແພັກເກດ \"%s\"."
 
 #: lazarusidestrconsts.liscleanupunitpath
 msgid "Clean up unit path?"
@@ -7573,16 +7509,6 @@ msgstr "ຄອມໄພລ໌ແພັກເກດສອງເທື່ອ ແ�
 msgid "Compiler"
 msgstr "ຄອມໄພເລີ"
 
-#: lazarusidestrconsts.liscompilercfgismissing
-#, object-pascal-format
-msgid "%s is missing."
-msgstr "%s ຂາດຫາຍໄປ."
-
-#: lazarusidestrconsts.liscompilerdoesnotsupporttarget
-#, object-pascal-format
-msgid "Compiler \"%s\" does not support target %s-%s"
-msgstr "ຄອມໄພເລີ \"%s\" ບໍ່ຮອງຮັບເປົ້າໝາຍ %s-%s"
-
 #: lazarusidestrconsts.liscompilermessagesfilenotfound
 #, object-pascal-format
 msgid "Compiler messages file not found:%s%s"
@@ -7604,10 +7530,6 @@ msgstr "ຄອມໄພລ໌"
 #: lazarusidestrconsts.liscompilewithprojectsettings
 msgid "Compile with project settings"
 msgstr "ຄອມໄພລ໌ດ້ວຍການຕັ້ງຄ່າໂຄງການ"
-
-#: lazarusidestrconsts.liscompilewithvdformoredetailscheckforduplicates
-msgid "Compile with -vd for more details. Check for duplicates."
-msgstr "ຄອມໄພລ໌ດ້ວຍ -vd ສຳລັບລາຍລະອຽດເພີ່ມເຕີມ. ກວດສອບຄວາມຊ້ຳຊ້ອນ."
 
 #: lazarusidestrconsts.liscompiling
 #, object-pascal-format
@@ -7901,14 +7823,10 @@ msgstr "*** ກຳລັງແປງຟາຍລ໌ຢູນິດທີ່ພ�
 msgid "*** Converting unit files belonging to project/package ***"
 msgstr "*** ກຳລັງແປງຟາຍລ໌ຢູນິດທີ່ຂຶ້ນກັບໂຄງການ/ແພັກເກດ ***"
 
-#: lazarusidestrconsts.lisconvdelphierror
+#: lazarusidestrconsts.lisconvdelphiconvertingunit
 #, object-pascal-format
-msgid "Error=\"%s\""
-msgstr "ຂໍ້ຜິດພາດ=\"%s\""
-
-#: lazarusidestrconsts.lisconvdelphiexceptionduringconversion
-msgid "Exception happened during unit conversion. Continuing with form files of already converted units..."
-msgstr "ເກີດ Exception ລະຫວ່າງການແປງຢູນິດ. ກຳລັງສືບຕໍ່ກັບຟາຍລ໌ຟອມຂອງຢູນິດທີ່ ແປງແລ້ວ..."
+msgid "Converting unit \"%s\""
+msgstr ""
 
 #: lazarusidestrconsts.lisconvdelphifailedconvertingunit
 msgid "Failed converting unit"
@@ -8876,10 +8794,6 @@ msgstr "&ລົບທັງໝົດ"
 msgid "Delete all these files?"
 msgstr "ລົບໄຟລ໌ທັງໝົດເຫຼົ່ານີ້ບໍ່?"
 
-#: lazarusidestrconsts.lisdeleteambiguousfile
-msgid "Delete ambiguous file?"
-msgstr "ລົບໄຟລ໌ທີ່ບໍ່ຊັດເຈນບໍ່?"
-
 #: lazarusidestrconsts.lisdeletemacro
 #, object-pascal-format
 msgid "Delete macro \"%s\"?"
@@ -8921,9 +8835,21 @@ msgstr "ຕົວຂັ້ນແມ່ນຈຸດຈຸດ (;)."
 msgid "Delphi compatible resources. Recommended."
 msgstr "ຊັບພະຍາກອນທີ່ເຂົ້າກັນໄດ້ກັບ Delphi. ແນະນຳໃຫ້ໃຊ້."
 
+#: lazarusidestrconsts.lisdesignerhasunsavedchanges
+msgid "Designer has unsaved changes"
+msgstr ""
+
+#: lazarusidestrconsts.lisdesigntimeonlypkg
+msgid "Designtime-only package"
+msgstr ""
+
 #: lazarusidestrconsts.lisdesigntimepackagesaddcomponentsandmenuitemstotheid
 msgid "\"Design time\" packages add components and menu items to the IDE. They can be used by projects but are not compiled into the project. The compiler will not find units of this package when compiling the project."
 msgstr "ແພັກເກັດ \"Design time\" ເພີ່ມ component ແລະ ລາຍການເມນູໃຫ້ກັບ IDE. ພວກມັນສາມາດໃຊ້ໄດ້ໂດຍໂປຣເຈັກ ແຕ່ບໍ່ໄດ້ຖືກ compile ເຂົ້າໄປໃນໂປຣເຈັກ. Compiler ຈະບໍ່ເຫັນ unit ຂອງແພັກເກັດນີ້ເມື່ອ compile ໂປຣເຈັກ."
+
+#: lazarusidestrconsts.lisdesigntimeruntimepkg
+msgid "Designtime/runtime package"
+msgstr ""
 
 #: lazarusidestrconsts.lisdesktops
 msgid "Desktops ..."
@@ -9011,11 +8937,6 @@ msgstr "ໄດເຣັກທໍຣີ: "
 #, object-pascal-format
 msgid "Directory \"%s\" not found."
 msgstr "ບໍ່ພົບໄດເຣັກທໍຣີ \"%s\"."
-
-#: lazarusidestrconsts.lisdirectorynotfound2
-#, object-pascal-format
-msgid "directory %s not found"
-msgstr "ບໍ່ພົບໄດເຣັກທໍຣີ %s"
 
 #: lazarusidestrconsts.lisdirectorywheretheideputsthepofiles
 msgid "Directory where the IDE puts the .po files"
@@ -9288,11 +9209,6 @@ msgstr "Source ຊ້ຳກັນ. ລົບອັນໜຶ່ງອອກ ຫ�
 msgid "Duplicate Unit"
 msgstr "Unit ຊ້ຳກັນ"
 
-#: lazarusidestrconsts.lisduplicateunitin
-#, object-pascal-format
-msgid "Duplicate unit \"%s\" in \"%s\""
-msgstr "Unit ຊ້ຳກັນ \"%s\" ໃນ \"%s\""
-
 #: lazarusidestrconsts.lisdynpkgamounttoscrollin
 msgid "Amount to scroll in"
 msgstr "ຈຳນວນທີ່ຈະເລື່ອນເຂົ້າ"
@@ -9473,11 +9389,6 @@ msgstr "ໄດເຣັກທໍຣີປາຍທາງສຳລັບການ
 msgid "Enabled only for packages."
 msgstr "ເປີດໃຊ້ງານສະເພາະແພັກເກັດເທົ່ານັ້ນ."
 
-#: lazarusidestrconsts.lisenableflaguseunitofunitinpackage
-#, object-pascal-format
-msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
-msgstr ". ເປີດໃຊ້ງານທຸງ \"Use Unit\" ຂອງ unit %s ໃນແພັກເກັດ %s"
-
 #: lazarusidestrconsts.lisenablei18nforlfm
 msgid "Enable I18N for LFM"
 msgstr "ເປີດໃຊ້ງານ I18N ສຳລັບ LFM"
@@ -9566,10 +9477,6 @@ msgstr "ຜິດພາດ: "
 #: lazarusidestrconsts.liserrorcreatingfile
 msgid "Error creating file"
 msgstr "ເກີດຂໍ້ຜິດພາດໃນການສ້າງໄຟລ໌"
-
-#: lazarusidestrconsts.liserrordeletingfile
-msgid "Error deleting file"
-msgstr "ເກີດຂໍ້ຜິດພາດໃນການລົບໄຟລ໌"
 
 #: lazarusidestrconsts.liserrorin
 #, object-pascal-format
@@ -9669,10 +9576,6 @@ msgstr "ເກີດຂໍ້ຜິດພາດໃນການອ່ານ XML"
 msgid "Error reading xml file \"%s\"%s%s"
 msgstr "ເກີດຂໍ້ຜິດພາດໃນການອ່ານໄຟລ໌ xml \"%s\"%s%s"
 
-#: lazarusidestrconsts.liserrorrenamingfile
-msgid "Error renaming file"
-msgstr "ເກີດຂໍ້ຜິດພາດໃນການປ່ຽນຊື່ໄຟລ໌"
-
 #: lazarusidestrconsts.liserrors
 msgctxt "lazarusidestrconsts.liserrors"
 msgid "Errors"
@@ -9730,16 +9633,6 @@ msgstr "%s ຖືກຍົກເວັ້ນໃນ run time"
 msgid "Excludes for * and ** in unit and include search paths"
 msgstr "ສິ່ງທີ່ຍົກເວັ້ນສຳລັບ * ແລະ ** ໃນ unit ແລະ include search paths"
 
-#: lazarusidestrconsts.lisexecutableisadirectory
-#, object-pascal-format
-msgid "executable \"%s\" is a directory"
-msgstr "executable \"%s\" ແມ່ນໄດເຣັກທໍຣີ"
-
-#: lazarusidestrconsts.lisexecutablelacksthepermissiontorun
-#, object-pascal-format
-msgid "executable \"%s\" lacks the permission to run"
-msgstr "executable \"%s\" ຂາດສິດທິໃນການຮັນ"
-
 #: lazarusidestrconsts.lisexecuteafter
 msgid "Execute After"
 msgstr "Execute ຫຼັງຈາກ"
@@ -9761,11 +9654,6 @@ msgstr "ການເຮັດວຽກຢຸດລົງດ້ວຍ exit-code %
 msgctxt "lazarusidestrconsts.lisexit"
 msgid "Exit"
 msgstr "ອອກ"
-
-#: lazarusidestrconsts.lisexitcode
-#, object-pascal-format
-msgid "Exit code %s"
-msgstr "Exit code %s"
 
 #: lazarusidestrconsts.lisexpand
 msgid "Expand"
@@ -9880,13 +9768,20 @@ msgstr "ບໍ່ສາມາດເພີ່ມ %d ຊັບພະຍາກອ�
 msgid "Failed to create Application Bundle for \"%s\""
 msgstr "ບໍ່ສາມາດສ້າງ Application Bundle ສຳລັບ \"%s\""
 
+#: lazarusidestrconsts.lisfailedtocreatetheconfigurationdirectory
+#, object-pascal-format
+msgid ""
+"Failed to create the configuration directory:\n"
+"%s\n"
+"\n"
+"The path may contain reserved characters or you may not have permissions.\n"
+"\n"
+"It can be specified by the command line parameter \"--pcp\" or in the file \"lazarus.cfg\"."
+msgstr ""
+
 #: lazarusidestrconsts.lisfailedtoloadfoldstat
 msgid "Failed to load fold state"
 msgstr "ບໍ່ສາມາດໂຫຼດສະຖານະການພັບ (fold state) ໄດ້"
-
-#: lazarusidestrconsts.lisfailedtoresolvemacros
-msgid "failed to resolve macros"
-msgstr "ບໍ່ສາມາດແກ້ໄຂ macros ໄດ້"
 
 #: lazarusidestrconsts.lisfailedtosavefile
 msgid "Failed to save file."
@@ -9960,14 +9855,6 @@ msgstr "ໄຟລ໌ \"%s\" ມີການປ່ຽນແປງ. ບັນທ�
 msgid "File has no project"
 msgstr "ໄຟລ໌ບໍ່ມີໂປຣເຈັກ"
 
-#: lazarusidestrconsts.lisfileisdirectory
-msgid "File is directory"
-msgstr "ໄຟລ໌ແມ່ນໄດເຣັກທໍຣີ"
-
-#: lazarusidestrconsts.lisfileisnotanexecutable
-msgid "File is not an executable"
-msgstr "ໄຟລ໌ບໍ່ແມ່ນ executable"
-
 #: lazarusidestrconsts.lisfileisvirtual
 #, object-pascal-format
 msgid "File \"%s\" is virtual."
@@ -9976,19 +9863,6 @@ msgstr "ໄຟລ໌ \"%s\" ແມ່ນ virtual."
 #: lazarusidestrconsts.lisfilenamestyle
 msgid "Filename Style"
 msgstr "ຮູບແບບຊື່ໄຟລ໌"
-
-#: lazarusidestrconsts.lisfilenotfound
-msgid "File not found"
-msgstr "ບໍ່ພົບໄຟລ໌"
-
-#: lazarusidestrconsts.lisfilenotfound3
-#, object-pascal-format
-msgid "file %s not found"
-msgstr "ບໍ່ພົບໄຟລ໌ %s"
-
-#: lazarusidestrconsts.lisfilenotfound4
-msgid "file not found"
-msgstr "ບໍ່ພົບໄຟລ໌"
 
 #: lazarusidestrconsts.lisfilenotfound5
 #, object-pascal-format
@@ -10216,11 +10090,6 @@ msgstr "Format ຜິດພາດ"
 msgid "For Windows"
 msgstr "ສຳລັບ Windows"
 
-#: lazarusidestrconsts.lisfoundversionexpected
-#, object-pascal-format
-msgid "Found version %s, expected %s"
-msgstr "ພົບເວີຊັນ %s, ຄາດຫວັງ %s"
-
 #: lazarusidestrconsts.lisfpcmessagefile2
 msgid "FPC message file:"
 msgstr "ໄຟລ໌ຂໍ້ຄວາມ FPC:"
@@ -10324,8 +10193,9 @@ msgid "It is probably too old to create the configuration files."
 msgstr "ມັນອາດຈະເກົ່າເກີນໄປທີ່ຈະສ້າງໄຟລ໌ການຕັ້ງຄ່າ."
 
 #: lazarusidestrconsts.lisfppkgfpcmkcfgtooold
-#, object-pascal-format
-msgid "The fpcmkcfg configuration tool it too old [%s]."
+#, object-pascal-format, fuzzy
+#| msgid "The fpcmkcfg configuration tool it too old [%s]."
+msgid "The fpcmkcfg configuration tool is too old [%s]."
 msgstr "ເຄື່ອງມືການຕັ້ງຄ່າ fpcmkcfg ເກົ່າເກີນໄປ [%s]."
 
 #: lazarusidestrconsts.lisfppkginstallationpath
@@ -10372,11 +10242,6 @@ msgstr "Frame"
 #: lazarusidestrconsts.lisfrbackwardsearch
 msgid "&Backward search"
 msgstr "ຄົ້ນຫາກັບຫຼັງ"
-
-#: lazarusidestrconsts.lisfreeingbufferlines
-#, object-pascal-format
-msgid "freeing buffer lines: %s"
-msgstr "ກຳລັງ free buffer lines: %s"
 
 #: lazarusidestrconsts.lisfreepascalcompilermessages
 msgid "Free Pascal Compiler messages"
@@ -10622,10 +10487,6 @@ msgstr "Hint: ຄ່າເລີ່ມຕົ້ນສາມາດກຳນົດ
 msgid "A hint at property's name shows its description."
 msgstr "hint ທີ່ຊື່ property ສະແດງຄຳອະທິບາຍຂອງມັນ."
 
-#: lazarusidestrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
-msgid "Hint: Check if two packages contain a unit with the same name."
-msgstr "Hint: ກວດສອບວ່າສອງແພັກເກັດມີ unit ທີ່ມີຊື່ດຽວກັນບໍ່."
-
 #: lazarusidestrconsts.lishintclickonshowoptionstofindoutwhereinheritedpaths
 msgid "Hint: Click on \"Show Options\" to find out where inherited paths are coming from."
 msgstr "Hint: ຄລິກທີ່ \"Show Options\" ເພື່ອຊອກຫາວ່າ inherited paths ມາຈາກໃສ."
@@ -10853,10 +10714,6 @@ msgstr "ຖ້າມີພຽງຂໍ້ມູນ session ປ່ຽນແປງ
 msgid "If you want to use two different Lazarus versions you must start the second Lazarus with the command line parameter primary-config-path or pcp.%sFor example:"
 msgstr "ຖ້າເຈົ້າຕ້ອງການໃຊ້ Lazarus ສອງເວີຊັນທີ່ແຕກຕ່າງກັນ ເຈົ້າຕ້ອງເລີ່ມ Lazarus ໂຕທີສອງດ້ວຍ command line parameter primary-config-path ຫຼື pcp.%sຕົວຢ່າງ:"
 
-#: lazarusidestrconsts.lisignoreall
-msgid "Ignore all"
-msgstr "ບໍ່ສົນໃຈທັງໝົດ"
-
 #: lazarusidestrconsts.lisignoreuseasancestor
 #, object-pascal-format
 msgid "Ignore, use %s as ancestor"
@@ -10925,11 +10782,6 @@ msgstr "Include paths"
 #: lazarusidestrconsts.lisincluderecursive
 msgid "Include, recursive"
 msgstr "Include, recursive"
-
-#: lazarusidestrconsts.lisincompatibleppu
-#, object-pascal-format
-msgid ", incompatible ppu=%s"
-msgstr ", ບໍ່ເຂົ້າກັນ ppu=%s"
 
 #: lazarusidestrconsts.lisincorrectconfigurationdirectoryfound
 msgid "Incorrect configuration directory found"
@@ -11193,16 +11045,6 @@ msgstr "Filter ບໍ່ຖືກຕ້ອງ"
 msgid "Invalid line, column in message%s%s"
 msgstr "ແຖວ, ຖັນ ໃນຂໍ້ຄວາມບໍ່ຖືກຕ້ອງ%s%s"
 
-#: lazarusidestrconsts.lisinvalidmacrosin
-#, object-pascal-format
-msgid "Invalid macros in \"%s\""
-msgstr "Macros ບໍ່ຖືກຕ້ອງໃນ \"%s\""
-
-#: lazarusidestrconsts.lisinvalidmacrosinexternaltool
-#, object-pascal-format
-msgid "Invalid macros \"%s\" in external tool \"%s\""
-msgstr "Macros ບໍ່ຖືກຕ້ອງ \"%s\" ໃນ external tool \"%s\""
-
 #: lazarusidestrconsts.lisinvalidmacrothemacromustbeapascalidentifie
 #, object-pascal-format
 msgid "Invalid macro \"%s\". The macro name must be a Pascal identifier."
@@ -11251,11 +11093,6 @@ msgstr "ໄດເຣັກທໍຣີ publishing ບໍ່ຖືກຕ້ອງ
 msgid "Invalid selection"
 msgstr "ການເລືອກບໍ່ຖືກຕ້ອງ"
 
-#: lazarusidestrconsts.lisinvalidversionin
-#, object-pascal-format
-msgid "invalid version in %s"
-msgstr "ເວີຊັນບໍ່ຖືກຕ້ອງໃນ %s"
-
 #: lazarusidestrconsts.lisisalreadypartoftheproject
 #, object-pascal-format
 msgid "%s is already part of the Project."
@@ -11270,10 +11107,6 @@ msgstr "\"%s\" ເປັນຊື່ໂປຣເຈັກທີ່ບໍ່ຖ�
 #, object-pascal-format
 msgid "%s is a %s.%sThis circular dependency is not allowed."
 msgstr "%s ແມ່ນ %s.%sCircular dependency ນີ້ບໍ່ອະນຸຍາດ."
-
-#: lazarusidestrconsts.lisisddirectorynotfound
-msgid "directory not found"
-msgstr "ບໍ່ພົບໄດເຣັກທໍຣີ"
 
 #: lazarusidestrconsts.lisissues
 msgid "Issues"
@@ -11763,10 +11596,6 @@ msgstr "ຢືນຢັນກ່ອນສ້າງ"
 msgid "Confirm deletion"
 msgstr "ຢືນຢັນການລຶບ"
 
-#: lazarusidestrconsts.lislazbuilddebugide
-msgid "Debug IDE"
-msgstr "ດີບັກ IDE"
-
 #: lazarusidestrconsts.lislazbuilddefines
 msgid "&Defines"
 msgstr "&Defines"
@@ -11783,11 +11612,6 @@ msgstr "ແກ້ໄຂ Defines"
 #: lazarusidestrconsts.lislazbuildeditlistofdefineswhichcanbeusedbyanyprofile
 msgid "Edit list of defines which can be used by any profile"
 msgstr "ແກ້ໄຂລາຍຊື່ Defines ທີ່ສາມາດໃຊ້ໄດ້ກັບທຸກໂປຣໄຟລ໌"
-
-#: lazarusidestrconsts.lislazbuilderrorwritingfile
-msgctxt "lazarusidestrconsts.lislazbuilderrorwritingfile"
-msgid "Error writing file"
-msgstr "ເກີດຂໍ້ຜິດພາດໃນການຂຽນໄຟລ໌"
 
 #: lazarusidestrconsts.lislazbuildisnoninteractiveabortingnow
 #, object-pascal-format
@@ -11813,14 +11637,6 @@ msgstr "ເພີ່ມໂປຣໄຟລ໌ໃໝ່"
 #: lazarusidestrconsts.lislazbuildnewprofinfo
 msgid "Current build options will be associated with:"
 msgstr "ຕົວເລືອກການສ້າງປັດຈຸບັນຈະຖືກເຊື່ອມໂຍງກັບ:"
-
-#: lazarusidestrconsts.lislazbuildnormalide
-msgid "Normal IDE"
-msgstr "IDE ປົກກະຕິ"
-
-#: lazarusidestrconsts.lislazbuildoptimizedide
-msgid "Optimized IDE"
-msgstr "IDE ທີ່ປັບແຕ່ງແລ້ວ"
 
 #: lazarusidestrconsts.lislazbuildoptions
 msgid "&Options:"
@@ -11880,11 +11696,6 @@ msgstr "ໄດເຣັກທໍຣີເປົ້າໝາຍ:"
 msgid "Target OS:"
 msgstr "OS ເປົ້າໝາຍ:"
 
-#: lazarusidestrconsts.lislazbuildunabletowritefile
-#, object-pascal-format
-msgid "Unable to write file \"%s\":%s"
-msgstr "ບໍ່ສາມາດຂຽນໄຟລ໌ \"%s\":%s"
-
 #: lazarusidestrconsts.lislazbuildupdaterevinc
 msgctxt "lazarusidestrconsts.lislazbuildupdaterevinc"
 msgid "Update revision.inc"
@@ -11894,10 +11705,9 @@ msgstr "ອັບເດດ revision.inc"
 msgid "Update revision info in \"About Lazarus\" dialog"
 msgstr "ອັບເດດຂໍ້ມູນ revision ໃນກ່ອງໂຕ້ຕອບ \"ກ່ຽວກັບ Lazarus\""
 
-#: lazarusidestrconsts.lislazcleanupbuildall
-msgctxt "lazarusidestrconsts.lislazcleanupbuildall"
-msgid "Clean Up + Build all"
-msgstr "ລ້າງຂໍ້ມູນ + ສ້າງທັງໝົດ"
+#: lazarusidestrconsts.lislazpkg
+msgid "Package distributed with Lazarus"
+msgstr ""
 
 #: lazarusidestrconsts.lisldaddlinktoinherited
 msgid "Add link to inherited"
@@ -11954,6 +11764,10 @@ msgstr "ດ້ານຊ້າຍ"
 #: lazarusidestrconsts.lisleftspaceequally
 msgid "Left space equally"
 msgstr "ຈັດໄລຍະຫ່າງຊ້າຍເທົ່າກັນ"
+
+#: lazarusidestrconsts.lislegend
+msgid "Legend"
+msgstr ""
 
 #: lazarusidestrconsts.lisless
 msgctxt "lazarusidestrconsts.lisless"
@@ -12115,10 +11929,6 @@ msgctxt "lazarusidestrconsts.lismakecurrent"
 msgid "Current"
 msgstr "ປັດຈຸບັນ"
 
-#: lazarusidestrconsts.lismakenotfound
-msgid "Make not found"
-msgstr "ບໍ່ພົບ Make"
-
 #: lazarusidestrconsts.lismakeresourcestring
 msgid "Make ResourceString"
 msgstr "ສ້າງ ResourceString"
@@ -12188,10 +11998,6 @@ msgstr "ຄ່າຄົງທີ່ String ໃນຊອດໂຄດ"
 #: lazarusidestrconsts.lismakeresstrstringswithsamevalue
 msgid "Strings with same value:"
 msgstr "Strings ທີ່ມີຄ່າດຽວກັນ:"
-
-#: lazarusidestrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
-msgid "Make sure all ppu files of a package are in its output directory."
-msgstr "ໃຫ້ແນ່ໃຈວ່າໄຟລ໌ ppu ທັງໝົດຂອງແພັກເກັດຢູ່ໃນໄດເຣັກທໍຣີ output ຂອງມັນ."
 
 #: lazarusidestrconsts.lismanagesourceeditors
 msgid "Manage Source Editors ..."
@@ -13638,19 +13444,9 @@ msgstr "ປ່ອງຢ້ຽມຂໍ້ຄວາມ"
 msgid "Method class not found"
 msgstr "ບໍ່ພົບ Method class"
 
-#: lazarusidestrconsts.lismissingdirectory
-#, object-pascal-format
-msgid "missing directory \"%s\""
-msgstr "ບໍ່ພົບໄດເຣັກທໍຣີ \"%s\""
-
 #: lazarusidestrconsts.lismissingevents
 msgid "Missing Events"
 msgstr "ເຫດການທີ່ຂາດຫາຍໄປ"
-
-#: lazarusidestrconsts.lismissingexecutable
-#, object-pascal-format
-msgid "missing executable \"%s\""
-msgstr "ບໍ່ພົບ executable \"%s\""
 
 #: lazarusidestrconsts.lismissingidentifiers
 msgid "Missing identifiers"
@@ -14030,10 +13826,6 @@ msgstr "ສີຂໍ້ຄວາມ"
 msgid "Multiple directories are separated with semicolons"
 msgstr "ຫຼາຍໄດເຣັກທໍຣີຖືກແຍກດ້ວຍ semicolon"
 
-#: lazarusidestrconsts.lismultiplepack
-msgid ", multiple packages: "
-msgstr ", ຫຼາຍແພັກເກັດ: "
-
 #: lazarusidestrconsts.lismvsavemessagestofiletxt
 msgid "Save messages to file (*.txt)"
 msgstr "ບັນທຶກຂໍ້ຄວາມລົງໄຟລ໌ (*.txt)"
@@ -14266,14 +14058,6 @@ msgctxt "lazarusidestrconsts.lisnotebooktabpostop"
 msgid "Top"
 msgstr "ເທິງ"
 
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
-msgid "NOTE: Could not create Define Template for Free Pascal Sources"
-msgstr "ໝາຍເຫດ: ບໍ່ສາມາດສ້າງ Define Template ສຳລັບ Free Pascal Sources"
-
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
-msgid "NOTE: Could not create Define Template for Lazarus Sources"
-msgstr "ໝາຍເຫດ: ບໍ່ສາມາດສ້າງ Define Template ສຳລັບ Lazarus Sources"
-
 #: lazarusidestrconsts.lisnotemplateselected
 msgid "no template selected"
 msgstr "ບໍ່ມີແມ່ແບບຖືກເລືອກ"
@@ -14322,15 +14106,6 @@ msgstr "object path"
 #: lazarusidestrconsts.lisofeswitchtoobjectinspectorfavoritestab
 msgid "Switch to Object Inspector Favorites tab"
 msgstr "ສະລັບໄປແຖບ Favorites ຂອງ Object Inspector"
-
-#: lazarusidestrconsts.lisofpackage
-#, object-pascal-format
-msgid " of package %s"
-msgstr " ຂອງແພັກເກັດ %s"
-
-#: lazarusidestrconsts.lisoftheprojectinspector
-msgid " of the Project Inspector"
-msgstr " ຂອງ ຜູ້ກວດສອບໂຄງການ"
 
 #: lazarusidestrconsts.lisoifaddtofavoriteproperties
 msgid "Add to favorite properties"
@@ -14644,6 +14419,11 @@ msgstr "ກໍານົດ subtarget ຂອງໂຄງການທັບຊ້�
 msgid "Override the project widgetset. For example: %s. Default: %s."
 msgstr "ກໍານົດ widgetset ຂອງໂຄງການທັບຊ້ອນ. ຕົວຢ່າງ: %s. ຄ່າເລີ່ມຕົ້ນ: %s."
 
+#: lazarusidestrconsts.lisoverwritedesignerchangesanyway
+#, object-pascal-format
+msgid "Unsaved designer changes for file \"%s\" will be lost. Overwrite anyway?"
+msgstr ""
+
 #: lazarusidestrconsts.lisownerisalreadyusedbytreadertwriterpleasechooseanot
 msgid "'Owner' is already used by TReader/TWriter. Please choose another name."
 msgstr "'Owner' ຖືກໃຊ້ແລ້ວໂດຍ TReader/TWriter. ກະລຸນາເລືອກຊື່ອື່ນ."
@@ -14656,11 +14436,6 @@ msgstr "ແພັກເກັດ"
 #, object-pascal-format
 msgid "package %s"
 msgstr "ແພັກເກັດ %s"
-
-#: lazarusidestrconsts.lispackage3
-#, object-pascal-format
-msgid ", package %s"
-msgstr ", ແພັກເກັດ %s"
 
 #: lazarusidestrconsts.lispackageinfo
 msgid "Package info"
@@ -14678,10 +14453,6 @@ msgstr "ຊື່ແພັກເກັດຂຶ້ນຕົ້ນດ້ວຍ ..
 #: lazarusidestrconsts.lispackagenamecontains
 msgid "Package name contains ..."
 msgstr "ຊື່ແພັກເກັດປະກອບມີ ..."
-
-#: lazarusidestrconsts.lispackageneedsanoutputdirectory
-msgid "Package needs an output directory."
-msgstr "ແພັກເກັດຕ້ອງການໂຟນເດີຜົນລັບ."
 
 #: lazarusidestrconsts.lispackageneedsinstallation
 msgid "Package needs installation"
@@ -14731,11 +14502,6 @@ msgstr "Panic"
 #: lazarusidestrconsts.lisparsed
 msgid ", parsed "
 msgstr ", ວິເຄາະແລ້ວ "
-
-#: lazarusidestrconsts.lisparser
-#, object-pascal-format
-msgid "parser \"%s\": %s"
-msgstr "ຕົວວິເຄາະ \"%s\": %s"
 
 #: lazarusidestrconsts.lisparsers
 msgid "Parsers:"
@@ -15746,6 +15512,10 @@ msgctxt "lazarusidestrconsts.lispkgmgrremove"
 msgid "remove"
 msgstr "ເອົາອອກ"
 
+#: lazarusidestrconsts.lispkgoverlayinfo
+msgid "Additional information is indicated by the following overlays:"
+msgstr ""
+
 #: lazarusidestrconsts.lispkgselectapackage
 msgid "Select a package"
 msgstr "ເລືອກແພັກເກັດ"
@@ -15762,6 +15532,14 @@ msgstr "ໂຄງການກຳນົດໂຟນເດີຜົນລັບຂ
 #: lazarusidestrconsts.lispkgthisfileisnotinanyloadedpackage
 msgid "This file is not in any loaded package."
 msgstr "ໄຟລ໌ນີ້ບໍ່ຢູ່ໃນແພັກເກັດທີ່ໂຫຼດຢູ່ເລີຍ."
+
+#: lazarusidestrconsts.lispkgtobeinstalled
+msgid "Package will be installed with next IDE rebuild"
+msgstr ""
+
+#: lazarusidestrconsts.lispkgtobeuninstalled
+msgid "Package will be uninstalled with next IDE rebuild (unless needed by an installed package)"
+msgstr ""
 
 #: lazarusidestrconsts.lispkgunabletoreadpackagefileerror
 #, object-pascal-format
@@ -15903,16 +15681,6 @@ msgstr "ຕຳແໜ່ງ"
 #, object-pascal-format
 msgid "%s (position outside of source)"
 msgstr "%s (ຕຳແໜ່ງຢູ່ນອກຊອດໂຄດ)"
-
-#: lazarusidestrconsts.lisppuinwrongdirectory
-#, object-pascal-format
-msgid "ppu in wrong directory=%s."
-msgstr "ppu ຢູ່ໃນໂຟນເດີຜິດ=%s."
-
-#: lazarusidestrconsts.lisppunotfoundcheckyourfpccfg
-#, object-pascal-format
-msgid "%s.ppu not found. Check your fpc.cfg."
-msgstr "ບໍ່ພົບ %s.ppu. ກວດເບິ່ງ fpc.cfg ຂອງເຈົ້າ."
 
 #: lazarusidestrconsts.lisprecedingword
 msgid "Preceding word"
@@ -16468,10 +16236,6 @@ msgstr "ປ່ຽນຊື່ ..."
 #: lazarusidestrconsts.lisrenamefile
 msgid "Rename file?"
 msgstr "ປ່ຽນຊື່ໄຟລ໌ບໍ່?"
-
-#: lazarusidestrconsts.lisrenamefilefailed
-msgid "Rename file failed"
-msgstr "ການປ່ຽນຊື່ໄຟລ໌ລົ້ມເຫຼວ"
 
 #: lazarusidestrconsts.lisrenameshowresult
 msgid "Show list of renamed Identifiers"
@@ -17444,10 +17208,6 @@ msgstr "ໂປຣຊີເຈີຍ່ອຍ"
 msgid "Sub Procedure on same level"
 msgstr "ໂປຣຊີເຈີຍ່ອຍໃນລະດັບດຽວກັນ"
 
-#: lazarusidestrconsts.lissuccess
-msgid "Success"
-msgstr "ສຳເລັດ"
-
 #: lazarusidestrconsts.lissuccessfullyexported
 #, object-pascal-format
 msgid "Successfully exported to \"%s\"."
@@ -17510,10 +17270,6 @@ msgstr "ປ່ຽນໄປແຖບ Favorites ຫຼັງຈາກຖາມຊ�
 #: lazarusidestrconsts.lissyntaxmode
 msgid "Syntax mode"
 msgstr "ໂໝດໄວຍາກອນ"
-
-#: lazarusidestrconsts.lissystemppunotfoundcheckyourfpccfg
-msgid "system.ppu not found. Check your fpc.cfg."
-msgstr "ບໍ່ພົບ system.ppu. ກວດເບິ່ງ fpc.cfg ຂອງທ່ານ."
 
 #: lazarusidestrconsts.listab
 msgid "Tab"
@@ -17909,11 +17665,6 @@ msgstr "ແພັກເກັດ \"%s\" ຖືກນຳໃຊ້ໂດຍ"
 msgid "The path of \"make\" is not correct: \"%s\""
 msgstr "ເສັ້ນທາງຂອງ \"make\" ບໍ່ຖືກຕ້ອງ: \"%s\""
 
-#: lazarusidestrconsts.listheprogrammakewasnotfoundthistoolisneededtobuildla
-#, object-pascal-format
-msgid "The program \"make\" was not found.%sThis tool is needed to build Lazarus."
-msgstr "ບໍ່ພົບໂປຣແກຣມ \"make\".%sເຄື່ອງມືນີ້ຈຳເປັນສຳລັບການ build Lazarus."
-
 #: lazarusidestrconsts.listheprojectcompileroptionsandthedirectivesinthemain
 msgid "The project compiler options and the directives in the main source differ. For the new unit the mode and string type of the project options are used:"
 msgstr "ຕົວເລືອກຄອມໄພເລີຂອງໂປຣເຈັກ ແລະ directives ໃນ source ຫຼັກແຕກຕ່າງກັນ. ສຳລັບ unit ໃໝ່ ໂໝດ ແລະ ປະເພດ string ຂອງຕົວເລືອກໂປຣເຈັກຈະຖືກໃຊ້:"
@@ -17972,11 +17723,6 @@ msgstr "ໂປຣເຈັກຕ້ອງຖືກບັນທຶກກ່ອນ
 msgid "The project uses FPC resources which require at least FPC 2.4"
 msgstr "ໂປຣເຈັກໃຊ້ FPC resources ເຊິ່ງຕ້ອງການຢ່າງໜ້ອຍ FPC 2.4"
 
-#: lazarusidestrconsts.listheprojectusestargetosandcputhesystemppuforthistar
-#, object-pascal-format
-msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
-msgstr "ໂປຣເຈັກໃຊ້ເປົ້າໝາຍ OS=%s ແລະ CPU=%s.%sບໍ່ພົບ system.ppu ສຳລັບເປົ້າໝາຍນີ້ໃນໄດເຣັກທໍຣີ binary ຂອງ FPC.%sກະລຸນາກວດສອບວ່າ fpc ຖືກຕິດຕັ້ງຢ່າງຖືກຕ້ອງສຳລັບເປົ້າໝາຍນີ້ ແລະ fpc.cfg ປະກອບມີໄດເຣັກທໍຣີທີ່ຖືກຕ້ອງ."
-
 #: lazarusidestrconsts.listheprojectwritesthedebugsymbolstoanexternalfilethe
 #, object-pascal-format
 msgid "The project writes the debug symbols to an external file. The \"%s\" supports only symbols within the executable."
@@ -17996,11 +17742,6 @@ msgstr "%sມີບັນທຶກເພີ່ມເຕີມສຳລັບຂ�
 #, object-pascal-format
 msgid "There are other files in the directory with the same name,%swhich only differ in case:%s%s%sDelete them?"
 msgstr "ມີໄຟລ໌ອື່ນໃນໄດເຣັກທໍຣີທີ່ມີຊື່ດຽວກັນ,%sເຊິ່ງແຕກຕ່າງກັນພຽງແຕ່ຕົວພິມ:%s%s%sລຶບພວກມັນບໍ່?"
-
-#: lazarusidestrconsts.listhereisafilewiththesamenameandasimilarextension
-#, object-pascal-format
-msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
-msgstr "ມີໄຟລ໌ທີ່ມີຊື່ດຽວກັນ ແລະ ນາມສະກຸນຄ້າຍຄືກັນໃນດິດສ໌%sໄຟລ໌: %s%sໄຟລ໌ທີ່ກຳກວມ: %s%sລຶບໄຟລ໌ທີ່ກຳກວມບໍ່?"
 
 #: lazarusidestrconsts.listhereisalreadyabuildmodewiththisname
 msgid "There is already a build mode with this name."
@@ -18059,16 +17800,6 @@ msgstr "ມີ unit ທີ່ມີຊື່ \"%s\" ຢູ່ແລ້ວ. Pasca
 #, object-pascal-format
 msgid "There is a unit with the name \"%s\" in the project.%sPlease choose a different name"
 msgstr "ມີ unit ທີ່ມີຊື່ \"%s\" ໃນໂປຣເຈັກ.%sກະລຸນາເລືອກຊື່ອື່ນ."
-
-#: lazarusidestrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
-#, object-pascal-format
-msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
-msgstr "ບໍ່ມີ fpc.exe ໃນໄດເຣັກທໍຣີຂອງ %s. ໂດຍທົ່ວໄປ make executable ຈະຖືກຕິດຕັ້ງພ້ອມກັບ FPC compiler."
-
-#: lazarusidestrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
-#, object-pascal-format
-msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
-msgstr "ບໍ່ມີ Free Pascal Compiler (ເຊັ່ນ fpc%0:s ຫຼື ppc<cpu>%0:s) ຖືກກຳນົດຄ່າໃນຕົວເລືອກໂປຣເຈັກ. CodeTools ຈະບໍ່ເຮັດວຽກຢ່າງຖືກຕ້ອງ.%1:s%1:sຂໍ້ຄວາມຜິດພາດ:%1:s%2:s"
 
 #: lazarusidestrconsts.listheremustbeatleastonebuildmode
 msgid "There must be at least one build mode."
@@ -18144,11 +17875,6 @@ msgstr "Unit \"%s\" ມີຢູ່ແລ້ວ."
 msgid "The unit belongs to package %s."
 msgstr "Unit ເປັນຂອງແພັກເກັດ %s."
 
-#: lazarusidestrconsts.listheunitexiststwiceintheunitpathofthe
-#, object-pascal-format
-msgid "The unit %s exists twice in the unit path of the %s:"
-msgstr "Unit %s ມີຢູ່ສອງຄັ້ງໃນເສັ້ນທາງ unit ຂອງ %s:"
-
 #: lazarusidestrconsts.listheunithasthisname
 msgid "The unit has this name"
 msgstr "Unit ມີຊື່ນີ້"
@@ -18213,11 +17939,6 @@ msgstr "ໂປຣເຈັກນີ້ບໍ່ມີໄຟລ໌ source ຫຼ�
 msgid "This project has only the default build mode."
 msgstr "ໂປຣເຈັກນີ້ມີພຽງແຕ່ build mode ເລີ່ມຕົ້ນເທົ່ານັ້ນ."
 
-#: lazarusidestrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
-#, object-pascal-format
-msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
-msgstr "ຊຸດຕົວເລືອກນີ້ໃນການ build Lazarus ແມ່ນບໍ່ຮອງຮັບໂດຍການຕິດຕັ້ງນີ້.%sໄດເຣັກທໍຣີ \"%s\" ບໍ່ສາມາດຂຽນໄດ້.%sເບິ່ງເວັບໄຊ Lazarus ສຳລັບວິທີອື່ນໃນການຕິດຕັ້ງ Lazarus."
-
 #: lazarusidestrconsts.listhisstatementcannotbeextractedpleaseselectsomecode
 #, object-pascal-format
 msgid "This statement can not be extracted.%sPlease select some code to extract a new procedure/method."
@@ -18255,11 +17976,6 @@ msgstr "ເສັ້ນທາງ:"
 #: lazarusidestrconsts.listoolbarconfiguration
 msgid "Toolbar Configuration"
 msgstr "ການຕັ້ງຄ່າແຖບເຄື່ອງມື"
-
-#: lazarusidestrconsts.listoolhasnoexecutable
-#, object-pascal-format
-msgid "tool \"%s\" has no executable"
-msgstr "ເຄື່ອງມື \"%s\" ບໍ່ມີ executable"
 
 #: lazarusidestrconsts.listoolheaderfailed
 msgid "Tool Header: Failed"
@@ -18597,11 +18313,6 @@ msgstr "ບໍ່ສາມາດເພີ່ມ dependency %s ໄດ້ ເນ�
 msgid "Unable to add %s to project because there is already a unit with the same name in the Project."
 msgstr "ບໍ່ສາມາດເພີ່ມ %s ໃສ່ໂປຣເຈັກໄດ້ ເນື່ອງຈາກມີ unit ທີ່ມີຊື່ດຽວກັນໃນໂປຣເຈັກແລ້ວ."
 
-#: lazarusidestrconsts.lisunabletobackupfileto
-#, object-pascal-format
-msgid "Unable to backup file \"%s\" to \"%s\"!"
-msgstr "ບໍ່ສາມາດສຳຮອງໄຟລ໌ \"%s\" ໄປຍັງ \"%s\" ໄດ້!"
-
 #: lazarusidestrconsts.lisunabletochangeclassofto
 #, object-pascal-format
 msgid "%s%sUnable to change class of %s to %s"
@@ -18654,16 +18365,6 @@ msgstr "ບໍ່ສາມາດສ້າງໄຟລ໌ໃໝ່ໄດ້ ເ�
 msgid "Unable to create temporary lfm buffer."
 msgstr "ບໍ່ສາມາດສ້າງ lfm buffer ຊົ່ວຄາວໄດ້."
 
-#: lazarusidestrconsts.lisunabletodeleteambiguousfile
-#, object-pascal-format
-msgid "Unable to delete ambiguous file \"%s\""
-msgstr "ບໍ່ສາມາດລຶບໄຟລ໌ທີ່ກຳກວມ \"%s\""
-
-#: lazarusidestrconsts.lisunabletoexecute
-#, object-pascal-format
-msgid "unable to execute: %s"
-msgstr "ບໍ່ສາມາດ execute: %s"
-
 #: lazarusidestrconsts.lisunabletofindaresourcestringsectioninthisoranyofthe
 msgid "Unable to find a ResourceString section in this or any of the used units."
 msgstr "ບໍ່ພົບພາກສ່ວນ ResourceString ໃນ unit ນີ້ ຫຼື unit ອື່ນໆທີ່ໃຊ້."
@@ -18710,11 +18411,6 @@ msgstr "ບໍ່ສາມາດຮວບຮວມການປ່ຽນແປງ
 msgid "Unable to get source for designer."
 msgstr "ບໍ່ສາມາດເອົາ source ສຳລັບ designer ໄດ້."
 
-#: lazarusidestrconsts.lisunabletoloadfile2
-#, object-pascal-format
-msgid "unable to load file %s: %s"
-msgstr "ບໍ່ສາມາດໂຫຼດໄຟລ໌ %s: %s"
-
 #: lazarusidestrconsts.lisunabletoloadpackage
 #, object-pascal-format
 msgid "Unable to load package \"%s\""
@@ -18744,15 +18440,6 @@ msgstr "ບໍ່ສາມາດເປີດ designer ໄດ້.%sຄລາສ %
 msgid "Unable to read %s"
 msgstr "ບໍ່ສາມາດອ່ານ %s"
 
-#: lazarusidestrconsts.lisunabletoreadprocessexitstatus
-msgid "unable to read process ExitStatus"
-msgstr "ບໍ່ສາມາດອ່ານ process ExitStatus"
-
-#: lazarusidestrconsts.lisunabletoremoveoldbackupfile
-#, object-pascal-format
-msgid "Unable to remove old backup file \"%s\"!"
-msgstr "ບໍ່ສາມາດລຶບໄຟລ໌ສຳຮອງເກົ່າ \"%s\" ໄດ້!"
-
 #: lazarusidestrconsts.lisunabletoremoveprojectscaledfromsource
 #, object-pascal-format
 msgid "Unable to remove project scaled from source.%s%s"
@@ -18762,11 +18449,6 @@ msgstr "ບໍ່ສາມາດລຶບ project scaled ອອກຈາກ sour
 #, object-pascal-format
 msgid "Unable to remove project title from source.%s%s"
 msgstr "ບໍ່ສາມາດລຶບຫົວຂໍ້ໂປຣເຈັກອອກຈາກ source ໄດ້.%s%s"
-
-#: lazarusidestrconsts.lisunabletorenameambiguousfileto
-#, object-pascal-format
-msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
-msgstr "ບໍ່ສາມາດປ່ຽນຊື່ໄຟລ໌ທີ່ກຳກວມ \"%s\"%sເປັນ \"%s\""
 
 #: lazarusidestrconsts.lisunabletorenameforminsource
 msgid "Unable to rename form in source."
@@ -18926,14 +18608,6 @@ msgstr "ບໍ່ພົບ Units ໃນໄຟລ໌ %s"
 msgid "Unused units of %s"
 msgstr "Units ທີ່ບໍ່ໄດ້ໃຊ້ຂອງ %s"
 
-#: lazarusidestrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
-msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
-msgstr "ຊື່ໄຟລ໌ compiler ຜິດປົກກະຕິ. ໂດຍທົ່ວໄປມັນເລີ່ມຕົ້ນດ້ວຍ fpc, ppc ຫຼື ppcross."
-
-#: lazarusidestrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
-msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
-msgstr "ຊື່ໄຟລ໌ compiler pas2js ຜິດປົກກະຕິ. ໂດຍທົ່ວໄປມັນເລີ່ມຕົ້ນດ້ວຍ pas2js."
-
 #: lazarusidestrconsts.lisup
 msgctxt "lazarusidestrconsts.lisup"
 msgid "Up"
@@ -19009,11 +18683,6 @@ msgstr "ໃຊ້ CheckBox ສຳລັບຄ່າ Boolean"
 #: lazarusidestrconsts.lisusecommentsincustomoptions
 msgid "Use comments in custom options"
 msgstr "ໃຊ້ຄຳເຫັນໃນຕົວເລືອກກຳນົດເອງ"
-
-#: lazarusidestrconsts.lisusedby
-#, object-pascal-format
-msgid " used by %s"
-msgstr " ຖືກໃຊ້ໂດຍ %s"
 
 #: lazarusidestrconsts.lisusedesigntimepackages
 msgid "Use design time packages"
@@ -19193,6 +18862,14 @@ msgstr "ເມື່ອ unit ຖືກປ່ຽນຊື່, ໃຫ້ອັບ�
 msgid "When enabled the current options are saved to the template which is used when creating new projects"
 msgstr "ເມື່ອເປີດໃຊ້ງານ ຕົວເລືອກປັດຈຸບັນຈະຖືກບັນທຶກໄວ້ໃນ template ເຊິ່ງຈະຖືກໃຊ້ເມື່ອສ້າງໂປຣເຈັກໃໝ່"
 
+#: lazarusidestrconsts.liswhenopeningasymlinkfileopenthetargetfilethesymlink
+msgid "When opening a symlink file, open the target file, the symlink file, or ask"
+msgstr ""
+
+#: lazarusidestrconsts.liswhenopeningsymlink
+msgid "When opening a Symlink"
+msgstr ""
+
 #: lazarusidestrconsts.liswhenthereisonlyonepossiblecompletionitemuseitimmed
 msgid "When there is only one possible completion item use it immediately, without showing the completion box"
 msgstr "ເມື່ອມີລາຍການເຕີມເຕັມທີ່ເປັນໄປໄດ້ພຽງອັນດຽວ ໃຫ້ໃຊ້ມັນທັນທີ ໂດຍບໍ່ຕ້ອງສະແດງກ່ອງເຕີມເຕັມ"
@@ -19268,11 +18945,6 @@ msgstr "ການຂຽນໄຟລ໌ຂໍ້ມູນໂປຣເຈັກລ
 #: lazarusidestrconsts.liswritewhatpackagefilesares
 msgid "Write what package files are searched and found."
 msgstr "ຂຽນວ່າໄຟລ໌ແພັກເກັດໃດທີ່ຖືກຄົ້ນຫາ ແລະ ພົບເຫັນ."
-
-#: lazarusidestrconsts.liswrongversionin
-#, object-pascal-format
-msgid "wrong version in %s: %s"
-msgstr "ເວີຊັນຜິດພາດໃນ %s: %s"
 
 #: lazarusidestrconsts.lisyoucandisablethisforindividualformsviathepackageed
 msgid "You can disable this for individual forms via the package editor"

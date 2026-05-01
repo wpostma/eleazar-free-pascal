@@ -14,6 +14,10 @@ uses
   Classes, SysUtils;
 
 resourcestring
+  // general
+  lisOk = 'OK';
+  lisSuccess = 'Success';
+  lisAborted = 'Aborted';
   // compiler
   lisCompilerErrorInvalidCompiler = 'Error: invalid compiler: %s';
   lisCompilerHintYouCanSetTheCompilerPath = 'Hint: you can set the compiler '
@@ -23,6 +27,79 @@ resourcestring
   lisOS = ', OS: %s';
   lisCPU = ', CPU: %s';
   lisTarget2 = ', Target: %s';
+  // Parsers
+  lisCanTFindAValidPpu = 'Can''t find a valid %s.ppu';
+  lisCannotFind = 'Cannot find %s';
+  lisUsedBy = ' used by %s';
+  lisIncompatiblePpu = ', incompatible ppu=%s';
+  lisPackage3 = ', package %s';
+  lisMultiplePack = ', multiple packages: ';
+  lisPackageNeedsAnOutputDirectory = 'Package needs an output directory.';
+  lisMakeSureAllPpuFilesOfAPackageAreInItsOutputDirecto = 'Make sure all ppu '
+    +'files of a package are in its output directory.';
+  lisCleanUpPackage = 'Clean up package "%s".';
+  lisPpuInWrongDirectory = 'ppu in wrong directory=%s.';
+  lisCheckSearchPathPackageTryACleanRebuildCheckImpleme = '. Check search path of'
+    +' package %s, try a clean rebuild, check implementation uses sections.';
+  lisCheckIfPackageIsInTheDependencies = '. Check if package %s is in the dependencies';
+  lisCheckIfPackageCreatesPpuCheckNothingDeletesThisFil = '. Check if package '
+    +'%s creates %s.ppu, check nothing deletes this file and check that no two'
+    +' packages have access to the unit source.';
+  lisEnableFlagUseUnitOfUnitInPackage = '. Enable flag "Use Unit" of unit %s in package %s';
+  lisOfTheProjectInspector = ' of the Project Inspector';
+  lisOfPackage = ' of package %s';
+  lisCompileWithVdForMoreDetailsCheckForDuplicates = 'Compile with -vd '
+    +'for more details. Check for duplicates.';
+  // Build Manager
+  lisCompilerDoesNotSupportTarget = 'Compiler "%s" does not support target %s-%s';
+  lisThereIsNoFreePascalCompilerEGFpcOrPpcCpuConfigured = 'There is no Free '
+    +'Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project '
+    +'options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s';
+  lisNOTECouldNotCreateDefineTemplateForFreePascal = 'NOTE: Could not create '
+    +'Define Template for Free Pascal Sources';
+  lisNOTECouldNotCreateDefineTemplateForLazarusSources = 'NOTE: Could not '
+    +'create Define Template for Lazarus Sources';
+  lisTheProjectUsesTargetOSAndCPUTheSystemPpuForThisTar = 'The project uses '
+    +'target OS=%s and CPU=%s.'
+    +'%sThe system.ppu for this target was not found in the FPC binary directories.'
+    +'%sMake sure fpc is installed correctly '
+    +'for this target and the fpc.cfg contains the right directories.';
+  lisErrorDeletingFile = 'Error deleting file';
+  lisUnableToDeleteAmbiguousFile = 'Unable to delete ambiguous file "%s"';
+  lisErrorRenamingFile = 'Error renaming file';
+  lisUnableToRenameAmbiguousFileTo = 'Unable to rename ambiguous file "%s"%sto "%s"';
+  lisAmbiguousFileFound = 'Ambiguous file found';
+  lisThereIsAFileWithTheSameNameAndASimilarExtension = 'There is a file with '
+    +'the same name and a similar extension on disk%sFile: %s%sAmbiguous '
+    +'File: %s%sDelete ambiguous file?';
+  lisDeleteAmbiguousFile = 'Delete ambiguous file?';
+  lisAmbiguousFileFoundThisFileCanBeMistakenWithDelete = 'Ambiguous file '
+    +'found: "%s"%sThis file can be mistaken with "%s"%sDelete the ambiguous file?';
+  lisTheUnitExistsTwiceInTheUnitPathOfThe = 'The unit %s exists twice in the '
+    +'unit path of the %s:';
+  lisHintCheckIfTwoPackagesContainAUnitWithTheSameName = 'Hint: Check if two '
+    +'packages contain a unit with the same name.';
+  lisUnableToRemoveOldBackupFile = 'Unable to remove old backup file "%s"!';
+  lisRenameFileFailed = 'Rename file failed';
+  lisBackupFileFailed = 'Backup file failed';
+  lisUnableToBackupFileTo = 'Unable to backup file "%s" to "%s"!';
+  // IDE Builder and Build Profiles (Misc Options)
+  lisCleanLazarusSource = 'Clean Lazarus Source';
+  lisBuildIDE = 'Build IDE';
+  lisLazBuildErrorWritingFile = 'Error writing file';
+  lisLazBuildUnableToWriteFile = 'Unable to write file "%s":%s';
+  lisMakeNotFound = 'Make not found';
+  lisTheProgramMakeWasNotFound = 'The program "make" was not found.'
+    +'%sIt is needed to build Lazarus.';
+  lisBuildingLazarusFailed = 'Building Lazarus failed';
+  lisThisSetOfOptionsToBuildLazarusIsNotSupportedByThis = 'This set of '
+    +'options to build Lazarus is not supported by this installation.'
+    +'%sThe directory "%s" is not writable.'
+    +'%sSee the Lazarus website for other ways to install Lazarus.';
+  lisLazBuildNormalIDE = 'Normal IDE';
+  lisLazBuildDebugIDE = 'Debug IDE';
+  lisLazBuildOptimizedIDE = 'Optimized IDE';
+  lisLazCleanUpBuildAll = 'Clean Up + Build all';
   // Transfer Macros
   lisTMFunctionExtractFileExtension = 'Function: extract file extension';
   lisTMFunctionExtractFilePath = 'Function: extract file path';
@@ -79,6 +156,44 @@ resourcestring
   lisPrimaryConfigPath = 'Primary config path';
   lisSecondaryConfigPath = 'Secondary config path';
   lisFileExtensionOfPrograms = 'File extension of programs';
+  //Initial setup
+  lisFoundVersionExpected = 'Found version %s, expected %s';
+  lisInvalidVersionIn = 'invalid version in %s';
+  lisWrongVersionIn = 'wrong version in %s: %s';
+  lisFileIsNotAnExecutable = 'File is not an executable';
+  lisUnusualPas2jsCompilerFileNameUsuallyItStartsWithPa = 'Unusual pas2js '
+    +'compiler file name. Usually it starts with pas2js.';
+  lisThereIsNoFpcExeInTheDirectoryOfUsuallyTheMakeExecu = 'There is no fpc.exe'
+    +' in the directory of %s. Usually the make executable is installed '
+    +'together with the FPC compiler.';
+  lisUnusualCompilerFileNameUsuallyItStartsWithFpcPpcOr = 'Unusual compiler '
+    +'file name. Usually it starts with fpc, ppc or ppcross.';
+  lisCompilerCfgIsMissing = '%s is missing.';
+  lisSystemPpuNotFoundCheckYourFpcCfg = 'system.ppu not found. Check your fpc.cfg.';
+  lisUnableToLoadFile2 = 'unable to load file %s: %s';
+  lisFileIsDirectory = 'File is directory';
+  lisISDDirectoryNotFound = 'directory not found';
+  lisDirectoryNotFound2 = 'directory %s not found';
+  lisFileNotFound = 'File not found';
+  lisFileNotFound3 = 'file %s not found';
+  lisFileNotFound4 = 'file not found';
+  lisPpuNotFoundCheckYourFpcCfg = '%s.ppu not found. Check your fpc.cfg.';
+  // External tools
+  lisExitCode = 'Exit code %s';
+  lisParser = 'parser "%s": %s';
+  lisFailedToResolveMacros = 'failed to resolve macros';
+  lisToolHasNoExecutable = 'tool "%s" has no executable';
+  lisCanNotFindExecutable = 'cannot find executable "%s"';
+  lisCanNotExecute = 'cannot execute "%s"';
+  lisMissingExecutable = 'missing executable "%s"';
+  lisMissingDirectory = 'missing directory "%s"';
+  lisExecutableIsADirectory = 'executable "%s" is a directory';
+  lisExecutableLacksThePermissionToRun = 'executable "%s" lacks the permission to run';
+  lisInvalidMacrosIn = 'Invalid macros in "%s"';
+  lisInvalidMacrosInExternalTool = 'Invalid macros "%s" in external tool "%s"';
+  lisUnableToExecute = 'unable to execute: %s';
+  lisUnableToReadProcessExitStatus = 'unable to read process ExitStatus';
+  lisFreeingBufferLines = 'freeing buffer lines: %s';
   // Component Name Validity
   lisComponentNameIsNotAValidIdentifier = 'Component name "%s" is not a valid identifier';
   lisComponentNameIsAPascalKeyword = 'Component name "%s" is a Pascal keyword.';
@@ -153,6 +268,8 @@ resourcestring
   lisEnvOptDlgDirectoryNotFound = 'Directory not found';
   lisIgnoreAndContinue = 'Ignore and continue';
   lisTheCodetoolsFoundAnError = 'The Codetools found an error:%s%s';
+  // Options dialog groups
+  dlgGroupEnvironment = 'Environment';
   // Human Languages
   rsLanguageAutomatic    = 'Automatic (or English)';
   rsLanguageEnglish      = 'English';

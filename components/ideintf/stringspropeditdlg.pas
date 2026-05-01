@@ -20,9 +20,9 @@ uses
   // LCL
   Forms, Controls, StdCtrls, ButtonPanel, Dialogs, LCLType,
   // LazUtils
-  LazUTF8,
+  LazStringUtils, LazUTF8,
   // IdeIntf
-  TextTools, ObjInspStrConsts, IDEWindowIntf, Classes;
+  ObjInspStrConsts, IDEWindowIntf, Classes;
 
 type
 

@@ -30,7 +30,7 @@ unit IDEOptionsDlg;
 interface
 
 uses
-  Classes, SysUtils,
+  Classes, SysUtils, System.UITypes,
   // LCL
   LCLType, Controls, Forms, ComCtrls, Buttons, ButtonPanel, ExtCtrls, StdCtrls,
   Dialogs, Graphics,
@@ -43,11 +43,12 @@ uses
   IdeIntfStrConsts, IDEImagesIntf, ProjectIntf,
   // IdeConfig
   EnvironmentOpts,
+  // IdePackager
+  PackageDefs,
+  // IdeProject
+  Project, BuildManager,
   // IDE
-  EditorOptions, EnvGuiOptions, Compiler_ModeMatrix, Project,
-  BuildModesManager, BuildManager, LazarusIDEStrConsts,
-  // Packager
-  PackageDefs;
+  EditorOptions, EnvGuiOptions, Compiler_ModeMatrix, BuildModesManager, LazarusIDEStrConsts;
 
 type
   TIDEOptsDlgAction = (

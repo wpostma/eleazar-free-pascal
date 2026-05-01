@@ -67,9 +67,10 @@ uses
   CodeToolsStructs, CodeToolManager, FileProcs, CodeCache, CodeTree, FindDeclarationTool,
   // BuildIntf
   ProjPackIntf, ProjectIntf, PackageIntf, PackageLinkIntf, PackageDependencyIntf,
+  IDEOptionsIntf, IDEExternToolIntf,
   // IDEIntf
-  IDECommands, IDEDialogs, IDEImagesIntf, LazIDEIntf, ToolBarIntf,
-  IdeIntfStrConsts, MenuIntf, FormEditingIntf, SrcEditorIntf,
+  IDECommands, IDEDialogs, IDEImagesIntf, LazIDEIntf, ToolBarIntf, IDEMsgIntf,
+  IdeIntfStrConsts, MenuIntf, FormEditingIntf, SrcEditorIntf, IDEOptEditorIntf,
   // IdeUtils
   InputHistory,
   // IdeConfig
@@ -78,10 +79,10 @@ uses
   // IdePackager
   PackageDefs, BasePkgManager,
   // IdeProject
-  Project,
+  Project, ProjectIcon, ProjectUserResources, BuildManager,
   // IDE
-  LazarusIDEStrConsts, MainBase, MainBar, BuildManager, AddToProjectDlg, EnvGuiOptions,
-  ProjPackChecks, ProjPackEditing, ProjPackFilePropGui,
+  LazarusIDEStrConsts, MainBase, MainBar, AddToProjectDlg, EnvGuiOptions,
+  ProjPackChecks, ProjPackEditing, ProjPackFilePropGui, EditableProject,
   AddPkgDependencyDlg, AddFPMakeDependencyDlg;
 
 const
@@ -521,6 +522,28 @@ begin
   ProjInspAddMenuFPMakeDependency:=RegisterIDEMenuCommand(AParent,'Add fpmake dependency',lisProjAddNewFPMakeRequirement);
 end;
 
+procedure LoadProjectMainIcon2Stream(AStream: TMemoryStream);
+var
+  Icon: TIcon;
+begin
+  Icon := TIcon.Create;
+  try
+    Icon.LoadFromResourceName(HInstance, 'MAINICONPROJECT');
+    Icon.SaveToStream(AStream);
+  finally
+    Icon.Free;
+  end;
+end;
+
+procedure AddProjectIDEMessage(Urgency: TMessageLineUrgency; Msg: string);
+begin
+  AddIDEMessage(Urgency, Msg);
+end;
+
+function HasDesigner(APersistent: TPersistent): boolean;
+begin
+  Result:=Assigned(FindRootDesigner(APersistent));
+end;
 
 { TProjectInspectorForm }
 
@@ -747,7 +770,7 @@ begin
   if NewUnit<>nil then begin
     if NewUnit.IsPartOfProject then Exit(mrIgnore);
   end else begin
-    NewUnit:=TUnitInfo.Create(nil);
+    NewUnit:=TEditableUnitInfo.Create(nil);
     NewUnit.Filename:=aFilename;
     if LazProject.AutoCreateForms and FilenameIsPascalUnit(NewUnit.Filename)
     and (pfMainUnitHasCreateFormStatements in LazProject.Flags) then
@@ -2123,6 +2146,13 @@ begin
   DropdownMenu := TBuildModeMenu.Create(Self);
   Style := tbsDropDown;
 end;
+
+initialization
+  Project.OnHasDesigner := @HasDesigner;
+  ProjectIcon.OnLoadProjectMainIcon := @LoadProjectMainIcon2Stream;
+  ProjectUserResources.OnAddIDEMessage := @AddProjectIDEMessage;
+  RegisterIDEOptionsGroup(GroupProject, TProjectIDEOptions);
+  RegisterIDEOptionsGroup(GroupCompiler, TProjectCompilerOptions);
 
 end.
 

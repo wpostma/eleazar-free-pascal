@@ -30,10 +30,10 @@ uses
   // Widgetset
   WSStdCtrls, WSLCLClasses,
   // LCL Cocoa
-  CocoaPrivate, CocoaCommonCallback, CocoaGroupBox,
-  CocoaConst, CocoaConfig, CocoaWSButtons, CocoaUtils,
-  CocoaGDIObjects, CocoaTextEdits, CocoaWSTextEdits,
-  CocoaCustomControl, CocoaScrollers, CocoaWSScrollers;
+  CocoaPrivate, CocoaCommonCallback, CocoaGDIObjects,
+  CocoaConst, CocoaConfig, CocoaUtils,
+  CocoaScrolling, CocoaTextEdits, CocoaCustomControl, CocoaGroupBox,
+  CocoaWSScrolling, CocoaWSTextEdits, CocoaWSButtons;
 
 type
 
@@ -147,7 +147,7 @@ begin
   // due to the lack of the control over the Layout by TCocoaManualScrollView,
   // only the Legacy Style can be used for compatibility.
   // it's the same logical relationship as NSScrollView and NSScroller.
-  scr:= TCocoaScrollUtil.createLegacyScroller;
+  scr:= TCocoaWSScrollingUtil.createLegacyScroller;
   scr.lclInitWithCreateParams(prm);
   scr.callback:=TLCLCommonCallback.Create(scr, AWinControl);
 
@@ -202,13 +202,15 @@ var
   cap: NSString;
   lGroupBoxContents: TCocoaCustomControl;
   ns: NSRect;
+  cb: TLCLCommonCallback;
   //str: string;
 begin
   box := NSView(TCocoaGroupBox.alloc).lclInitWithCreateParams(AParams);
   if Assigned(box) then
   begin
-    box.callback := TLCLCommonCallback.Create(box, AWinControl);
-    TLCLCommonCallback(box.callback.GetCallbackObject).BlockCocoaUpDown := true;
+    cb:= TLCLCommonCallback.Create(box, AWinControl);
+    cb.traits:= [TCocoaCbTrait.blockUpDown];
+    box.callback:= cb;
     cap := NSStringUTF8(AParams.Caption);
     box.setTitle(cap);
     cap.release;
@@ -216,7 +218,7 @@ begin
     // set a content view in order to be able to customize drawing for labels/color
     ns := NSMakeRect(AParams.X, AParams.Y, AParams.Width, AParams.Height);
     lGroupBoxContents := TCocoaCustomControl.alloc.initWithFrame(ns);
-    lGroupBoxContents.callback := box.callback; //TLCLCustomControlCallback.Create(lGroupBoxContents, AWinControl);
+    lGroupBoxContents.callback:= box.callback; //TLCLCustomControlCallback.Create(lGroupBoxContents, AWinControl);
     //str := Format('%X=%X', [PtrUInt(box.callback), PtrUInt(lGroupBoxContents.callback)]);
     lGroupBoxContents.autorelease;
     box.setContentView(lGroupBoxContents);

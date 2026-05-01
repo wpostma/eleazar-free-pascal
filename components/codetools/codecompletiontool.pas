@@ -1882,31 +1882,91 @@ function TCodeCompletionCodeTool.CompleteVariableAssignment(CleanCursorPos,
   OldTopLine: integer; CursorNode: TCodeTreeNode; var NewPos: TCodeXYPosition;
   var NewTopLine: integer; SourceChangeCache: TSourceChangeCache; Interactive: Boolean
   ): boolean;
-
-  function IsInCommaSeparated(Item:string; List: string):boolean;
-  var i: integer;
-  begin
-    Result:=false;
-    i:=1;
-    repeat
-      if CompareDottedIdentifiers(PChar(@List[i]),PChar(Item))=0 then  // ready for dotted
-        exit (true);
-      while (List[i]<>',') and (i<Length(List)) do inc(i);
-      if i>=Length(List) then exit;
-      inc(i); // skip ','
-    until false;
-  end;
-
 var
   VarNameAtom, AssignmentOperator, TermAtom: TAtomPosition;
   NewType: string;
   Params: TFindDeclarationParams;
   ExprType: TExpressionType;
-  MissingUnit, NewName, DeclSourceName, HiddenUnits: String;
-  ResExprContext, OrigExprContext: TFindContext;
+  MissingUnit, NewName: String;
+  ResExprContext, OrigExprContext : TFindContext;
   ProcNode, ClassNode: TCodeTreeNode;
   CCOptions: TCodeCreationDlgResult;
   AddSourceName: boolean;
+
+  function PositionForInsertion(): integer;
+  var
+    CleanLevelPos: integer;
+    OldCodePos: TCodePosition;
+    Node,CursorNode,VarSectionNode,OtherSectionNode,HeaderNode,ParentNode: TCodeTreeNode;
+  begin
+    // insertion according logic from AddLocalVariable()
+    Result:=1;
+    CleanLevelPos:=CleanCursorPos;
+    if not CleanPosToCodePos(CleanCursorPos,OldCodePos) then exit;
+    Node:=Tree.Root;
+    CursorNode:=nil;
+    VarSectionNode:=nil;
+    OtherSectionNode:=nil;
+    HeaderNode:=nil;
+    ParentNode:=nil;
+    while Node<>nil do begin
+      if Node.StartPos>CleanCursorPos then break;
+      CursorNode:=Node;
+      if Node.Desc in [ctnProcedureHead,ctnUsesSection] then
+        HeaderNode:=Node
+      else if Node.Desc=ctnVarSection then
+        VarSectionNode:=Node
+      else if Node.Desc in AllDefinitionSections then
+        OtherSectionNode:=Node;
+      if (Node.StartPos<=CleanLevelPos)
+      and ((Node.EndPos>CleanLevelPos)
+        or ((Node.EndPos=CleanLevelPos)
+           and ((Node.NextBrother=nil) or (Node.NextBrother.StartPos>CleanLevelPos))))
+      then begin
+        if Node.Desc in [ctnInterface,ctnImplementation,ctnProgram,ctnLibrary,
+          ctnPackage,ctnProcedure]
+        then begin
+          // this node can have a var section
+          VarSectionNode:=nil;
+          OtherSectionNode:=nil;
+          HeaderNode:=nil;
+          ParentNode:=Node;
+        end else if Node.Desc=ctnUnit then begin
+          // the grand children can have a var section
+        end else begin
+          break;
+        end;
+        Node:=Node.FirstChild;
+      end else
+        Node:=Node.NextBrother;
+    end;
+
+    if ParentNode=nil then exit;
+    if VarSectionNode<>nil then
+      Result:= VarSectionNode.EndPos else
+    if OtherSectionNode<>nil then
+      Result:= OtherSectionNode.EndPos else
+    begin
+      // there is no var/type/const section in front
+      if (ParentNode.Desc=ctnProcedure) and (HeaderNode=nil) then
+        HeaderNode:=ParentNode.FirstChild;
+      if (HeaderNode=nil) then
+        HeaderNode:=FindUsesNode(ParentNode);
+      if CursorNode.Desc in [ctnBeginBlock,ctnAsmBlock] then begin
+        // add the var section directly in front of the begin
+        Result:=CursorNode.StartPos;
+      end else if HeaderNode<>nil then begin
+        // put the var section below the header
+        Result:=HeaderNode.EndPos;
+      end else begin
+        // insert behind section keyword
+        MoveCursorToNodeStart(ParentNode);
+        ReadNextAtom;
+        Result:=CurPos.EndPos;
+      end;
+    end;
+  end;
+
 begin
   Result:=false;
 
@@ -1969,37 +2029,41 @@ begin
       Params.Flags := [fdfSearchInAncestors..fdfIgnoreCurContextNode,fdfTypeType,fdfSearchInHelpers];
       if FindIdentifierInContext(Params) then
       begin
-        ResExprContext:=Params.NewCodeTool.FindBaseTypeOfNode(
-          Params,Params.NewNode);
+        ResExprContext:=Params.NewCodeTool.FindBaseTypeOfNode(Params,Params.NewNode);
         OrigExprContext:=ExprType.Context.Tool.FindBaseTypeOfNode(
           Params,ExprType.Context.Node);
 
-        AddSourceName:=true; // will be validated
-        if (ResExprContext.Tool <> OrigExprContext.Tool) then begin // check simple types
-          DeclSourceName:=OrigExprContext.Tool.ExtractSourceName;
-          HiddenUnits:=ResExprContext.Tool.Scanner.GetHiddenUsedUnits;
-          AddSourceName := not IsInCommaSeparated(DeclSourceName, HiddenUnits);
-          //debugln(['source=',DeclSourceName]);
-          //debugln(['hidden=',HiddenUnits]);
-          //debugln(['add source name = ', AddSourceName]);
-        end;
-        if AddSourceName then begin // check if declaration isn't shadowed
-          Params.SetIdentifier(Self, PChar(NewType),nil);
-          Params.ContextNode := CursorNode;
-          Params.Flags := fdfDefaultForExpressions;
-          if FindIdentifierInContext(Params) then begin
-            if ((Params.NewNode.Desc=ctnTypeDefinition) and
-            (ExprType.Context.Node.Desc=ctnTypeDefinition) and
-            (Params.NewNode=ExprType.Context.Node))
-            or
-            ((Params.NewNode.Desc=ctnTypeDefinition) and
-            (ExprType.Context.Node.Desc in AllClasses) and
-            (Params.NewNode.FirstChild=ExprType.Context.Node)) then
-            // the same decl nodes =  not shadowed, may be in other unit also
-              AddSourceName:=false;
-
+        // check if declaration isn't shadowed
+        Params.SetIdentifier(Self, PChar(NewType),nil);
+        Params.ContextNode := CursorNode;
+        Params.Flags := fdfDefaultForExpressions;
+        if FindIdentifierInContext(Params) then begin
+          AddSourceName:= (ResExprContext.Node<>ExprType.Context.Node) or
+                          (ResExprContext.Tool<>OrigExprContext.Tool);
+          if ((Params.NewNode.Desc=ctnTypeDefinition) and
+          (ExprType.Context.Node.Desc=ctnTypeDefinition) and
+          (Params.NewNode=ExprType.Context.Node))
+          or
+          ((Params.NewNode.Desc=ctnTypeDefinition) and
+          (ExprType.Context.Node.Desc in AllClasses) and
+          (Params.NewNode.FirstChild=ExprType.Context.Node)) then
+          // the same decl nodes =  not shadowed, may be located in other unit
+            AddSourceName:=false;
+        end else
+          AddSourceName:=false;
+        if AddSourceName and (self=ResExprContext.Tool) then begin
+          FindProcAndClassNode(CursorNode, ProcNode, ClassNode);
+          if not Interactive or (ClassNode=nil) then begin
+          //  debugln(['shadowing type at pos = ',ResExprContext.Node.StartPos]);
+            // maybe shadowing declaration is behind the position where
+            // completion code is to be inserted?
+            // if so than adding a unit name as prefix is not needed
+            AddSourceName:=
+              (ResExprContext.Node.EndPos < PositionForInsertion());
           end;
-        end;
+        end else
+          AddSourceName:=false; // different units don't need a prefix
+
         if AddSourceName then // -> add unit to the type
           NewType := ExprType.Context.Tool.ExtractSourceName + '.' + NewType
         else
@@ -2527,52 +2591,45 @@ type
     ProcNode: TCodeTreeNode;
     ParamNode: TCodeTreeNode;
     PTypeName: PChar;
-    ProceedArray: string;
+    ArrayElementType: string;
   end;
 
   ArrOfOverloadedProc = array of OverloadedProc;
 
   procedure CheckIfArray(var rec: OverloadedProc);
   var
-    s: string;
+    el: string;
   begin
-    rec.ProceedArray:='';
+    rec.ArrayElementType:='';
     if rec.PTypeName = nil then exit;
-    s:='';
     rec.Tool.MoveCursorToCleanPos(rec.PTypeName);
     rec.Tool.ReadNextAtom;
-    if rec.Tool.UpAtomIs('ARRAY') then
-      s:=rec.Tool.GetAtom;
-    if s<>'' then begin
-      rec.Tool.ReadNextAtom;
-      if rec.Tool.UpAtomIs('OF') then begin
-        s:=s+' '+rec.Tool.GetAtom;
+    if not rec.Tool.UpAtomIs('ARRAY') then exit;
+    rec.Tool.ReadNextAtom;
+    if not rec.Tool.UpAtomIs('OF') then exit;
+    rec.Tool.ReadNextAtom;
+    if rec.Tool.CurPos.Flag <> cafWord then exit;
+    if rec.Tool.UpAtomIs('CONST') then exit; // "array of const" not supported (yet)
+    el:= rec.Tool.GetAtom;
+    rec.Tool.ReadNextAtom;
+    if rec.Tool.CurPos.Flag = cafPoint then begin
+      repeat // fully qualified identifier possible
+        if rec.Tool.CurPos.Flag = cafPoint then
+          el:=el+'.'
+        else
+          break;
         rec.Tool.ReadNextAtom;
-        if rec.Tool.CurPos.Flag = cafWord then begin
-          if rec.Tool.UpAtomIs('CONST') then exit; // "array of const" not supported (yet)
-          s:=s+' '+rec.Tool.GetAtom;
-          rec.Tool.ReadNextAtom;
-          if rec.Tool.CurPos.Flag = cafPoint then begin
-            repeat // fully qualified identifier possible
-              if rec.Tool.CurPos.Flag = cafPoint then
-                s:=s+'.'
-              else
-                break;
-              rec.Tool.ReadNextAtom;
-              if rec.Tool.CurPos.Flag = cafWord then
-                s:=s+rec.Tool.GetAtom;
-              rec.Tool.ReadNextAtom;
-              if rec.Tool.CurPos.Flag in [cafSemicolon, cafRoundBracketClose] then
-              begin
-                rec.ProceedArray:=s;
-                break;
-              end;
-            until false;
-          end else begin
-            rec.ProceedArray:=s;
-          end;
+        if rec.Tool.CurPos.Flag = cafWord then
+          el:=el+rec.Tool.GetAtom;
+        rec.Tool.ReadNextAtom;
+        if rec.Tool.CurPos.Flag in [cafSemicolon, cafRoundBracketClose] then
+        begin
+          rec.ArrayElementType:=el;
+          break;
         end;
-      end;
+      until false;
+    end else begin
+      rec.ArrayElementType:=el;
     end;
   end;
 
@@ -2584,7 +2641,7 @@ type
     with rec do begin
       PTypeName:=nil;
       ParamNode:=nil;
-      ProceedArray:='';
+      ArrayElementType:='';
       if ProcNode=nil then exit;
       if (ProcNode.FirstChild=nil) then exit;
       if (ProcNode.FirstChild.FirstChild=nil) then exit;
@@ -2606,8 +2663,10 @@ type
           break;
         end;
         if (rec.Tool.CurPos.Flag = cafSemicolon) or
-        (rec.Tool.CurPos.EndPos>=rec.Tool.SrcLen) then //failure
+        (rec.Tool.CurPos.EndPos>=rec.Tool.SrcLen) then begin //failure
+          i:=-1;
           break;
+        end;
       until false;
 
       if (i>0) and IsIdentStartChar[Tool.Src[i]] then begin
@@ -2620,33 +2679,100 @@ type
     end;
     CheckIfArray(rec);
   end;
+  procedure ExtractStartEndOfArrayElement(Tool:TFindDeclarationTool; Node: TCodeTreeNode;
+    out StartPos, EndPos: integer);
+  begin
+    StartPos:=0;
+    EndPos:=0;
+    if Tool=nil then exit;
+    if Node=nil then exit;
+    Tool.MoveCursorToNodeStart(Node);
+    Tool.ReadNextAtom;
+    if not UpAtomIs('ARRAY') then exit;
+    Tool.ReadNextAtom;
+    if not UpAtomIs('OF') then exit;
+    Tool.ReadNextAtom;
+    if UpAtomIs('CONST') then exit;
+    if Tool.CurPos.Flag<>cafWord then exit;
+    StartPos:=Tool.CurPos.StartPos;
+    EndPos:=Tool.CurPos.EndPos;
+    repeat
+      Tool.ReadNextAtom;
+      if Tool.CurPos.Flag=cafPoint then begin
+        Tool.ReadNextAtom;
+        if Tool.CurPos.Flag=cafWord then
+          EndPos:=Tool.CurPos.EndPos
+        else
+          break;
+      end else
+        break;
+    until false;
+  end;
 
   function GetCommonTypeForParameter(var arr: ArrOfOverloadedProc;
-    out ParamNode: TCodeTreeNode; out ATool: TFindDeclarationTool): string;
+    out ParamNode: TCodeTreeNode; out ATool: TFindDeclarationTool;
+    out IsArray: boolean;  QualifiedPrefix: string = '';
+    OnlyArrayElement: boolean = true): string;
+
+    function Fits(prefix, elType: string): boolean;
+      var i, j: integer;
+    begin
+      result:=false;
+      j:=length(prefix);
+      if j > length(elType) then  exit;
+      i:=1;
+      while i<=j do begin
+        if UpCase(prefix[i])<>UpCase(elType[i]) then exit;
+        inc(i);
+      end;
+      Result:=true;
+    end;
   var
     i:integer;
   begin
     Result:='';
     ParamNode:=nil;
     ATool:=nil;
+    IsArray:=false;;
     i:=0;
     while i<=high(arr) do begin
       if (arr[i].PTypeName<>nil) and (Result='') then begin
-        if arr[i].ProceedArray<>'' then
-          Result:=arr[i].ProceedArray
-        else
-          Result:=GetIdentifier(arr[i].PTypeName, true, true);  // "SourceName.ClassName.TypeName" possible
-        ParamNode:=arr[i].ParamNode;
-        ATool:=arr[i].Tool;
+        if arr[i].ArrayElementType<>'' then begin
+          IsArray:=true;
+          ParamNode:=arr[i].ParamNode;
+          ATool:=arr[i].Tool;
+          if not OnlyArrayElement then
+            Result:='array of ';
+          if QualifiedPrefix='' then
+            Result:=Result+arr[i].ArrayElementType
+          else begin
+            if Fits(QualifiedPrefix, arr[i].ArrayElementType) then
+              // prefix was already added in declaration
+              Result:=Result+arr[i].ArrayElementType
+            else
+              Result:=Result+QualifiedPrefix+'.'+arr[i].ArrayElementType;
+          end;
+        end else begin
+          ParamNode:=arr[i].ParamNode;
+          ATool:=arr[i].Tool;
+          Result:=GetIdentifier(arr[i].PTypeName, true, true); // "SourceName.ClassName.TypeName" possible
+          if QualifiedPrefix<>'' then begin
+            if Fits(QualifiedPrefix, Result) then
+              // prefix was already added in declaration
+            else
+              Result:=QualifiedPrefix+'.'+Result;
+          end;
+        end;
       end;
       if Result<>'' then begin
         inc(i);
         while i<=high(arr) do begin
-          if (arr[i].ProceedArray<>'') then begin
-            if CompareTextIgnoringSpace(Result, arr[i].ProceedArray, false)<>0 then
+          if (arr[i].ArrayElementType<>'') then begin
+            if CompareDottedIdentifiers(PChar(Result), PChar(arr[i].ArrayElementType))<>0 then
             begin
               //different type names at N-th - parameter detected (open arrays expected)
               Result:='';
+              IsArray:=false;
               ParamNode:=nil;
               ATool:=nil;
               exit;
@@ -2669,9 +2795,9 @@ type
 
 var
   VarNameRange, ProcNameAtom: TAtomPosition;
-  ParameterIndex, i, APos: integer;
+  ParameterIndex, i, j: integer;
   Params: TFindDeclarationParams;
-  ParameterNode, ANode: TCodeTreeNode;
+  ParameterNode: TCodeTreeNode;
   TypeNode: TCodeTreeNode;
   NewType: String;
   IgnorePos: TCodePosition;
@@ -2680,12 +2806,14 @@ var
   ExprType: TExpressionType;
   Context: TFindContext;
   HasAtOperator: Boolean;
-  TypeTool, ATool: TFindDeclarationTool;
-  AliasType: TFindContext;
+  StartTypeTool, TypeTool: TFindDeclarationTool;
+  AliasType, aFindContext: TFindContext;
   Identifier: String;
   CodeXYPos: TCodeXYPosition;
   FPL: TFPList;
   ProcArray: ArrOfOverloadedProc;
+  ParamIsArray: boolean;
+  QualifiedPrefix: string;
 begin
   Result:=false;
   ProcArray:=nil;
@@ -2729,9 +2857,15 @@ begin
     // check if identifier exists
     Result:=IdentifierIsDefined(VarNameRange,CursorNode,Params);
     if Result then begin
-      MoveCursorToCleanPos(VarNameRange.StartPos);
-      ReadNextAtom;
-      RaiseExceptionFmt(20170421201619,ctsIdentifierAlreadyDefined,[GetAtom]);
+      if Params.StartNode.HasParentOfType(ctnProcedure) and
+      (Params.NewNode.StartPos < Params.StartNode.GetNodeOfType(ctnProcedure).StartPos)
+      then // local variable declaration is possible
+        debugln('local variable declaration is possible')
+      else begin
+        MoveCursorToCleanPos(VarNameRange.StartPos);
+        ReadNextAtom;
+        RaiseExceptionFmt(20170421201619,ctsIdentifierAlreadyDefined,[GetAtom]);
+      end;
     end;
 
     {$IFDEF CTDEBUG}
@@ -2768,7 +2902,7 @@ begin
     end;
     if Assigned(Context.Tool) and Assigned(Context.Node) then
     begin
-      // find declaration of parameter list
+      // find declaration of a parameter
       Params.ContextNode:=Context.Node;
       Params.SetIdentifier(Self,@Src[ProcNameAtom.StartPos],nil);
       Params.Flags:=fdfDefaultForExpressions+[fdfFindVariable];
@@ -2779,35 +2913,29 @@ begin
       CleanPosToCodePos(VarNameRange.StartPos,IgnorePos);
       IgnoreErrorAfter:=IgnorePos;
       try
+        FPL:=nil;
         {$IFDEF CTDEBUG}
         debugln(['TCodeCompletionCodeTool.CompleteIdentifierByParameter searching ',GetIdentifier(Params.Identifier),' [',dbgs(Params.Flags),'] in ',FindContextToString(Context)]);
         {$ENDIF}
         if not Context.Tool.FindIdentifierInContext(Params) then exit;
 
         // gather overloaded procs
-        FPL:=nil;
         if not Params.NewCodeTool.CleanPosToCaret(
           Params.NewNode.FirstChild.StartPos,CodeXYPos) then
         exit;
-        if not Context.Tool.FindDeclarationAndOverload(CodeXYPos,FPL,
-          [fdlfWithoutEmptyProperties]) then
-        exit;
+        if not Context.Tool.FindDeclarationAndOverloadNodes(CodeXYPos,FPL,
+            [fdlfWithoutEmptyProperties]) then
+          exit;
         if FPL<>nil then
           for i:=0 to FPL.Count-1 do begin
-            CodeXYPos:=TCodeXYPosition(FPL[i]^);
-            ATool:= FindCodeToolForUsedUnit(CodeXYPos.Code.Scanner.SourceName,
-              CodeXYPos.Code.Filename,false);
-            if ATool<>nil then begin
-              SetLength(ProcArray, Length(ProcArray)+1);
-              ATool.CaretToCleanPos(CodeXYPos,Apos);
-              ANode:=ATool.FindDeepestNodeAtPos(APos,false);
-              ProcArray[high(ProcArray)].Tool:=Atool;
-              ProcArray[high(ProcArray)].ProcNode:=ANode;
-              SetTypeName(ProcArray[high(ProcArray)],ParameterIndex);  // get N-th parameter type name
-            end;
+            aFindContext:=PFindContext(FPL[i])^;
+            SetLength(ProcArray, Length(ProcArray)+1);
+            ProcArray[high(ProcArray)].Tool:=aFindContext.Tool;
+            ProcArray[high(ProcArray)].ProcNode:=aFindContext.Node;
+            SetTypeName(ProcArray[high(ProcArray)],ParameterIndex);  // get N-th parameter type name
           end;
       finally
-        FreeListOfPCodeXYPosition(FPL);
+        FreeListOfPFindContext(FPL);
         ClearIgnoreErrorAfter;
       end;
     end else
@@ -2836,7 +2964,8 @@ begin
       except
       end;
     end;
-    NewType:= GetCommonTypeForParameter(ProcArray, ParameterNode, TypeTool);
+    NewType:=
+      GetCommonTypeForParameter(ProcArray,ParameterNode,TypeTool,ParamIsArray);
     if ParameterNode=nil then exit;
     TypeNode:=FindTypeNodeOfDefinition(ParameterNode);
 
@@ -2846,12 +2975,59 @@ begin
     Params.Flags:=[fdfSearchInParentNodes,fdfSearchInAncestors,fdfSearchInHelpers,
                    fdfTopLvlResolving];
     AliasType:=CleanFindContext;
-    ExprType:=TypeTool.FindExpressionResultType(Params,
+    if ParamIsArray then
+      ExtractStartEndOfArrayElement(TypeTool,TypeNode,i,j)
+    else
+      i:=0;
+    if i<>0 then
+      ExprType:=TypeTool.FindExpressionResultType(Params,i,j,@AliasType)
+    else
+      ExprType:=TypeTool.FindExpressionResultType(Params,
                               TypeNode.StartPos,TypeNode.EndPos,@AliasType);
     //debugln(['TCodeCompletionCodeTool.CompleteIdentifierByParameter parameter type: AliasType=',FindContextToString(AliasType)]);
 
     TypeTool:=ExprType.Context.Tool;
     TypeNode:=ExprType.Context.Node;
+
+    if ExprType.Desc=xtNone then exit; // type not found
+
+    if (ExprType.Desc in xtAllIdentPredefinedTypes) then begin
+      // check if declaration of simple type isn't shadowed
+      Params.SetIdentifier(Self, PChar(NewType),nil);
+      Params.ContextNode := CursorNode;
+      Params.Flags := fdfDefaultForExpressions;
+      if FindIdentifierInContext(Params) then begin
+        if (AliasType.Tool<>nil) and (AliasType.Tool=Params.NewCodeTool) and
+        (AliasType.Node=Params.NewNode) then begin
+          if CompareIdentifiers(PChar(Identifier), PChar(NewType))=0 then begin
+          // varname = typename, use prefix for type
+            QualifiedPrefix:=Params.NewCodeTool.ExtractSourceName;
+          end else
+            QualifiedPrefix:='' // the same decl, not shadowed
+        end
+        else if (AliasType.Tool<>nil) and (AliasType.Tool<>Params.NewCodeTool) then
+          QualifiedPrefix:=AliasType.Tool.ExtractSourceName // shadowed, use prefix
+        else
+          QualifiedPrefix:=Params.NewCodeTool.ExtractSourceName; // shadowed, use prefix
+
+        NewType:=GetCommonTypeForParameter(ProcArray, ParameterNode, StartTypeTool,
+                                           ParamIsArray, QualifiedPrefix, false);
+      end;
+    end else
+    if (ExprType.Desc=xtContext) then begin
+      Params.SetIdentifier(Self, PChar(NewType),nil);
+      Params.ContextNode := CursorNode;
+      Params.Flags := fdfDefaultForExpressions;
+      if FindIdentifierInContext(Params) then begin
+        if TypeTool=Params.NewCodeTool then
+          QualifiedPrefix:='' // not shadowed
+        else
+          QualifiedPrefix:=Params.NewCodeTool.ExtractSourceName;
+        NewType:=GetCommonTypeForParameter(ProcArray, ParameterNode, StartTypeTool,
+                                           ParamIsArray, QualifiedPrefix,false);
+      end;
+    end;
+
     if HasAtOperator
     or ((Scanner.CompilerMode in [cmDELPHI, cmDELPHIUNICODE]) and (ExprType.Desc=xtContext) // procedures in delphi mode without @
         and (TypeNode<>nil) and (TypeNode.Desc in AllProcTypes)) then
@@ -3146,20 +3322,37 @@ var
   ParamNames: TStringToStringTree;
   
   function CreateParamName(ExprStartPos, ExprEndPos: integer;
-    const ParamType: string): string;
+    const ParamType: string; out IsArraySlice: boolean): string;
   var
     i: Integer;
+    // out IsArraySlice:  boolean  // allow e.g. varname[3..7] to detect an array slice
   begin
     Result:='';
+    IsArraySlice:=false;
     // use the last identifier of expression as name
     MoveCursorToCleanPos(ExprStartPos);
     repeat
       ReadNextAtom;
-      if AtomIsIdentifier then
-        Result:=GetAtom
-      else
+      if (Result='') and AtomIsIdentifier then begin
+        Result:=GetAtom;
+        ReadNextAtom;
+        if AtomIs('[') then
+        begin
+          ReadNextAtom; // low
+          ReadNextAtom;
+          if not AtomIs('..') then break;
+          ReadNextAtom; // high
+          ReadNextAtom;
+          if AtomIs(']') then begin
+            IsArraySlice:=true;
+            break;
+          end;
+          Result:='';
+        end;
+      end else
         Result:='';
     until CurPos.EndPos>=ExprEndPos;
+
     // otherwise use ParamType
     if Result='' then
       Result:=ParamType;
@@ -3189,6 +3382,7 @@ var
   ExprEndPos: LongInt;
   Params: TFindDeclarationParams;
   ParamName: String;
+  IsArraySlice: boolean;
   // create param list without brackets
   {$IFDEF EnableCodeCompleteTemplates}
   Colon : String;
@@ -3229,7 +3423,8 @@ begin
       ParamExprType:=ExprList.Items[i];
       ParamType:=FindExprTypeAsString(ParamExprType,ExprStartPos);
       // create a nice parameter name
-      ParamName:=CreateParamName(ExprStartPos,ExprEndPos,ParamType);
+      ParamName:=CreateParamName(ExprStartPos,ExprEndPos,ParamType, IsArraySlice);
+      if IsArraySlice then ParamType:= 'array of '+ParamType;
       //DebugLn(['TCodeCompletionCodeTool.CreateParamListFromStatement ',i,' ',ParamName,':',ParamType]);
       if Result<>'' then begin
         Result:=Result+';';

@@ -312,7 +312,7 @@ type
     procedure SetOutputDirectoryOverride(const AValue: string); override;
     procedure SetConditionals(AValue: string); override;
   public
-    constructor Create(const AOwner: TObject); override;
+    constructor Create(AOwner: TObject); override;
     // IDE options
     class function GetGroupCaption: string; override;
     class function GetInstance: TAbstractIDEOptions; override;
@@ -485,7 +485,6 @@ type
     FHasStaticDirectory: boolean;
     FHoldPackageCount: integer;
     FIconFile: string;
-    FInstalled: TPackageInstallType;
     FFPDocPaths: string;
     FLicense: string;
     FLPKSource: TCodeBuffer;
@@ -528,7 +527,6 @@ type
     procedure SetFlags(const AValue: TLazPackageFlags);
     procedure SetFPDocPackageName(AValue: string);
     procedure SetIconFile(const AValue: string);
-    procedure SetInstalled(const AValue: TPackageInstallType);
     procedure SetFPDocPaths(const AValue: string);
     procedure SetLicense(const AValue: string);
     procedure SetLPKSource(const AValue: TCodeBuffer);
@@ -551,6 +549,7 @@ type
     function GetDirectory: string; override;
     function GetDefineTemplates: TProjPackDefineTemplates;
     function GetFileCount: integer; override;
+    function GetHasEditor: boolean; virtual;
     function GetPkgFiles(Index: integer): TLazPackageFile; override;
     function GetDirectoryExpanded: string; override;
     function GetModified: boolean; override;
@@ -586,6 +585,8 @@ type
     procedure CheckInnerDependencies;
     function IsMakingSense: boolean;
     procedure ConsistencyCheck;
+    procedure PushEditor; virtual;
+    procedure PopEditor; virtual;
     // paths, define templates
     function ExtendUnitSearchPath(NewUnitPaths: string): boolean;
     function ExtendIncSearchPath(NewIncPaths: string): boolean;
@@ -712,9 +713,9 @@ type
     property FirstUsedByDependency: TPkgDependency read FFirstUsedByDependency;
     property Flags: TLazPackageFlags read FFlags write SetFlags;
     property HoldPackageCount: integer read FHoldPackageCount;
+    property HasEditor: boolean read GetHasEditor;
     property IconFile: string read FIconFile write SetIconFile;
     property IDEOptions: TPackageIDEOptions read GetIDEOptions;
-    property Installed: TPackageInstallType read FInstalled write SetInstalled;
     property FPDocPaths: string read FFPDocPaths write SetFPDocPaths;
     property FPDocPackageName: string read FFPDocPackageName write SetFPDocPackageName;
     property License: string read FLicense write SetLicense;
@@ -745,6 +746,7 @@ type
   end;
 
   PLazPackage = ^TLazPackage;
+  TLazPackageClass = class of TLazPackage;
 
 
 const
@@ -2293,6 +2295,11 @@ begin
   Result:=FFiles.Count;
 end;
 
+function TLazPackage.GetHasEditor: boolean;
+begin
+  Result:=False;
+end;
+
 function TLazPackage.GetPkgFiles(Index: integer): TLazPackageFile;
 begin
   Result:=GetFiles(Index);
@@ -2346,6 +2353,16 @@ procedure TLazPackage.SetAutoInstall(AValue: TPackageInstallType);
 begin
   if FAutoInstall=AValue then exit;
   FAutoInstall:=AValue;
+end;
+
+procedure TLazPackage.PushEditor;
+begin
+  ;  // Do nothing.
+end;
+
+procedure TLazPackage.PopEditor;
+begin
+  ;  // Do nothing.
 end;
 
 procedure TLazPackage.SetAutoUpdate(const AValue: TPackageUpdatePolicy);
@@ -2418,12 +2435,6 @@ begin
   if FIconFile=AValue then exit;
   FIconFile:=AValue;
   Modified:=true;
-end;
-
-procedure TLazPackage.SetInstalled(const AValue: TPackageInstallType);
-begin
-  if FInstalled=AValue then exit;
-  FInstalled:=AValue;
 end;
 
 procedure TLazPackage.SetFPDocPaths(const AValue: string);
@@ -3382,7 +3393,8 @@ begin
     Code:=CodeToolBoss.LoadFile(aFilename,true,false);
     if Code<>nil then begin
       NewUnitName:=CodeToolBoss.GetSourceName(Code,false);
-      if NewUnitName='' then NewUnitName:=ExtractFileNameOnly(aFilename);
+      if NewUnitName='' then
+        NewUnitName:=ExtractFileNameOnly(aFilename);
       if FindUsedUnit(NewUnitName)=nil then
         Include(NewFlags,pffAddToPkgUsesSection);
       if CodeToolBoss.HasInterfaceRegisterProc(Code) then
@@ -4154,7 +4166,7 @@ begin
   inherited SetConditionals(AValue);
 end;
 
-constructor TPkgCompilerOptions.Create(const AOwner: TObject);
+constructor TPkgCompilerOptions.Create(AOwner: TObject);
 begin
   inherited Create(AOwner);
   if AOwner<>nil then

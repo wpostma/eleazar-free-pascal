@@ -40,7 +40,7 @@ uses
   ProjectIntf, CompOptsIntf, MacroIntf, MacroDefIntf, IDEOptionsIntf,
   // IdeConfig
   LazConf, TransferMacros, ParsedCompilerOpts, CompilerOptions, EnvironmentOpts,
-  IdeConfStrConsts;
+  IdeTransferMacros, IdeConfStrConsts;
 
 type
 
@@ -250,6 +250,7 @@ var
   VarCnt, i: Integer;
   p: SizeInt;
 begin
+  xEnv:=nil;
   SetLength(xEnv, 0);
   if TheMacro=nil then begin
     if s='' then begin
@@ -983,10 +984,7 @@ begin
   GlobalMacroList.OnSubstitution:=@MacroSubstitution;
   IDEMacros:=TLazIDEMacros.Create;
   OnParseString:=@SubstituteCompilerOption;
-
-  // ToDo: Move IdeTransferMacros to IdeConfig package.
-  //TIdeTransferMarcros.InitMacros(GlobalMacroList);
-
+  TIdeTransferMarcros.InitMacros(GlobalMacroList);
   // project
   GlobalMacroList.Add(TTransferMacro.Create('Project','',
                       lisProjectMacroProperties,@MacroFuncProject,[]));

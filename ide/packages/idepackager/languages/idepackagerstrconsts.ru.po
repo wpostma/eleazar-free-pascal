@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
 "Last-Translator: Maxim Ganetsky <maxkill@mail.ru>\n"
 "Language-Team: \n"
 "Language: ru\n"
-"X-Generator: Poedit 2.2.4\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
 
 #: idepackagerstrconsts.dlgcompileroptions
 msgid "Compiler Options"
@@ -28,6 +28,11 @@ msgstr "%s в %s"
 #, object-pascal-format
 msgid "Deleting of file \"%s\" failed."
 msgstr "Не удалось удалить файл \"%s\"."
+
+#: idepackagerstrconsts.lisduplicateunitin
+#, object-pascal-format
+msgid "Duplicate unit \"%s\" in \"%s\""
+msgstr "Дублирующийся модуль \"%s\" в \"%s\""
 
 #: idepackagerstrconsts.lisexecutingcommandafter
 msgid "Executing command after"
@@ -65,6 +70,11 @@ msgstr "Дополнить список путей поиска модулей �
 msgid "Creating Makefile for package %s"
 msgstr "Создание Makefile для пакета %s"
 
+#: idepackagerstrconsts.lisignoreall
+msgctxt "idepackagerstrconsts.lisignoreall"
+msgid "Ignore all"
+msgstr "Игнорировать все"
+
 #: idepackagerstrconsts.lispassingcompilerdefinetwicewithdifferentvalues
 #, object-pascal-format
 msgid "passing compiler define \"%s\" twice with different values"
@@ -87,10 +97,6 @@ msgstr "(fpmake)"
 #: idepackagerstrconsts.lispckoptspackageoptions
 msgid "Package Options"
 msgstr "Параметры пакета"
-
-#: idepackagerstrconsts.lispignoreall
-msgid "Ignore all"
-msgstr "Игнорировать все"
 
 #: idepackagerstrconsts.lispkgdefscompiledsrcpathaddition
 msgid "CompiledSrcPath addition"

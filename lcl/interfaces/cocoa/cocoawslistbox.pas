@@ -14,8 +14,8 @@ uses
   WSStdCtrls, WSLCLClasses,
   // LCL Cocoa
   CocoaPrivate, CocoaGDIObjects,
-  CocoaListControl, CocoaTables, CocoaScrollers,
-  CocoaWSListView, CocoaWSScrollers;
+  CocoaListControl, CocoaTables, CocoaScrolling,
+  CocoaWSListView, CocoaWSScrolling;
 
 type
 
@@ -70,7 +70,6 @@ type
 
   TCocoaWSCustomListBox = class(TWSCustomListBox)
   published
-    class procedure DragStart(const ACustomListBox: TCustomListBox); override;
     class procedure SetFont(const AWinControl: TWinControl; const AFont: TFont ); override;
 
     class function CreateHandle(const AWinControl: TWinControl; const AParams: TCreateParams): TLCLHandle; override;
@@ -281,17 +280,6 @@ end;
 
 { TCocoaWSCustomListBox }
 
-class procedure TCocoaWSCustomListBox.DragStart(
-  const ACustomListBox: TCustomListBox);
-var
-  lclcb : TLCLListBoxCallback;
-begin
-  lclcb:= TCocoaWSListBoxUtil.getCallback( ACustomListBox );
-  if NOT Assigned(lclcb) then
-    Exit;
-  lclcb.BlockCocoaMouseMove:=true;
-end;
-
 function TCocoaTableListBoxProcessor.isInitializing(tv: NSTableView): Boolean;
 begin
   Result:= False;
@@ -381,7 +369,7 @@ begin
 
   TCocoaWSListBoxUtil.setStyle(list, TCustomListBox(AWinControl).Style);
 
-  scroll := TCocoaWSScrollerUtil.embedInScrollView(list);
+  scroll := TCocoaWSScrollingUtil.embedInScrollView(list);
   if not Assigned(scroll) then
   begin
     Result := 0;
@@ -392,7 +380,7 @@ begin
   scroll.setHasVerticalScroller(true);
   scroll.setHasHorizontalScroller(true);
   scroll.setAutohidesScrollers(true);
-  TCocoaScrollUtil.setBorderStyle(scroll, lclListBox.BorderStyle);
+  TCocoaScrollingUtil.setBorderStyle(scroll, lclListBox.BorderStyle);
   TCocoaViewUtil.updateFocusRing(list, lclListBox);
 
   Result := TLCLHandle(scroll);
@@ -515,7 +503,7 @@ begin
   list := TCocoaWSListBoxUtil.getTableListView( TCustomListBox(AWinControl) );
   if not Assigned(list) then Exit;
 
-  TCocoaScrollUtil.setBorderStyle(list.enclosingScrollView, ABorderStyle);
+  TCocoaScrollingUtil.setBorderStyle(list.enclosingScrollView, ABorderStyle);
   TCocoaViewUtil.updateFocusRing(list, AWinControl);
 end;
 
@@ -585,11 +573,20 @@ end;
 
 class procedure TCocoaWSCustomListBox.SetTopIndex(const ACustomListBox: TCustomListBox; const NewTopIndex: integer);
 var
-  view: TCocoaTableListView;
+  listView: TCocoaTableListView;
+  scrollView: NSScrollView;
+  rect: NSRect;
 begin
-  view := TCocoaWSListBoxUtil.getTableListView(ACustomListBox);
-  if not Assigned(view) then Exit();
-  view.scrollRowToVisible(NewTopIndex);
+  listView := TCocoaWSListBoxUtil.getTableListView(ACustomListBox);
+  if not Assigned(listView) then
+    Exit;
+  if listView.numberOfRows = 0 then
+    Exit;
+
+  rect:= listView.rectOfRow( NewTopIndex );
+  scrollView:= listView.enclosingScrollView;
+  rect.origin.y:= rect.origin.y + scrollView.frame.origin.y;
+  scrollView.contentView.setBoundsOrigin( rect.origin );
 end;
 
 end.

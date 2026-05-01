@@ -2443,11 +2443,6 @@ msgstr "מנפה שגיאות"
 msgid "Editor"
 msgstr "עורך"
 
-#: lazarusidestrconsts.dlggroupenvironment
-msgctxt "lazarusidestrconsts.dlggroupenvironment"
-msgid "Environment"
-msgstr "סביבה"
-
 #: lazarusidestrconsts.dlggroupundo
 msgid "Group Undo"
 msgstr "בטל קבוצה"
@@ -5472,10 +5467,6 @@ msgstr "לזנוח שינויים ?"
 msgid "Abort all loading"
 msgstr "בטל את כל הטעינות"
 
-#: lazarusidestrconsts.lisaborted
-msgid "Aborted"
-msgstr ""
-
 #: lazarusidestrconsts.lisabortloadingproject
 msgid "Abort loading project"
 msgstr "בטל את טעינת הפרויקט"
@@ -5819,19 +5810,17 @@ msgstr ""
 msgid "Always ignore"
 msgstr "התעלם תמיד"
 
+#: lazarusidestrconsts.lisalwaysopensymlink
+msgid "Always Open Symlink"
+msgstr ""
+
+#: lazarusidestrconsts.lisalwaysopentarget
+msgid "Always Open Target"
+msgstr ""
+
 #: lazarusidestrconsts.lisamacrowiththisnamealreadyexists
 msgid "A macro with this name already exists."
 msgstr ""
-
-#: lazarusidestrconsts.lisambiguousfilefound
-msgid "Ambiguous file found"
-msgstr "קובץ רב משמעי נמצא"
-
-#: lazarusidestrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
-#, object-pascal-format, fuzzy, badformat
-#| msgid "Ambiguous file found: %s%s%s%sThis file can be mistaken with %s%s%s%s%sDelete the ambiguous file?"
-msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
-msgstr "נמצא קובץ רב משמעי: s%s%s% יכול להיות שהוא נלקח בטעות במקום s%s%s%s%s%. האם למחוק אותו?"
 
 #: lazarusidestrconsts.lisanchorbottomtobottomside
 msgid "Anchor bottom side to bottom side of sibling. Use BorderSpacing to set a distance. BorderSpacing of sibling is ignored."
@@ -6059,13 +6048,13 @@ msgstr ""
 msgid "Make backup of changed files"
 msgstr "צור גיבוי לקבצים ששונו"
 
-#: lazarusidestrconsts.lisbackupfilefailed
-msgid "Backup file failed"
-msgstr "קובץ הגיבוי נכשל"
-
 #: lazarusidestrconsts.lisbackuphint
 msgid "Creates a Backup directory under project directory"
 msgstr "יוצר תיקיית גיבוי בתוך תיקיית הפרוייקט"
+
+#: lazarusidestrconsts.lisbasepkg
+msgid "Base package, cannot be uninstalled"
+msgstr ""
 
 #: lazarusidestrconsts.lisbddchangingthepackagenameorversionbreaksdependencies
 #, object-pascal-format
@@ -6226,10 +6215,6 @@ msgstr "בנה"
 msgid "Build Date"
 msgstr ""
 
-#: lazarusidestrconsts.lisbuildide
-msgid "Build IDE"
-msgstr ""
-
 #: lazarusidestrconsts.lisbuildidewithpackages
 #, fuzzy
 #| msgid "build IDE with packages"
@@ -6239,10 +6224,6 @@ msgstr "בנה את ה IDE עם חבילות"
 #: lazarusidestrconsts.lisbuilding
 msgid "Building"
 msgstr ""
-
-#: lazarusidestrconsts.lisbuildinglazarusfailed
-msgid "Building Lazarus failed"
-msgstr "בניית לזארוס נכשלה"
 
 #: lazarusidestrconsts.lisbuildmode
 #, object-pascal-format
@@ -6329,21 +6310,6 @@ msgstr "לא יכול לצור את הקובץ s%s%s%"
 msgid "Cannot delete last mode."
 msgstr ""
 
-#: lazarusidestrconsts.liscannotexecute
-#, object-pascal-format
-msgid "cannot execute \"%s\""
-msgstr ""
-
-#: lazarusidestrconsts.liscannotfind
-#, object-pascal-format
-msgid "Cannot find %s"
-msgstr ""
-
-#: lazarusidestrconsts.liscannotfindexecutable
-#, object-pascal-format
-msgid "cannot find executable \"%s\""
-msgstr ""
-
 #: lazarusidestrconsts.liscannotfindlazarusstarter
 #, object-pascal-format, fuzzy, badformat
 #| msgid "Cannot find lazarus starter:%s%s"
@@ -6372,11 +6338,6 @@ msgstr ""
 #: lazarusidestrconsts.liscanonlychangetheclassoftcomponents
 msgid "Can only change the class of TComponents."
 msgstr "יכול רק לשנות את המחלקה של TCcomponent.."
-
-#: lazarusidestrconsts.liscantfindavalidppu
-#, object-pascal-format
-msgid "Can't find a valid %s.ppu"
-msgstr ""
 
 #: lazarusidestrconsts.liscaptioncomparefiles
 msgid "Compare files (not for creating patches)"
@@ -6899,17 +6860,6 @@ msgctxt "lazarusidestrconsts.lischeckfordiskfilechangesviacontent"
 msgid "Check for disk file changes via content rather than timestamp"
 msgstr ""
 
-#: lazarusidestrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
-#, object-pascal-format
-msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
-msgstr ""
-
-#: lazarusidestrconsts.lischeckifpackageisinthedependencies
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischeckifpackageisinthedependencies"
-msgid ". Check if package %s is in the dependencies"
-msgstr ""
-
 #: lazarusidestrconsts.lischeckifthenexttokeninsourceisanendandifnotreturnsl
 #, fuzzy
 #| msgid "Check if the next token in source is an \"end\" and if not return \"LineEnding + end; + LineEnding\""
@@ -6919,12 +6869,6 @@ msgstr "בדוק אם הסימן הבא בקוד הוא הוא :סוף\" ואם 
 #: lazarusidestrconsts.lischeckoptions
 msgid "Check options"
 msgstr "בדוק אפשרויות"
-
-#: lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme"
-msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
-msgstr ""
 
 #: lazarusidestrconsts.lischeckthenexttokeninsourceandaddasemicolonifneeded
 msgid "Check the next token in source and add a semicolon if needed."
@@ -7130,10 +7074,6 @@ msgstr "תחביר פשוט (כלומר * במקום .*)"
 msgid "&Clean all"
 msgstr ""
 
-#: lazarusidestrconsts.liscleanlazarussource
-msgid "Clean Lazarus Source"
-msgstr "נקה את קוד המקור של לזרוס"
-
 #: lazarusidestrconsts.liscleanonlyonce
 msgid "Switch to \"automatic\" mode after building"
 msgstr ""
@@ -7153,11 +7093,6 @@ msgstr ""
 
 #: lazarusidestrconsts.liscleanupmode
 msgid "Clean up mode"
-msgstr ""
-
-#: lazarusidestrconsts.liscleanuppackage
-#, object-pascal-format
-msgid "Clean up package \"%s\"."
 msgstr ""
 
 #: lazarusidestrconsts.liscleanupunitpath
@@ -7967,16 +7902,6 @@ msgstr ""
 msgid "Compiler"
 msgstr "מהדר"
 
-#: lazarusidestrconsts.liscompilercfgismissing
-#, object-pascal-format
-msgid "%s is missing."
-msgstr ""
-
-#: lazarusidestrconsts.liscompilerdoesnotsupporttarget
-#, object-pascal-format
-msgid "Compiler \"%s\" does not support target %s-%s"
-msgstr "מהדר  \"%s\"  לא תומך ביעד %s-%s"
-
 #: lazarusidestrconsts.liscompilermessagesfilenotfound
 #, object-pascal-format
 msgid "Compiler messages file not found:%s%s"
@@ -7997,10 +7922,6 @@ msgstr "הדר"
 
 #: lazarusidestrconsts.liscompilewithprojectsettings
 msgid "Compile with project settings"
-msgstr ""
-
-#: lazarusidestrconsts.liscompilewithvdformoredetailscheckforduplicates
-msgid "Compile with -vd for more details. Check for duplicates."
 msgstr ""
 
 #: lazarusidestrconsts.liscompiling
@@ -8302,13 +8223,9 @@ msgstr ""
 msgid "*** Converting unit files belonging to project/package ***"
 msgstr ""
 
-#: lazarusidestrconsts.lisconvdelphierror
+#: lazarusidestrconsts.lisconvdelphiconvertingunit
 #, object-pascal-format
-msgid "Error=\"%s\""
-msgstr "שגיאה=\"%s\""
-
-#: lazarusidestrconsts.lisconvdelphiexceptionduringconversion
-msgid "Exception happened during unit conversion. Continuing with form files of already converted units..."
+msgid "Converting unit \"%s\""
 msgstr ""
 
 #: lazarusidestrconsts.lisconvdelphifailedconvertingunit
@@ -9312,10 +9229,6 @@ msgstr "מחק& הכל"
 msgid "Delete all these files?"
 msgstr "למחוק את כל הקבצים?"
 
-#: lazarusidestrconsts.lisdeleteambiguousfile
-msgid "Delete ambiguous file?"
-msgstr "מחק קובץ רב משמעי?"
-
 #: lazarusidestrconsts.lisdeletemacro
 #, object-pascal-format, fuzzy
 #| msgid "Delete macro %s%s%s?"
@@ -9360,8 +9273,20 @@ msgstr ""
 msgid "Delphi compatible resources. Recommended."
 msgstr ""
 
+#: lazarusidestrconsts.lisdesignerhasunsavedchanges
+msgid "Designer has unsaved changes"
+msgstr ""
+
+#: lazarusidestrconsts.lisdesigntimeonlypkg
+msgid "Designtime-only package"
+msgstr ""
+
 #: lazarusidestrconsts.lisdesigntimepackagesaddcomponentsandmenuitemstotheid
 msgid "\"Design time\" packages add components and menu items to the IDE. They can be used by projects but are not compiled into the project. The compiler will not find units of this package when compiling the project."
+msgstr ""
+
+#: lazarusidestrconsts.lisdesigntimeruntimepkg
+msgid "Designtime/runtime package"
 msgstr ""
 
 #: lazarusidestrconsts.lisdesktops
@@ -9453,11 +9378,6 @@ msgstr ""
 #| msgid "Directory %s%s%s not found."
 msgid "Directory \"%s\" not found."
 msgstr "תיקייה s%s%s% לא נמצאה."
-
-#: lazarusidestrconsts.lisdirectorynotfound2
-#, object-pascal-format
-msgid "directory %s not found"
-msgstr ""
 
 #: lazarusidestrconsts.lisdirectorywheretheideputsthepofiles
 msgid "Directory where the IDE puts the .po files"
@@ -9737,11 +9657,6 @@ msgstr "מקורות כפולים.מחק אחד או שתבדוק שכל נתי�
 msgid "Duplicate Unit"
 msgstr ""
 
-#: lazarusidestrconsts.lisduplicateunitin
-#, object-pascal-format
-msgid "Duplicate unit \"%s\" in \"%s\""
-msgstr ""
-
 #: lazarusidestrconsts.lisdynpkgamounttoscrollin
 msgid "Amount to scroll in"
 msgstr ""
@@ -9924,11 +9839,6 @@ msgstr ""
 msgid "Enabled only for packages."
 msgstr ""
 
-#: lazarusidestrconsts.lisenableflaguseunitofunitinpackage
-#, object-pascal-format
-msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
-msgstr ""
-
 #: lazarusidestrconsts.lisenablei18nforlfm
 msgid "Enable I18N for LFM"
 msgstr ""
@@ -10018,10 +9928,6 @@ msgstr "שגיאה:"
 #: lazarusidestrconsts.liserrorcreatingfile
 msgid "Error creating file"
 msgstr "שגיאה ביצירת קובץ"
-
-#: lazarusidestrconsts.liserrordeletingfile
-msgid "Error deleting file"
-msgstr "שגיאה במחיקת קובץ"
 
 #: lazarusidestrconsts.liserrorin
 #, object-pascal-format, fuzzy, badformat
@@ -10125,10 +10031,6 @@ msgstr "שגיאה בקריאת קובץ XML"
 msgid "Error reading xml file \"%s\"%s%s"
 msgstr "שגיאה בקריאת קובץ xml %s%s%s%s%s"
 
-#: lazarusidestrconsts.liserrorrenamingfile
-msgid "Error renaming file"
-msgstr "שגיאה במתן שם לקובץ"
-
 #: lazarusidestrconsts.liserrors
 msgctxt "lazarusidestrconsts.liserrors"
 msgid "Errors"
@@ -10186,16 +10088,6 @@ msgstr ""
 msgid "Excludes for * and ** in unit and include search paths"
 msgstr ""
 
-#: lazarusidestrconsts.lisexecutableisadirectory
-#, object-pascal-format
-msgid "executable \"%s\" is a directory"
-msgstr ""
-
-#: lazarusidestrconsts.lisexecutablelacksthepermissiontorun
-#, object-pascal-format
-msgid "executable \"%s\" lacks the permission to run"
-msgstr ""
-
 #: lazarusidestrconsts.lisexecuteafter
 msgid "Execute After"
 msgstr ""
@@ -10217,11 +10109,6 @@ msgstr ""
 msgctxt "lazarusidestrconsts.lisexit"
 msgid "Exit"
 msgstr "יציאה"
-
-#: lazarusidestrconsts.lisexitcode
-#, object-pascal-format
-msgid "Exit code %s"
-msgstr ""
 
 #: lazarusidestrconsts.lisexpand
 msgid "Expand"
@@ -10338,13 +10225,20 @@ msgstr ""
 msgid "Failed to create Application Bundle for \"%s\""
 msgstr "לא מצליח ליצור חבילת יישומים עבור \"%s\""
 
+#: lazarusidestrconsts.lisfailedtocreatetheconfigurationdirectory
+#, object-pascal-format
+msgid ""
+"Failed to create the configuration directory:\n"
+"%s\n"
+"\n"
+"The path may contain reserved characters or you may not have permissions.\n"
+"\n"
+"It can be specified by the command line parameter \"--pcp\" or in the file \"lazarus.cfg\"."
+msgstr ""
+
 #: lazarusidestrconsts.lisfailedtoloadfoldstat
 msgid "Failed to load fold state"
 msgstr "נכשל בטעינת מצב מקופל"
-
-#: lazarusidestrconsts.lisfailedtoresolvemacros
-msgid "failed to resolve macros"
-msgstr ""
 
 #: lazarusidestrconsts.lisfailedtosavefile
 msgid "Failed to save file."
@@ -10419,14 +10313,6 @@ msgstr "הקובץ s%s%s%s% השתנה. לשמור?"
 msgid "File has no project"
 msgstr "לקובץ אין פרוייקט"
 
-#: lazarusidestrconsts.lisfileisdirectory
-msgid "File is directory"
-msgstr ""
-
-#: lazarusidestrconsts.lisfileisnotanexecutable
-msgid "File is not an executable"
-msgstr ""
-
 #: lazarusidestrconsts.lisfileisvirtual
 #, object-pascal-format, fuzzy, badformat
 #| msgid "File %s%s%s is virtual."
@@ -10435,19 +10321,6 @@ msgstr "הקובץ s%s%s%s% הוא וירטואלי"
 
 #: lazarusidestrconsts.lisfilenamestyle
 msgid "Filename Style"
-msgstr ""
-
-#: lazarusidestrconsts.lisfilenotfound
-msgid "File not found"
-msgstr "הקובץ לא נמצא"
-
-#: lazarusidestrconsts.lisfilenotfound3
-#, object-pascal-format
-msgid "file %s not found"
-msgstr ""
-
-#: lazarusidestrconsts.lisfilenotfound4
-msgid "file not found"
 msgstr ""
 
 #: lazarusidestrconsts.lisfilenotfound5
@@ -10691,11 +10564,6 @@ msgstr "שגיאת מבנה"
 msgid "For Windows"
 msgstr ""
 
-#: lazarusidestrconsts.lisfoundversionexpected
-#, object-pascal-format
-msgid "Found version %s, expected %s"
-msgstr ""
-
 #: lazarusidestrconsts.lisfpcmessagefile2
 msgid "FPC message file:"
 msgstr ""
@@ -10803,7 +10671,7 @@ msgstr ""
 
 #: lazarusidestrconsts.lisfppkgfpcmkcfgtooold
 #, object-pascal-format
-msgid "The fpcmkcfg configuration tool it too old [%s]."
+msgid "The fpcmkcfg configuration tool is too old [%s]."
 msgstr ""
 
 #: lazarusidestrconsts.lisfppkginstallationpath
@@ -10850,11 +10718,6 @@ msgstr "מסגרת"
 #: lazarusidestrconsts.lisfrbackwardsearch
 msgid "&Backward search"
 msgstr "חפש אחורנית"
-
-#: lazarusidestrconsts.lisfreeingbufferlines
-#, object-pascal-format
-msgid "freeing buffer lines: %s"
-msgstr ""
 
 #: lazarusidestrconsts.lisfreepascalcompilermessages
 msgid "Free Pascal Compiler messages"
@@ -11107,10 +10970,6 @@ msgstr "טיפ: ניתן להגדיר ערך ברירת מחדל בהתניות 
 msgid "A hint at property's name shows its description."
 msgstr ""
 
-#: lazarusidestrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
-msgid "Hint: Check if two packages contain a unit with the same name."
-msgstr "טיפ: בדוק אם יש שתי חבילות המכילות יחידות עם אותו שם."
-
 #: lazarusidestrconsts.lishintclickonshowoptionstofindoutwhereinheritedpaths
 msgid "Hint: Click on \"Show Options\" to find out where inherited paths are coming from."
 msgstr ""
@@ -11341,10 +11200,6 @@ msgstr ""
 msgid "If you want to use two different Lazarus versions you must start the second Lazarus with the command line parameter primary-config-path or pcp.%sFor example:"
 msgstr ""
 
-#: lazarusidestrconsts.lisignoreall
-msgid "Ignore all"
-msgstr "התעלם מהכל"
-
 #: lazarusidestrconsts.lisignoreuseasancestor
 #, object-pascal-format
 msgid "Ignore, use %s as ancestor"
@@ -11412,11 +11267,6 @@ msgstr "כלול נתיבים"
 
 #: lazarusidestrconsts.lisincluderecursive
 msgid "Include, recursive"
-msgstr ""
-
-#: lazarusidestrconsts.lisincompatibleppu
-#, object-pascal-format
-msgid ", incompatible ppu=%s"
 msgstr ""
 
 #: lazarusidestrconsts.lisincorrectconfigurationdirectoryfound
@@ -11669,16 +11519,6 @@ msgstr "מסנן לא חוקי"
 msgid "Invalid line, column in message%s%s"
 msgstr "שורה לא חוקית, עמודה בהודעה s%s%"
 
-#: lazarusidestrconsts.lisinvalidmacrosin
-#, object-pascal-format
-msgid "Invalid macros in \"%s\""
-msgstr ""
-
-#: lazarusidestrconsts.lisinvalidmacrosinexternaltool
-#, object-pascal-format
-msgid "Invalid macros \"%s\" in external tool \"%s\""
-msgstr ""
-
 #: lazarusidestrconsts.lisinvalidmacrothemacromustbeapascalidentifie
 #, object-pascal-format
 msgid "Invalid macro \"%s\". The macro name must be a Pascal identifier."
@@ -11727,11 +11567,6 @@ msgstr "תיקיית פרסום לא חוקית"
 msgid "Invalid selection"
 msgstr "בחירה לא חוקית"
 
-#: lazarusidestrconsts.lisinvalidversionin
-#, object-pascal-format
-msgid "invalid version in %s"
-msgstr ""
-
 #: lazarusidestrconsts.lisisalreadypartoftheproject
 #, object-pascal-format, fuzzy, badformat
 msgid "%s is already part of the Project."
@@ -11746,10 +11581,6 @@ msgstr "זה שם פרוייקט לא חוקי %s%s%s. בחר שם אחר (למ�
 #: lazarusidestrconsts.lisisathiscirculardependencyisnotallowed
 #, object-pascal-format
 msgid "%s is a %s.%sThis circular dependency is not allowed."
-msgstr ""
-
-#: lazarusidestrconsts.lisisddirectorynotfound
-msgid "directory not found"
 msgstr ""
 
 #: lazarusidestrconsts.lisissues
@@ -12310,10 +12141,6 @@ msgstr "אשר לפני בנייה מחודשת של לזרוס"
 msgid "Confirm deletion"
 msgstr "אשר מחיקה"
 
-#: lazarusidestrconsts.lislazbuilddebugide
-msgid "Debug IDE"
-msgstr "נפה שגיאות IDE"
-
 #: lazarusidestrconsts.lislazbuilddefines
 msgid "&Defines"
 msgstr ""
@@ -12330,11 +12157,6 @@ msgstr ""
 #: lazarusidestrconsts.lislazbuildeditlistofdefineswhichcanbeusedbyanyprofile
 msgid "Edit list of defines which can be used by any profile"
 msgstr "קפל תיקייה"
-
-#: lazarusidestrconsts.lislazbuilderrorwritingfile
-msgctxt "lazarusidestrconsts.lislazbuilderrorwritingfile"
-msgid "Error writing file"
-msgstr "שגיאה בכתיבת קובץ"
 
 #: lazarusidestrconsts.lislazbuildisnoninteractiveabortingnow
 #, object-pascal-format, fuzzy, badformat
@@ -12360,14 +12182,6 @@ msgstr "הוסף פרופיל חדש"
 #: lazarusidestrconsts.lislazbuildnewprofinfo
 msgid "Current build options will be associated with:"
 msgstr "אפשרויות הבנייה הנוכחיות יקושרו עם:"
-
-#: lazarusidestrconsts.lislazbuildnormalide
-msgid "Normal IDE"
-msgstr ""
-
-#: lazarusidestrconsts.lislazbuildoptimizedide
-msgid "Optimized IDE"
-msgstr "במצב מיטבי  IDE"
 
 #: lazarusidestrconsts.lislazbuildoptions
 #, fuzzy
@@ -12433,11 +12247,6 @@ msgstr "תיקיית היעד:"
 msgid "Target OS:"
 msgstr "מערכת ההפעלה המיועדת"
 
-#: lazarusidestrconsts.lislazbuildunabletowritefile
-#, object-pascal-format, fuzzy, badformat
-msgid "Unable to write file \"%s\":%s"
-msgstr "לא יכול לכתוב את הקובץ s%:%s"
-
 #: lazarusidestrconsts.lislazbuildupdaterevinc
 msgctxt "lazarusidestrconsts.lislazbuildupdaterevinc"
 msgid "Update revision.inc"
@@ -12447,10 +12256,9 @@ msgstr "עדכן את revision.inc"
 msgid "Update revision info in \"About Lazarus\" dialog"
 msgstr "עדכן את מידע התיקון בדיאלוג \"About Lazarus\""
 
-#: lazarusidestrconsts.lislazcleanupbuildall
-msgctxt "lazarusidestrconsts.lislazcleanupbuildall"
-msgid "Clean Up + Build all"
-msgstr "נקה ובנה הכל"
+#: lazarusidestrconsts.lislazpkg
+msgid "Package distributed with Lazarus"
+msgstr ""
 
 #: lazarusidestrconsts.lisldaddlinktoinherited
 msgid "Add link to inherited"
@@ -12510,6 +12318,10 @@ msgstr "צדדים שמאליים"
 #: lazarusidestrconsts.lisleftspaceequally
 msgid "Left space equally"
 msgstr "רווח  במדה שווה משמאל"
+
+#: lazarusidestrconsts.lislegend
+msgid "Legend"
+msgstr ""
 
 #: lazarusidestrconsts.lisless
 msgctxt "lazarusidestrconsts.lisless"
@@ -12682,10 +12494,6 @@ msgctxt "lazarusidestrconsts.lismakecurrent"
 msgid "Current"
 msgstr "נוכחי"
 
-#: lazarusidestrconsts.lismakenotfound
-msgid "Make not found"
-msgstr "קובץ Make לא נמצא"
-
 #: lazarusidestrconsts.lismakeresourcestring
 msgid "Make ResourceString"
 msgstr "מחרוזת המשאבים של Make"
@@ -12756,10 +12564,6 @@ msgstr "מחרוזת קבועה בקוד"
 #: lazarusidestrconsts.lismakeresstrstringswithsamevalue
 msgid "Strings with same value:"
 msgstr "מחרוזת בעלת אותו ערך"
-
-#: lazarusidestrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
-msgid "Make sure all ppu files of a package are in its output directory."
-msgstr ""
 
 #: lazarusidestrconsts.lismanagesourceeditors
 msgid "Manage Source Editors ..."
@@ -14390,19 +14194,9 @@ msgstr ""
 msgid "Method class not found"
 msgstr "מחלקת המתודה לא נמצאה"
 
-#: lazarusidestrconsts.lismissingdirectory
-#, object-pascal-format
-msgid "missing directory \"%s\""
-msgstr ""
-
 #: lazarusidestrconsts.lismissingevents
 msgid "Missing Events"
 msgstr "ארועים חסרים"
-
-#: lazarusidestrconsts.lismissingexecutable
-#, object-pascal-format
-msgid "missing executable \"%s\""
-msgstr ""
 
 #: lazarusidestrconsts.lismissingidentifiers
 msgid "Missing identifiers"
@@ -14782,10 +14576,6 @@ msgstr ""
 msgid "Multiple directories are separated with semicolons"
 msgstr ""
 
-#: lazarusidestrconsts.lismultiplepack
-msgid ", multiple packages: "
-msgstr ""
-
 #: lazarusidestrconsts.lismvsavemessagestofiletxt
 msgid "Save messages to file (*.txt)"
 msgstr "שמור הודעות לקובץ (*.txt)"
@@ -15025,14 +14815,6 @@ msgctxt "lazarusidestrconsts.lisnotebooktabpostop"
 msgid "Top"
 msgstr "פסגה"
 
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
-msgid "NOTE: Could not create Define Template for Free Pascal Sources"
-msgstr "הערה: לא יכול להגדיר תבנית עבור קוד Free Pascal"
-
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
-msgid "NOTE: Could not create Define Template for Lazarus Sources"
-msgstr "הערה: לא יכול להגדיר תבנית עבור קוד לזארוס"
-
 #: lazarusidestrconsts.lisnotemplateselected
 msgid "no template selected"
 msgstr ""
@@ -15081,15 +14863,6 @@ msgstr "נתיב האובייקט"
 #: lazarusidestrconsts.lisofeswitchtoobjectinspectorfavoritestab
 msgid "Switch to Object Inspector Favorites tab"
 msgstr "עבור למפקח העצמים ללשונית מועודפים"
-
-#: lazarusidestrconsts.lisofpackage
-#, object-pascal-format
-msgid " of package %s"
-msgstr ""
-
-#: lazarusidestrconsts.lisoftheprojectinspector
-msgid " of the Project Inspector"
-msgstr ""
 
 #: lazarusidestrconsts.lisoifaddtofavoriteproperties
 msgid "Add to favorite properties"
@@ -15416,6 +15189,11 @@ msgstr ""
 msgid "Override the project widgetset. For example: %s. Default: %s."
 msgstr ""
 
+#: lazarusidestrconsts.lisoverwritedesignerchangesanyway
+#, object-pascal-format
+msgid "Unsaved designer changes for file \"%s\" will be lost. Overwrite anyway?"
+msgstr ""
+
 #: lazarusidestrconsts.lisownerisalreadyusedbytreadertwriterpleasechooseanot
 msgid "'Owner' is already used by TReader/TWriter. Please choose another name."
 msgstr "\"הבעלים\" כבר בשימוש ע\"י TReader/TWriter. בחר שם אחר."
@@ -15428,11 +15206,6 @@ msgstr "חבילה"
 #, object-pascal-format, fuzzy, badformat
 msgid "package %s"
 msgstr "חבילה s%"
-
-#: lazarusidestrconsts.lispackage3
-#, object-pascal-format
-msgid ", package %s"
-msgstr ""
 
 #: lazarusidestrconsts.lispackageinfo
 #, fuzzy
@@ -15452,10 +15225,6 @@ msgstr "שם החבילה מתחיל ב ..."
 #: lazarusidestrconsts.lispackagenamecontains
 msgid "Package name contains ..."
 msgstr "שם החבילה מכיל ..."
-
-#: lazarusidestrconsts.lispackageneedsanoutputdirectory
-msgid "Package needs an output directory."
-msgstr ""
 
 #: lazarusidestrconsts.lispackageneedsinstallation
 msgid "Package needs installation"
@@ -15505,11 +15274,6 @@ msgstr ""
 #: lazarusidestrconsts.lisparsed
 msgid ", parsed "
 msgstr "פרוש"
-
-#: lazarusidestrconsts.lisparser
-#, object-pascal-format
-msgid "parser \"%s\": %s"
-msgstr ""
 
 #: lazarusidestrconsts.lisparsers
 msgid "Parsers:"
@@ -16596,6 +16360,10 @@ msgctxt "lazarusidestrconsts.lispkgmgrremove"
 msgid "remove"
 msgstr "הסר"
 
+#: lazarusidestrconsts.lispkgoverlayinfo
+msgid "Additional information is indicated by the following overlays:"
+msgstr ""
+
 #: lazarusidestrconsts.lispkgselectapackage
 msgid "Select a package"
 msgstr ""
@@ -16612,6 +16380,14 @@ msgstr ""
 #: lazarusidestrconsts.lispkgthisfileisnotinanyloadedpackage
 msgid "This file is not in any loaded package."
 msgstr "הקובץ הזה איננו באף חבילה שנטענה."
+
+#: lazarusidestrconsts.lispkgtobeinstalled
+msgid "Package will be installed with next IDE rebuild"
+msgstr ""
+
+#: lazarusidestrconsts.lispkgtobeuninstalled
+msgid "Package will be uninstalled with next IDE rebuild (unless needed by an installed package)"
+msgstr ""
 
 #: lazarusidestrconsts.lispkgunabletoreadpackagefileerror
 #, object-pascal-format, fuzzy, badformat
@@ -16757,16 +16533,6 @@ msgstr ""
 #: lazarusidestrconsts.lispositionoutsideofsource
 #, object-pascal-format
 msgid "%s (position outside of source)"
-msgstr ""
-
-#: lazarusidestrconsts.lisppuinwrongdirectory
-#, object-pascal-format
-msgid "ppu in wrong directory=%s."
-msgstr ""
-
-#: lazarusidestrconsts.lisppunotfoundcheckyourfpccfg
-#, object-pascal-format
-msgid "%s.ppu not found. Check your fpc.cfg."
 msgstr ""
 
 #: lazarusidestrconsts.lisprecedingword
@@ -17357,10 +17123,6 @@ msgstr ""
 #: lazarusidestrconsts.lisrenamefile
 msgid "Rename file?"
 msgstr "לשנות שם קובץ?"
-
-#: lazarusidestrconsts.lisrenamefilefailed
-msgid "Rename file failed"
-msgstr "שינוי שם הקובץ נכשל"
 
 #: lazarusidestrconsts.lisrenameshowresult
 msgid "Show list of renamed Identifiers"
@@ -18366,10 +18128,6 @@ msgstr "תת שגרה"
 msgid "Sub Procedure on same level"
 msgstr "תת שגרה באותה רמה"
 
-#: lazarusidestrconsts.lissuccess
-msgid "Success"
-msgstr "הצלחה"
-
 #: lazarusidestrconsts.lissuccessfullyexported
 #, object-pascal-format
 msgid "Successfully exported to \"%s\"."
@@ -18433,10 +18191,6 @@ msgstr ""
 #: lazarusidestrconsts.lissyntaxmode
 msgid "Syntax mode"
 msgstr "מצב תחביר"
-
-#: lazarusidestrconsts.lissystemppunotfoundcheckyourfpccfg
-msgid "system.ppu not found. Check your fpc.cfg."
-msgstr ""
 
 #: lazarusidestrconsts.listab
 msgid "Tab"
@@ -18861,12 +18615,6 @@ msgstr ""
 msgid "The path of \"make\" is not correct: \"%s\""
 msgstr ""
 
-#: lazarusidestrconsts.listheprogrammakewasnotfoundthistoolisneededtobuildla
-#, object-pascal-format, fuzzy, badformat
-#| msgid "The program %smake%s was not found.%sThis tool is needed to build Lazarus.%s"
-msgid "The program \"make\" was not found.%sThis tool is needed to build Lazarus."
-msgstr "התוכנית make לא נמצאה. כלי זה דרוש לבניית לזארוס."
-
 #: lazarusidestrconsts.listheprojectcompileroptionsandthedirectivesinthemain
 msgid "The project compiler options and the directives in the main source differ. For the new unit the mode and string type of the project options are used:"
 msgstr "אפשרויות המהדר לפרוייקט, וההוראות בקובץ הקוד הראשי שונות. עבור היחידה החדשה משתמש באפשרויות האופן וסוג המחרוזות של הפרוייקט."
@@ -18929,12 +18677,6 @@ msgstr "הפרוייקט חייב להשמר לפני הבנייה. אם תקב�
 msgid "The project uses FPC resources which require at least FPC 2.4"
 msgstr ""
 
-#: lazarusidestrconsts.listheprojectusestargetosandcputhesystemppuforthistar
-#, object-pascal-format, fuzzy, badformat
-#| msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories. %sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
-msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
-msgstr "הפרוייקט משתמש כמטרה במערכת ההפעלה = s% ובמעבד = s%. הקובץ system.ppu עבור מטרה זאת לא נמצא בתיקיית הקבצים הבינאריים של FPC.ודא ש fpc מותקו כראוי עבור מטרה זאת ושהקובץ fpc.cfg מכיל את התיקיות הנכונות."
-
 #: lazarusidestrconsts.listheprojectwritesthedebugsymbolstoanexternalfilethe
 #, object-pascal-format
 msgid "The project writes the debug symbols to an external file. The \"%s\" supports only symbols within the executable."
@@ -18954,12 +18696,6 @@ msgstr ""
 #, object-pascal-format, fuzzy, badformat
 msgid "There are other files in the directory with the same name,%swhich only differ in case:%s%s%sDelete them?"
 msgstr "יש קבצים נוספים בתיקייה בעלי אותו שם, אשר נבדלים רק בראשיות: האם למחוק אותם?"
-
-#: lazarusidestrconsts.listhereisafilewiththesamenameandasimilarextension
-#, object-pascal-format, fuzzy
-#| msgid "There is a file with the same name and a similar extension ond disk%sFile: %s%sAmbiguous File: %s%s%sDelete ambiguous file?"
-msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
-msgstr "יש קובץ בעל אותו שם וסיומת דומה בדיסק קובץ: %s%s קובץ רב משמעי:  %s%s%s , האם למחוק את הבעייתי?"
 
 #: lazarusidestrconsts.listhereisalreadyabuildmodewiththisname
 msgid "There is already a build mode with this name."
@@ -19021,16 +18757,6 @@ msgstr "יש כבר יחידה עם השם %s%s%s. מזהה פסקל חייב ל
 #| msgid "There is a unit with the name %s%s%s in the project.%sPlease choose a different name"
 msgid "There is a unit with the name \"%s\" in the project.%sPlease choose a different name"
 msgstr "יש כבר יחידה עם השם %s%s%s בפרוייקט. בחר שם אחר."
-
-#: lazarusidestrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
-#, object-pascal-format
-msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
-msgstr ""
-
-#: lazarusidestrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
-#, object-pascal-format
-msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
-msgstr ""
 
 #: lazarusidestrconsts.listheremustbeatleastonebuildmode
 msgid "There must be at least one build mode."
@@ -19109,11 +18835,6 @@ msgstr ""
 msgid "The unit belongs to package %s."
 msgstr "היחידה שייכת לחבילה s%"
 
-#: lazarusidestrconsts.listheunitexiststwiceintheunitpathofthe
-#, object-pascal-format, fuzzy, badformat
-msgid "The unit %s exists twice in the unit path of the %s:"
-msgstr "היחידה s% קיימת פעמיים בנתיב היחידות של: s%"
-
 #: lazarusidestrconsts.listheunithasthisname
 msgid "The unit has this name"
 msgstr "ליחידה יש את השם הבא"
@@ -19185,12 +18906,6 @@ msgstr "לפרוייקט זה אין קובץ קוד ראשי"
 msgid "This project has only the default build mode."
 msgstr ""
 
-#: lazarusidestrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
-#, object-pascal-format, fuzzy
-#| msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory %s%s%s is not writable.%sSee the Lazarus website for other ways to install Lazarus."
-msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
-msgstr "סט זה של אפשרויות הבניה של לזארוס לא נתמך ע\"י התקנה זאת. לא ניתן לכתוב לתיקייה %s%s%s. ראה באתר לזארוס על דרכים אחרות להתקין את לזארוס."
-
 #: lazarusidestrconsts.listhisstatementcannotbeextractedpleaseselectsomecode
 #, object-pascal-format, fuzzy, badformat
 msgid "This statement can not be extracted.%sPlease select some code to extract a new procedure/method."
@@ -19229,11 +18944,6 @@ msgstr "נתיב:"
 
 #: lazarusidestrconsts.listoolbarconfiguration
 msgid "Toolbar Configuration"
-msgstr ""
-
-#: lazarusidestrconsts.listoolhasnoexecutable
-#, object-pascal-format
-msgid "tool \"%s\" has no executable"
 msgstr ""
 
 #: lazarusidestrconsts.listoolheaderfailed
@@ -19582,12 +19292,6 @@ msgstr ""
 msgid "Unable to add %s to project because there is already a unit with the same name in the Project."
 msgstr "לא ניתן להוסיף את %s לפרויקט בגלל שיש כבר יחידה עם שם זהה בפרויקט."
 
-#: lazarusidestrconsts.lisunabletobackupfileto
-#, object-pascal-format, fuzzy, badformat
-#| msgid "Unable to backup file %s%s%s to %s%s%s!"
-msgid "Unable to backup file \"%s\" to \"%s\"!"
-msgstr "פעולת הגיבוי של הקובץ %s%s%s לקובץ %s%s%s לא הצליחה!"
-
 #: lazarusidestrconsts.lisunabletochangeclassofto
 #, object-pascal-format, fuzzy, badformat
 msgid "%s%sUnable to change class of %s to %s"
@@ -19643,17 +19347,6 @@ msgstr ""
 msgid "Unable to create temporary lfm buffer."
 msgstr "לא ניתן ליצור חוצץ זמני לlfm."
 
-#: lazarusidestrconsts.lisunabletodeleteambiguousfile
-#, object-pascal-format, fuzzy, badformat
-#| msgid "Unable to delete ambiguous file %s%s%s"
-msgid "Unable to delete ambiguous file \"%s\""
-msgstr "לא ניתן למחוק את הקובץ הרב משמעי %s%s%s"
-
-#: lazarusidestrconsts.lisunabletoexecute
-#, object-pascal-format
-msgid "unable to execute: %s"
-msgstr ""
-
 #: lazarusidestrconsts.lisunabletofindaresourcestringsectioninthisoranyofthe
 msgid "Unable to find a ResourceString section in this or any of the used units."
 msgstr "לא יכול למצוא את סעיף המשאבים ביחידה זאת או כל יחידה אחרת שבשימוש."
@@ -19704,11 +19397,6 @@ msgstr "לא ניתן לקבל מידע על שינויים בעורך."
 msgid "Unable to get source for designer."
 msgstr "לא ניתן לקבל את הקוד של המתכנן."
 
-#: lazarusidestrconsts.lisunabletoloadfile2
-#, object-pascal-format
-msgid "unable to load file %s: %s"
-msgstr ""
-
 #: lazarusidestrconsts.lisunabletoloadpackage
 #, object-pascal-format, fuzzy, badformat
 #| msgid "Unable to load package %s%s%s"
@@ -19740,16 +19428,6 @@ msgstr "לא ניתן לפתוח את המתכנן. %s המחלקה %s אינה 
 msgid "Unable to read %s"
 msgstr "לא ניתן לקרוא את הקובץ %s"
 
-#: lazarusidestrconsts.lisunabletoreadprocessexitstatus
-msgid "unable to read process ExitStatus"
-msgstr ""
-
-#: lazarusidestrconsts.lisunabletoremoveoldbackupfile
-#, object-pascal-format, fuzzy, badformat
-#| msgid "Unable to remove old backup file %s%s%s!"
-msgid "Unable to remove old backup file \"%s\"!"
-msgstr "לא ניתן להסיר את קובץ הגיבויים  %s%s%s הישן!"
-
 #: lazarusidestrconsts.lisunabletoremoveprojectscaledfromsource
 #, object-pascal-format
 msgid "Unable to remove project scaled from source.%s%s"
@@ -19759,12 +19437,6 @@ msgstr ""
 #, object-pascal-format
 msgid "Unable to remove project title from source.%s%s"
 msgstr "לא יכול להסיר את כותרת הפרוייקט בקוד. %s%s"
-
-#: lazarusidestrconsts.lisunabletorenameambiguousfileto
-#, object-pascal-format, fuzzy, badformat
-#| msgid "Unable to rename ambiguous file %s%s%s%sto %s%s%s"
-msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
-msgstr "לא ניתן לשנות את השם של קובץ רב משמעי %s%s%s%sל %s%s%s"
 
 #: lazarusidestrconsts.lisunabletorenameforminsource
 msgid "Unable to rename form in source."
@@ -19926,14 +19598,6 @@ msgstr ""
 msgid "Unused units of %s"
 msgstr ""
 
-#: lazarusidestrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
-msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
-msgstr ""
-
-#: lazarusidestrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
-msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
-msgstr ""
-
 #: lazarusidestrconsts.lisup
 msgctxt "lazarusidestrconsts.lisup"
 msgid "Up"
@@ -20011,11 +19675,6 @@ msgstr ""
 
 #: lazarusidestrconsts.lisusecommentsincustomoptions
 msgid "Use comments in custom options"
-msgstr ""
-
-#: lazarusidestrconsts.lisusedby
-#, object-pascal-format
-msgid " used by %s"
 msgstr ""
 
 #: lazarusidestrconsts.lisusedesigntimepackages
@@ -20204,6 +19863,14 @@ msgstr "כששם היחידה משתנה, עדכן את המקורות"
 msgid "When enabled the current options are saved to the template which is used when creating new projects"
 msgstr "כאשר מופעל - האפשרויות הנוכחיות נשמרות בתבנית, אשר משתמשים בה ביצירת פרוייקט חדש"
 
+#: lazarusidestrconsts.liswhenopeningasymlinkfileopenthetargetfilethesymlink
+msgid "When opening a symlink file, open the target file, the symlink file, or ask"
+msgstr ""
+
+#: lazarusidestrconsts.liswhenopeningsymlink
+msgid "When opening a Symlink"
+msgstr ""
+
 #: lazarusidestrconsts.liswhenthereisonlyonepossiblecompletionitemuseitimmed
 msgid "When there is only one possible completion item use it immediately, without showing the completion box"
 msgstr ""
@@ -20278,11 +19945,6 @@ msgstr ""
 
 #: lazarusidestrconsts.liswritewhatpackagefilesares
 msgid "Write what package files are searched and found."
-msgstr ""
-
-#: lazarusidestrconsts.liswrongversionin
-#, object-pascal-format
-msgid "wrong version in %s: %s"
 msgstr ""
 
 #: lazarusidestrconsts.lisyoucandisablethisforindividualformsviathepackageed

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lazaruside\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-03-26 23:12+0300\n"
+"PO-Revision-Date: 2026-04-28 23:20+0300\n"
 "Last-Translator: Maxim Ganetsky <maxkill@mail.ru>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -2324,11 +2324,6 @@ msgstr "Отладчик"
 #: lazarusidestrconsts.dlggroupeditor
 msgid "Editor"
 msgstr "Редактор"
-
-#: lazarusidestrconsts.dlggroupenvironment
-msgctxt "lazarusidestrconsts.dlggroupenvironment"
-msgid "Environment"
-msgstr "Окружение"
 
 #: lazarusidestrconsts.dlggroupundo
 msgid "Group Undo"
@@ -5182,10 +5177,6 @@ msgstr "Отбросить изменения?"
 msgid "Abort all loading"
 msgstr "Прервать всю загрузку"
 
-#: lazarusidestrconsts.lisaborted
-msgid "Aborted"
-msgstr "Прервано"
-
 #: lazarusidestrconsts.lisabortloadingproject
 msgid "Abort loading project"
 msgstr "Прервать загрузку проекта"
@@ -5515,18 +5506,17 @@ msgstr "Всегда отрисовывать выделенное как нах
 msgid "Always ignore"
 msgstr "Всегда игнорировать"
 
+#: lazarusidestrconsts.lisalwaysopensymlink
+msgid "Always Open Symlink"
+msgstr "Всегда открывать символическую ссылку"
+
+#: lazarusidestrconsts.lisalwaysopentarget
+msgid "Always Open Target"
+msgstr "Всегда открывать целевой файл"
+
 #: lazarusidestrconsts.lisamacrowiththisnamealreadyexists
 msgid "A macro with this name already exists."
 msgstr "Макрос с таким именем уже имеется."
-
-#: lazarusidestrconsts.lisambiguousfilefound
-msgid "Ambiguous file found"
-msgstr "Найден файл с дублирующимся именем"
-
-#: lazarusidestrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
-#, object-pascal-format
-msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
-msgstr "Найден файл с дублирующимся именем: \"%s\"%sОн может быть перепутан с \"%s\"%sУдалить этот файл?"
 
 #: lazarusidestrconsts.lisanchorbottomtobottomside
 msgid "Anchor bottom side to bottom side of sibling. Use BorderSpacing to set a distance. BorderSpacing of sibling is ignored."
@@ -5746,13 +5736,13 @@ msgstr "Доступные режимы сборки проекта"
 msgid "Make backup of changed files"
 msgstr "Делать резервные копии изменённых файлов"
 
-#: lazarusidestrconsts.lisbackupfilefailed
-msgid "Backup file failed"
-msgstr "Не удалось создать резервную копию"
-
 #: lazarusidestrconsts.lisbackuphint
 msgid "Creates a Backup directory under project directory"
 msgstr "Создаёт каталог для резервных копий в каталоге проекта"
+
+#: lazarusidestrconsts.lisbasepkg
+msgid "Base package, cannot be uninstalled"
+msgstr "Базовый пакет, не может быть удалён"
 
 #: lazarusidestrconsts.lisbddchangingthepackagenameorversionbreaksdependencies
 #, object-pascal-format
@@ -5898,10 +5888,6 @@ msgstr "Сборка"
 msgid "Build Date"
 msgstr "Дата сборки"
 
-#: lazarusidestrconsts.lisbuildide
-msgid "Build IDE"
-msgstr "Сборка IDE"
-
 #: lazarusidestrconsts.lisbuildidewithpackages
 msgid "Build IDE with packages. Optional compiler options will be passed after the options from used build mode and can be specified here or with the --opt option."
 msgstr "Собрать IDE с пакетами. Необязательные дополнительные параметры компиляции будут переданы после параметров используемого режима сборки и могут быть указаны здесь либо в --opt."
@@ -5909,10 +5895,6 @@ msgstr "Собрать IDE с пакетами. Необязательные д�
 #: lazarusidestrconsts.lisbuilding
 msgid "Building"
 msgstr "Сборка"
-
-#: lazarusidestrconsts.lisbuildinglazarusfailed
-msgid "Building Lazarus failed"
-msgstr "Сборка Lazarus не удалась"
 
 #: lazarusidestrconsts.lisbuildmode
 #, object-pascal-format
@@ -5990,21 +5972,6 @@ msgstr "Невозможно создать файл \"%s\""
 msgid "Cannot delete last mode."
 msgstr "Невозможно удалить последний режим."
 
-#: lazarusidestrconsts.liscannotexecute
-#, object-pascal-format
-msgid "cannot execute \"%s\""
-msgstr "невозможно запустить на исполнение \"%s\""
-
-#: lazarusidestrconsts.liscannotfind
-#, object-pascal-format
-msgid "Cannot find %s"
-msgstr "Невозможно найти %s"
-
-#: lazarusidestrconsts.liscannotfindexecutable
-#, object-pascal-format
-msgid "cannot find executable \"%s\""
-msgstr "невозможно найти исполнимый файл \"%s\""
-
 #: lazarusidestrconsts.liscannotfindlazarusstarter
 #, object-pascal-format
 msgid "Cannot find Lazarus starter:%s%s"
@@ -6032,11 +5999,6 @@ msgstr "Проверка компилятора невозможна во вре
 #: lazarusidestrconsts.liscanonlychangetheclassoftcomponents
 msgid "Can only change the class of TComponents."
 msgstr "Возможно только изменить класс TComponents."
-
-#: lazarusidestrconsts.liscantfindavalidppu
-#, object-pascal-format
-msgid "Can't find a valid %s.ppu"
-msgstr "Невозможно найти корректный %s.ppu"
 
 #: lazarusidestrconsts.liscaptioncomparefiles
 msgid "Compare files (not for creating patches)"
@@ -6536,17 +6498,6 @@ msgctxt "lazarusidestrconsts.lischeckfordiskfilechangesviacontent"
 msgid "Check for disk file changes via content rather than timestamp"
 msgstr "Проверять изменения в файлах на диске по содержимому, а не по времени"
 
-#: lazarusidestrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
-#, object-pascal-format
-msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
-msgstr ". Проверьте, что пакет %s создаёт %s.ppu и этот файл ничем не удаляется. Также убедитесь, что два пакета одновременно не имеют доступа к исходному коду модуля."
-
-#: lazarusidestrconsts.lischeckifpackageisinthedependencies
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischeckifpackageisinthedependencies"
-msgid ". Check if package %s is in the dependencies"
-msgstr ". Проверьте, что пакет %s имеется в списке зависимостей"
-
 #: lazarusidestrconsts.lischeckifthenexttokeninsourceisanendandifnotreturnsl
 msgid "Check if the next token in source is an \"end\" and if not return \"LineEnding + end; + LineEnding\"."
 msgstr "Проверить, что следующий элемент исходного кода - слово \"end\", и, если нет, возвратить \"<символы конца строки> + end; + <символы конца строки>\"."
@@ -6554,12 +6505,6 @@ msgstr "Проверить, что следующий элемент исход�
 #: lazarusidestrconsts.lischeckoptions
 msgid "Check options"
 msgstr "Проверка параметров"
-
-#: lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme"
-msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
-msgstr ". Проверьте список путей поиска пакета %s, попробуйте пересобрать с очисткой, проверьте выражения Uses в секциях Implementation."
 
 #: lazarusidestrconsts.lischeckthenexttokeninsourceandaddasemicolonifneeded
 msgid "Check the next token in source and add a semicolon if needed."
@@ -6760,10 +6705,6 @@ msgstr "Простой синтаксис (например, * вместо .*)"
 msgid "&Clean all"
 msgstr "Очищать &всё"
 
-#: lazarusidestrconsts.liscleanlazarussource
-msgid "Clean Lazarus Source"
-msgstr "Очистка каталога исходного кода Lazarus"
-
 #: lazarusidestrconsts.liscleanonlyonce
 msgid "Switch to \"automatic\" mode after building"
 msgstr "После сборки переключаться в автоматический режим"
@@ -6784,11 +6725,6 @@ msgstr "Очистить и собрать с lazbuild"
 #: lazarusidestrconsts.liscleanupmode
 msgid "Clean up mode"
 msgstr "Режим очистки"
-
-#: lazarusidestrconsts.liscleanuppackage
-#, object-pascal-format
-msgid "Clean up package \"%s\"."
-msgstr "Удалите пакет \"%s\"."
 
 #: lazarusidestrconsts.liscleanupunitpath
 msgid "Clean up unit path?"
@@ -7562,16 +7498,6 @@ msgstr "Собрать пакет дважды и проверить, компи
 msgid "Compiler"
 msgstr "Компилятор"
 
-#: lazarusidestrconsts.liscompilercfgismissing
-#, object-pascal-format
-msgid "%s is missing."
-msgstr "%s отсутствует."
-
-#: lazarusidestrconsts.liscompilerdoesnotsupporttarget
-#, object-pascal-format
-msgid "Compiler \"%s\" does not support target %s-%s"
-msgstr "Компилятор \"%s\" не поддерживает целевую платформу %s-%s"
-
 #: lazarusidestrconsts.liscompilermessagesfilenotfound
 #, object-pascal-format
 msgid "Compiler messages file not found:%s%s"
@@ -7593,10 +7519,6 @@ msgstr "компиляции"
 #: lazarusidestrconsts.liscompilewithprojectsettings
 msgid "Compile with project settings"
 msgstr "Компилировать с параметрами проекта"
-
-#: lazarusidestrconsts.liscompilewithvdformoredetailscheckforduplicates
-msgid "Compile with -vd for more details. Check for duplicates."
-msgstr "Соберите с параметром -vd для получения подробностей. Убедитесь в отсутствии дубликатов."
 
 #: lazarusidestrconsts.liscompiling
 #, object-pascal-format
@@ -7890,14 +7812,10 @@ msgstr "*** Преобразование вновь обнаруженных ф�
 msgid "*** Converting unit files belonging to project/package ***"
 msgstr "*** Преобразование файлов модулей, принадлежащих проекту/пакету ***"
 
-#: lazarusidestrconsts.lisconvdelphierror
+#: lazarusidestrconsts.lisconvdelphiconvertingunit
 #, object-pascal-format
-msgid "Error=\"%s\""
-msgstr "Ошибка=\"%s\""
-
-#: lazarusidestrconsts.lisconvdelphiexceptionduringconversion
-msgid "Exception happened during unit conversion. Continuing with form files of already converted units..."
-msgstr "Во время преобразования модулей возникло исключение. Работа продолжается с файлами форм уже преобразованных модулей..."
+msgid "Converting unit \"%s\""
+msgstr "Преобразование модуля \"%s\""
 
 #: lazarusidestrconsts.lisconvdelphifailedconvertingunit
 msgid "Failed converting unit"
@@ -8865,10 +8783,6 @@ msgstr "&Удалить все"
 msgid "Delete all these files?"
 msgstr "Удалить все эти файлы?"
 
-#: lazarusidestrconsts.lisdeleteambiguousfile
-msgid "Delete ambiguous file?"
-msgstr "Удалить файл с дублирующимся именем?"
-
 #: lazarusidestrconsts.lisdeletemacro
 #, object-pascal-format
 msgid "Delete macro \"%s\"?"
@@ -8910,9 +8824,21 @@ msgstr "Разделителем является точка с запятой"
 msgid "Delphi compatible resources. Recommended."
 msgstr "Ресурсы, совместимые с Delphi. Рекомендуется использовать именно их."
 
+#: lazarusidestrconsts.lisdesignerhasunsavedchanges
+msgid "Designer has unsaved changes"
+msgstr "Редактор форм содержит несохранённые изменения"
+
+#: lazarusidestrconsts.lisdesigntimeonlypkg
+msgid "Designtime-only package"
+msgstr "Пакет только времени разработки"
+
 #: lazarusidestrconsts.lisdesigntimepackagesaddcomponentsandmenuitemstotheid
 msgid "\"Design time\" packages add components and menu items to the IDE. They can be used by projects but are not compiled into the project. The compiler will not find units of this package when compiling the project."
 msgstr "Пакеты времени разработки добавляют компоненты и элементы меню в IDE. Они могут использоваться проектами, но не собираться с ними. Компилятор не найдёт модулей такого пакета при сборке проекта."
+
+#: lazarusidestrconsts.lisdesigntimeruntimepkg
+msgid "Designtime/runtime package"
+msgstr "Пакет времени разработки и исполнения"
 
 #: lazarusidestrconsts.lisdesktops
 msgid "Desktops ..."
@@ -9000,11 +8926,6 @@ msgstr "Каталог: "
 #, object-pascal-format
 msgid "Directory \"%s\" not found."
 msgstr "Каталог \"%s\" не найден."
-
-#: lazarusidestrconsts.lisdirectorynotfound2
-#, object-pascal-format
-msgid "directory %s not found"
-msgstr "каталог %s не найден"
 
 #: lazarusidestrconsts.lisdirectorywheretheideputsthepofiles
 msgid "Directory where the IDE puts the .po files"
@@ -9277,11 +9198,6 @@ msgstr "Файлы исходного кода дублируются. Удал�
 msgid "Duplicate Unit"
 msgstr "Дублирующийся модуль"
 
-#: lazarusidestrconsts.lisduplicateunitin
-#, object-pascal-format
-msgid "Duplicate unit \"%s\" in \"%s\""
-msgstr "Дублирующийся модуль \"%s\" в \"%s\""
-
 #: lazarusidestrconsts.lisdynpkgamounttoscrollin
 msgid "Amount to scroll in"
 msgstr "Шаг прокрутки"
@@ -9462,11 +9378,6 @@ msgstr "Путь к каталогу назначения для опублик�
 msgid "Enabled only for packages."
 msgstr "Параметр активен только для пакетов"
 
-#: lazarusidestrconsts.lisenableflaguseunitofunitinpackage
-#, object-pascal-format
-msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
-msgstr ". Включите флаг \"Использовать модуль\" для модуля %s в пакете %s"
-
 #: lazarusidestrconsts.lisenablei18nforlfm
 msgid "Enable I18N for LFM"
 msgstr "Включить i18n для LFM"
@@ -9555,10 +9466,6 @@ msgstr "Ошибка: "
 #: lazarusidestrconsts.liserrorcreatingfile
 msgid "Error creating file"
 msgstr "Ошибка создания файла"
-
-#: lazarusidestrconsts.liserrordeletingfile
-msgid "Error deleting file"
-msgstr "Ошибка удаления файла"
 
 #: lazarusidestrconsts.liserrorin
 #, object-pascal-format
@@ -9658,10 +9565,6 @@ msgstr "Ошибка чтения XML"
 msgid "Error reading xml file \"%s\"%s%s"
 msgstr "Ошибка чтения файла XML \"%s\"%s%s"
 
-#: lazarusidestrconsts.liserrorrenamingfile
-msgid "Error renaming file"
-msgstr "Ошибка переименования файла"
-
 #: lazarusidestrconsts.liserrors
 msgctxt "lazarusidestrconsts.liserrors"
 msgid "Errors"
@@ -9717,16 +9620,6 @@ msgstr "%s исключён во время исполнения"
 msgid "Excludes for * and ** in unit and include search paths"
 msgstr "Исключения для * и ** в путях поиска модулей и включаемых файлов"
 
-#: lazarusidestrconsts.lisexecutableisadirectory
-#, object-pascal-format
-msgid "executable \"%s\" is a directory"
-msgstr "исполнимый файл \"%s\" является каталогом"
-
-#: lazarusidestrconsts.lisexecutablelacksthepermissiontorun
-#, object-pascal-format
-msgid "executable \"%s\" lacks the permission to run"
-msgstr "исполнимый файл \"%s\" не имеет прав на запуск"
-
 #: lazarusidestrconsts.lisexecuteafter
 msgid "Execute After"
 msgstr "Выполнить после компиляции"
@@ -9748,11 +9641,6 @@ msgstr "Исполнение остановлено с кодом выхода %
 msgctxt "lazarusidestrconsts.lisexit"
 msgid "Exit"
 msgstr "Выход"
-
-#: lazarusidestrconsts.lisexitcode
-#, object-pascal-format
-msgid "Exit code %s"
-msgstr "Код завершения %s"
 
 #: lazarusidestrconsts.lisexpand
 msgid "Expand"
@@ -9810,7 +9698,7 @@ msgstr "Экспорт / импорт"
 
 #: lazarusidestrconsts.lisexportpackagelistxml
 msgid "Export package list"
-msgstr "Экспорт списка пакетов"
+msgstr "Экспортировать список пакетов"
 
 #: lazarusidestrconsts.lisexportselected
 msgid "Export selected"
@@ -9865,13 +9753,26 @@ msgstr "Невозможно добавить неуникальные ресу�
 msgid "Failed to create Application Bundle for \"%s\""
 msgstr "Не удалось создать Application Bundle для \"%s\""
 
+#: lazarusidestrconsts.lisfailedtocreatetheconfigurationdirectory
+#, object-pascal-format
+msgid ""
+"Failed to create the configuration directory:\n"
+"%s\n"
+"\n"
+"The path may contain reserved characters or you may not have permissions.\n"
+"\n"
+"It can be specified by the command line parameter \"--pcp\" or in the file \"lazarus.cfg\"."
+msgstr ""
+"Невозможно создать каталог настройки:\n"
+"%s\n"
+"\n"
+"Путь к нему может содержать недопустимые символы либо может быть недостаточно прав доступа.\n"
+"\n"
+"Он может задаваться параметром командной строки \"--pcp\" либо в файле \"lazarus.cfg\"."
+
 #: lazarusidestrconsts.lisfailedtoloadfoldstat
 msgid "Failed to load fold state"
 msgstr "Не удалось загрузить состояние сворачиваний кода."
-
-#: lazarusidestrconsts.lisfailedtoresolvemacros
-msgid "failed to resolve macros"
-msgstr "не удалось раскрыть макрос"
 
 #: lazarusidestrconsts.lisfailedtosavefile
 msgid "Failed to save file."
@@ -9945,14 +9846,6 @@ msgstr "Файл \"%s\" был изменён. Сохранить?"
 msgid "File has no project"
 msgstr "Файл не имеет проекта"
 
-#: lazarusidestrconsts.lisfileisdirectory
-msgid "File is directory"
-msgstr "Файл является каталогом"
-
-#: lazarusidestrconsts.lisfileisnotanexecutable
-msgid "File is not an executable"
-msgstr "Файл не является исполнимым"
-
 #: lazarusidestrconsts.lisfileisvirtual
 #, object-pascal-format
 msgid "File \"%s\" is virtual."
@@ -9961,19 +9854,6 @@ msgstr "Файл \"%s\" является виртуальным."
 #: lazarusidestrconsts.lisfilenamestyle
 msgid "Filename Style"
 msgstr "Стиль имени файла"
-
-#: lazarusidestrconsts.lisfilenotfound
-msgid "File not found"
-msgstr "Файл не найден"
-
-#: lazarusidestrconsts.lisfilenotfound3
-#, object-pascal-format
-msgid "file %s not found"
-msgstr "файл %s не найден"
-
-#: lazarusidestrconsts.lisfilenotfound4
-msgid "file not found"
-msgstr "файл не найден"
 
 #: lazarusidestrconsts.lisfilenotfound5
 #, object-pascal-format
@@ -10201,11 +10081,6 @@ msgstr "Ошибка форматирования"
 msgid "For Windows"
 msgstr "Для Windows"
 
-#: lazarusidestrconsts.lisfoundversionexpected
-#, object-pascal-format
-msgid "Found version %s, expected %s"
-msgstr "Найдена версия %s, хотя ожидалась %s"
-
 #: lazarusidestrconsts.lisfpcmessagefile2
 msgid "FPC message file:"
 msgstr "Файл сообщений FPC:"
@@ -10310,7 +10185,7 @@ msgstr "Вероятно, оно слишком старое для создан
 
 #: lazarusidestrconsts.lisfppkgfpcmkcfgtooold
 #, object-pascal-format
-msgid "The fpcmkcfg configuration tool it too old [%s]."
+msgid "The fpcmkcfg configuration tool is too old [%s]."
 msgstr "Средство fpcmkcfg слишком старое [%s]."
 
 #: lazarusidestrconsts.lisfppkginstallationpath
@@ -10357,11 +10232,6 @@ msgstr "Фрейм"
 #: lazarusidestrconsts.lisfrbackwardsearch
 msgid "&Backward search"
 msgstr "&Назад"
-
-#: lazarusidestrconsts.lisfreeingbufferlines
-#, object-pascal-format
-msgid "freeing buffer lines: %s"
-msgstr "освобождение строк буфера: %s"
 
 #: lazarusidestrconsts.lisfreepascalcompilermessages
 msgid "Free Pascal Compiler messages"
@@ -10607,10 +10477,6 @@ msgstr "Подсказка: значение по умолчанию может 
 msgid "A hint at property's name shows its description."
 msgstr "В подсказке, всплывающей над именем свойства, выводится его описание"
 
-#: lazarusidestrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
-msgid "Hint: Check if two packages contain a unit with the same name."
-msgstr "Подсказка: проверьте, содержат ли два пакета модули с одинаковым именем."
-
 #: lazarusidestrconsts.lishintclickonshowoptionstofindoutwhereinheritedpaths
 msgid "Hint: Click on \"Show Options\" to find out where inherited paths are coming from."
 msgstr "Подсказка: нажмите \"Показать параметры\", чтобы выяснить, откуда были взяты унаследованные пути."
@@ -10838,10 +10704,6 @@ msgstr "Если изменились только сведения о сеан�
 msgid "If you want to use two different Lazarus versions you must start the second Lazarus with the command line parameter primary-config-path or pcp.%sFor example:"
 msgstr "Если вы хотите использовать два экземпляра Lazarus разных версий, второй экземпляр Lazarus следует запускать с параметром командной строки primary-config-path или pcp.%sНапример:"
 
-#: lazarusidestrconsts.lisignoreall
-msgid "Ignore all"
-msgstr "Игнорировать все"
-
 #: lazarusidestrconsts.lisignoreuseasancestor
 #, object-pascal-format
 msgid "Ignore, use %s as ancestor"
@@ -10880,7 +10742,7 @@ msgstr "Импорт режимов сборки не поддерживаетс
 
 #: lazarusidestrconsts.lisimportpackagelistxml
 msgid "Import package list"
-msgstr "Импорт списка пакетов"
+msgstr "Импортировать список пакетов"
 
 #: lazarusidestrconsts.lisimpossible
 msgid "Impossible"
@@ -10910,11 +10772,6 @@ msgstr "Пути к включаемым файлам"
 #: lazarusidestrconsts.lisincluderecursive
 msgid "Include, recursive"
 msgstr "Добавить, рекурсивно"
-
-#: lazarusidestrconsts.lisincompatibleppu
-#, object-pascal-format
-msgid ", incompatible ppu=%s"
-msgstr ", несовместимый PPU=%s"
 
 #: lazarusidestrconsts.lisincorrectconfigurationdirectoryfound
 msgid "Incorrect configuration directory found"
@@ -11178,16 +11035,6 @@ msgstr "Неверный фильтр"
 msgid "Invalid line, column in message%s%s"
 msgstr "Неверные строка, столбец в сообщении%s%s"
 
-#: lazarusidestrconsts.lisinvalidmacrosin
-#, object-pascal-format
-msgid "Invalid macros in \"%s\""
-msgstr "Некорректный макрос в \"%s\""
-
-#: lazarusidestrconsts.lisinvalidmacrosinexternaltool
-#, object-pascal-format
-msgid "Invalid macros \"%s\" in external tool \"%s\""
-msgstr "Некорректный макрос \"%s\" внешнего средства \"%s\""
-
 #: lazarusidestrconsts.lisinvalidmacrothemacromustbeapascalidentifie
 #, object-pascal-format
 msgid "Invalid macro \"%s\". The macro name must be a Pascal identifier."
@@ -11236,11 +11083,6 @@ msgstr "Неверный каталог публикации"
 msgid "Invalid selection"
 msgstr "Неверное выделение"
 
-#: lazarusidestrconsts.lisinvalidversionin
-#, object-pascal-format
-msgid "invalid version in %s"
-msgstr "в файле %s указана некорректная версия"
-
 #: lazarusidestrconsts.lisisalreadypartoftheproject
 #, object-pascal-format
 msgid "%s is already part of the Project."
@@ -11255,10 +11097,6 @@ msgstr "\"%s\" не является корректным именем прое�
 #, object-pascal-format
 msgid "%s is a %s.%sThis circular dependency is not allowed."
 msgstr "%s является %s.%sТакой порочный круг зависимостей недопустим."
-
-#: lazarusidestrconsts.lisisddirectorynotfound
-msgid "directory not found"
-msgstr "каталог не найден"
 
 #: lazarusidestrconsts.lisissues
 msgid "Issues"
@@ -11749,10 +11587,6 @@ msgstr "Спрашивать перед пересборкой"
 msgid "Confirm deletion"
 msgstr "Подтвердите удаление"
 
-#: lazarusidestrconsts.lislazbuilddebugide
-msgid "Debug IDE"
-msgstr "IDE в режиме отладки"
-
 #: lazarusidestrconsts.lislazbuilddefines
 msgid "&Defines"
 msgstr "О&пределения"
@@ -11769,11 +11603,6 @@ msgstr "Редактировать определения"
 #: lazarusidestrconsts.lislazbuildeditlistofdefineswhichcanbeusedbyanyprofile
 msgid "Edit list of defines which can be used by any profile"
 msgstr "Редактировать список определений для использования любым профилем"
-
-#: lazarusidestrconsts.lislazbuilderrorwritingfile
-msgctxt "lazarusidestrconsts.lislazbuilderrorwritingfile"
-msgid "Error writing file"
-msgstr "Ошибка записи файла"
 
 #: lazarusidestrconsts.lislazbuildisnoninteractiveabortingnow
 #, object-pascal-format
@@ -11799,14 +11628,6 @@ msgstr "Добавление нового профиля"
 #: lazarusidestrconsts.lislazbuildnewprofinfo
 msgid "Current build options will be associated with:"
 msgstr "Текущие параметры сборки будут сохранены в профиле:"
-
-#: lazarusidestrconsts.lislazbuildnormalide
-msgid "Normal IDE"
-msgstr "Обычная IDE"
-
-#: lazarusidestrconsts.lislazbuildoptimizedide
-msgid "Optimized IDE"
-msgstr "IDE с оптимизацией"
 
 #: lazarusidestrconsts.lislazbuildoptions
 msgid "&Options:"
@@ -11866,11 +11687,6 @@ msgstr "Каталог назначения:"
 msgid "Target OS:"
 msgstr "Целевая ОС:"
 
-#: lazarusidestrconsts.lislazbuildunabletowritefile
-#, object-pascal-format
-msgid "Unable to write file \"%s\":%s"
-msgstr "Невозможно записать файл \"%s\":%s"
-
 #: lazarusidestrconsts.lislazbuildupdaterevinc
 msgctxt "lazarusidestrconsts.lislazbuildupdaterevinc"
 msgid "Update revision.inc"
@@ -11880,10 +11696,9 @@ msgstr "Обновить revision.inc"
 msgid "Update revision info in \"About Lazarus\" dialog"
 msgstr "Обновить сведения о ревизии в диалоге \"О проекте Lazarus\""
 
-#: lazarusidestrconsts.lislazcleanupbuildall
-msgctxt "lazarusidestrconsts.lislazcleanupbuildall"
-msgid "Clean Up + Build all"
-msgstr "Очистить + Собрать все"
+#: lazarusidestrconsts.lislazpkg
+msgid "Package distributed with Lazarus"
+msgstr "Пакет из поставки Lazarus"
 
 #: lazarusidestrconsts.lisldaddlinktoinherited
 msgid "Add link to inherited"
@@ -11940,6 +11755,10 @@ msgstr "Левые края"
 #: lazarusidestrconsts.lisleftspaceequally
 msgid "Left space equally"
 msgstr "Равномерно по левым краям"
+
+#: lazarusidestrconsts.lislegend
+msgid "Legend"
+msgstr "Легенда"
 
 #: lazarusidestrconsts.lisless
 msgctxt "lazarusidestrconsts.lisless"
@@ -12101,10 +11920,6 @@ msgctxt "lazarusidestrconsts.lismakecurrent"
 msgid "Current"
 msgstr "Текущий"
 
-#: lazarusidestrconsts.lismakenotfound
-msgid "Make not found"
-msgstr "Не найден Make"
-
 #: lazarusidestrconsts.lismakeresourcestring
 msgid "Make ResourceString"
 msgstr "Создать строку ресурсов"
@@ -12174,10 +11989,6 @@ msgstr "Строковая константа в исходном коде"
 #: lazarusidestrconsts.lismakeresstrstringswithsamevalue
 msgid "Strings with same value:"
 msgstr "Строки с тем же значением:"
-
-#: lazarusidestrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
-msgid "Make sure all ppu files of a package are in its output directory."
-msgstr "Убедитесь, что все файлы PPU пакета находятся в его каталоге вывода."
 
 #: lazarusidestrconsts.lismanagesourceeditors
 msgid "Manage Source Editors ..."
@@ -13624,19 +13435,9 @@ msgstr "Окно сообщений"
 msgid "Method class not found"
 msgstr "Класс метода не найден"
 
-#: lazarusidestrconsts.lismissingdirectory
-#, object-pascal-format
-msgid "missing directory \"%s\""
-msgstr "каталог \"%s\" отсутствует"
-
 #: lazarusidestrconsts.lismissingevents
 msgid "Missing Events"
 msgstr "Отсутствующие события"
-
-#: lazarusidestrconsts.lismissingexecutable
-#, object-pascal-format
-msgid "missing executable \"%s\""
-msgstr "исполнимый файл \"%s\" отсутствует"
 
 #: lazarusidestrconsts.lismissingidentifiers
 msgid "Missing identifiers"
@@ -14016,10 +13817,6 @@ msgstr "Цвета сообщений"
 msgid "Multiple directories are separated with semicolons"
 msgstr "Разделителем каталогов является точка с запятой"
 
-#: lazarusidestrconsts.lismultiplepack
-msgid ", multiple packages: "
-msgstr ", несколько пакетов: "
-
 #: lazarusidestrconsts.lismvsavemessagestofiletxt
 msgid "Save messages to file (*.txt)"
 msgstr "Сохранить сообщения в файл (*.txt)"
@@ -14252,14 +14049,6 @@ msgctxt "lazarusidestrconsts.lisnotebooktabpostop"
 msgid "Top"
 msgstr "Сверху"
 
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
-msgid "NOTE: Could not create Define Template for Free Pascal Sources"
-msgstr "ЗАМЕТКА: Невозможно создать шаблон определений из исходного кода Free Pascal"
-
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
-msgid "NOTE: Could not create Define Template for Lazarus Sources"
-msgstr "ЗАМЕТКА: Невозможно создать шаблон определений из исходного кода Lazarus"
-
 #: lazarusidestrconsts.lisnotemplateselected
 msgid "no template selected"
 msgstr "шаблон не выбран"
@@ -14308,15 +14097,6 @@ msgstr "пути к объектным файлам"
 #: lazarusidestrconsts.lisofeswitchtoobjectinspectorfavoritestab
 msgid "Switch to Object Inspector Favorites tab"
 msgstr "Переключаться на вкладку 'Избранное' инспектора объектов"
-
-#: lazarusidestrconsts.lisofpackage
-#, object-pascal-format
-msgid " of package %s"
-msgstr " пакета %s"
-
-#: lazarusidestrconsts.lisoftheprojectinspector
-msgid " of the Project Inspector"
-msgstr " в инспекторе проекта"
 
 #: lazarusidestrconsts.lisoifaddtofavoriteproperties
 msgid "Add to favorite properties"
@@ -14630,6 +14410,11 @@ msgstr "Перекрыть подцель проекта."
 msgid "Override the project widgetset. For example: %s. Default: %s."
 msgstr "Перекрыть библиотеку виджетов проекта. Например: %s. Значение по умолчанию: %s."
 
+#: lazarusidestrconsts.lisoverwritedesignerchangesanyway
+#, object-pascal-format
+msgid "Unsaved designer changes for file \"%s\" will be lost. Overwrite anyway?"
+msgstr "Несохранённые изменения в редакторе форм для файла \"%s\" будут утеряны. Перезаписать всё равно?"
+
 #: lazarusidestrconsts.lisownerisalreadyusedbytreadertwriterpleasechooseanot
 msgid "'Owner' is already used by TReader/TWriter. Please choose another name."
 msgstr "'Owner' уже используется классами TReader/TWriter. Выберите другое имя."
@@ -14642,11 +14427,6 @@ msgstr "Пакет"
 #, object-pascal-format
 msgid "package %s"
 msgstr "пакет %s"
-
-#: lazarusidestrconsts.lispackage3
-#, object-pascal-format
-msgid ", package %s"
-msgstr ", пакет %s"
 
 #: lazarusidestrconsts.lispackageinfo
 msgid "Package info"
@@ -14664,10 +14444,6 @@ msgstr "Имя пакета начинается с ..."
 #: lazarusidestrconsts.lispackagenamecontains
 msgid "Package name contains ..."
 msgstr "Имя пакета содержит ..."
-
-#: lazarusidestrconsts.lispackageneedsanoutputdirectory
-msgid "Package needs an output directory."
-msgstr "Пакету требуется каталог вывода."
 
 #: lazarusidestrconsts.lispackageneedsinstallation
 msgid "Package needs installation"
@@ -14717,11 +14493,6 @@ msgstr "Чрезвычайное"
 #: lazarusidestrconsts.lisparsed
 msgid ", parsed "
 msgstr ", проанализировано "
-
-#: lazarusidestrconsts.lisparser
-#, object-pascal-format
-msgid "parser \"%s\": %s"
-msgstr "анализатор \"%s\": %s"
 
 #: lazarusidestrconsts.lisparsers
 msgid "Parsers:"
@@ -15732,6 +15503,10 @@ msgctxt "lazarusidestrconsts.lispkgmgrremove"
 msgid "remove"
 msgstr "удалить"
 
+#: lazarusidestrconsts.lispkgoverlayinfo
+msgid "Additional information is indicated by the following overlays:"
+msgstr "Дополнительные сведения указаны перекрывающими значками:"
+
 #: lazarusidestrconsts.lispkgselectapackage
 msgid "Select a package"
 msgstr "Выбор пакета"
@@ -15748,6 +15523,14 @@ msgstr "Проект перекрывает каталоги вывода сле
 #: lazarusidestrconsts.lispkgthisfileisnotinanyloadedpackage
 msgid "This file is not in any loaded package."
 msgstr "Этот файл отсутствует во всех загруженных пакетах."
+
+#: lazarusidestrconsts.lispkgtobeinstalled
+msgid "Package will be installed with next IDE rebuild"
+msgstr "Пакет будет установлен при следующей пересборке IDE"
+
+#: lazarusidestrconsts.lispkgtobeuninstalled
+msgid "Package will be uninstalled with next IDE rebuild (unless needed by an installed package)"
+msgstr "Пакет будет удалён при следующей пересборке IDE (если не требуется другому установленному пакету)"
 
 #: lazarusidestrconsts.lispkgunabletoreadpackagefileerror
 #, object-pascal-format
@@ -15889,16 +15672,6 @@ msgstr "Положение"
 #, object-pascal-format
 msgid "%s (position outside of source)"
 msgstr "%s (положение вне границ исходного кода)"
-
-#: lazarusidestrconsts.lisppuinwrongdirectory
-#, object-pascal-format
-msgid "ppu in wrong directory=%s."
-msgstr "PPU в неверном каталоге=%s."
-
-#: lazarusidestrconsts.lisppunotfoundcheckyourfpccfg
-#, object-pascal-format
-msgid "%s.ppu not found. Check your fpc.cfg."
-msgstr "%s.ppu не найден. Проверьте файл fpc.cfg."
 
 #: lazarusidestrconsts.lisprecedingword
 msgid "Preceding word"
@@ -16454,10 +16227,6 @@ msgstr "Переименовать ..."
 #: lazarusidestrconsts.lisrenamefile
 msgid "Rename file?"
 msgstr "Переименовать файл?"
-
-#: lazarusidestrconsts.lisrenamefilefailed
-msgid "Rename file failed"
-msgstr "Не удалось переименовать файл"
 
 #: lazarusidestrconsts.lisrenameshowresult
 msgid "Show list of renamed Identifiers"
@@ -17430,10 +17199,6 @@ msgstr "Подпроцедура"
 msgid "Sub Procedure on same level"
 msgstr "Подпроцедура того же уровня"
 
-#: lazarusidestrconsts.lissuccess
-msgid "Success"
-msgstr "Успешно"
-
 #: lazarusidestrconsts.lissuccessfullyexported
 #, object-pascal-format
 msgid "Successfully exported to \"%s\"."
@@ -17496,10 +17261,6 @@ msgstr "Переключаться на вкладку 'Избранное' ин
 #: lazarusidestrconsts.lissyntaxmode
 msgid "Syntax mode"
 msgstr "Режим синтаксиса"
-
-#: lazarusidestrconsts.lissystemppunotfoundcheckyourfpccfg
-msgid "system.ppu not found. Check your fpc.cfg."
-msgstr "не найден system.ppu. Проверьте, что файл fpc.cfg корректен."
 
 #: lazarusidestrconsts.listab
 msgid "Tab"
@@ -17895,11 +17656,6 @@ msgstr "Пакет \"%s\" используется в"
 msgid "The path of \"make\" is not correct: \"%s\""
 msgstr "Путь к \"Make\" некорректен: \"%s\""
 
-#: lazarusidestrconsts.listheprogrammakewasnotfoundthistoolisneededtobuildla
-#, object-pascal-format
-msgid "The program \"make\" was not found.%sThis tool is needed to build Lazarus."
-msgstr "Программа \"make\" не найдена.%sОна требуется для сборки Lazarus."
-
 #: lazarusidestrconsts.listheprojectcompileroptionsandthedirectivesinthemain
 msgid "The project compiler options and the directives in the main source differ. For the new unit the mode and string type of the project options are used:"
 msgstr "Параметры компилятора для проекта не соответствуют директивам в главном файле исходного кода. В новом модуле будут использованы режим синтаксиса и тип строк в соответствии с параметрами проекта:"
@@ -17958,11 +17714,6 @@ msgstr "Проект требуется сохранить перед компи
 msgid "The project uses FPC resources which require at least FPC 2.4"
 msgstr "Проект использует ресурсы FPC, требующие компилятор версии не ниже 2.4"
 
-#: lazarusidestrconsts.listheprojectusestargetosandcputhesystemppuforthistar
-#, object-pascal-format
-msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
-msgstr "Проект использует целевую ОС %s и процессор %s.%sSystem.ppu для этой цели не был найден в каталогах двоичных файлов FPC.%sУбедитесь в том, что FPC установлен корректно для данной цели, и что файл fpc.cfg содержит верные каталоги."
-
 #: lazarusidestrconsts.listheprojectwritesthedebugsymbolstoanexternalfilethe
 #, object-pascal-format
 msgid "The project writes the debug symbols to an external file. The \"%s\" supports only symbols within the executable."
@@ -17982,11 +17733,6 @@ msgstr "%sДля данного сообщения найдены дополни
 #, object-pascal-format
 msgid "There are other files in the directory with the same name,%swhich only differ in case:%s%s%sDelete them?"
 msgstr "В каталоге есть и другие файлы с таким же именем,%sотличающиеся только регистром:%s%s%sУдалить их?"
-
-#: lazarusidestrconsts.listhereisafilewiththesamenameandasimilarextension
-#, object-pascal-format
-msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
-msgstr "На диске есть файл с таким же именем и похожим расширением%sФайл: %s%sФайл с дублирующимся именем: %s%sУдалить второй файл?"
 
 #: lazarusidestrconsts.listhereisalreadyabuildmodewiththisname
 msgid "There is already a build mode with this name."
@@ -18045,16 +17791,6 @@ msgstr "Модуль с именем \"%s\" уже имеется. Иденти�
 #, object-pascal-format
 msgid "There is a unit with the name \"%s\" in the project.%sPlease choose a different name"
 msgstr "Модуль с именем \"%s\" уже имеется в проекте.%sВыберите другое имя"
-
-#: lazarusidestrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
-#, object-pascal-format
-msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
-msgstr "В каталоге с %s отсутствует fpc.exe. Обычно исполнимый файл make установлен вместе с компилятором FPC."
-
-#: lazarusidestrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
-#, object-pascal-format
-msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
-msgstr "В параметрах проекта не настроен компилятор Free Pascal (например, fpc%0:s либо ppc<cpu>%0:s). Подсистема CodeTools не будет правильно работать.%1:s%1:sСообщение об ошибке:%1:s%2:s"
 
 #: lazarusidestrconsts.listheremustbeatleastonebuildmode
 msgid "There must be at least one build mode."
@@ -18130,11 +17866,6 @@ msgstr "Модуль \"%s\" уже существует."
 msgid "The unit belongs to package %s."
 msgstr "Модуль принадлежит пакету %s."
 
-#: lazarusidestrconsts.listheunitexiststwiceintheunitpathofthe
-#, object-pascal-format
-msgid "The unit %s exists twice in the unit path of the %s:"
-msgstr "Модуль %s дублируется в путях к модулям %s:"
-
 #: lazarusidestrconsts.listheunithasthisname
 msgid "The unit has this name"
 msgstr "Это имя уже имеет модуль"
@@ -18199,11 +17930,6 @@ msgstr "Этот проект не имеет главного файла исх
 msgid "This project has only the default build mode."
 msgstr "Этот проект имеет только режим сборки по умолчанию."
 
-#: lazarusidestrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
-#, object-pascal-format
-msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
-msgstr "Этот набор параметров сборки Lazarus не поддерживается установленным экземпляром.%sКаталог \"%s\" недоступен для записи.%sДругие методы установки смотрите на сайте Lazarus."
-
 #: lazarusidestrconsts.listhisstatementcannotbeextractedpleaseselectsomecode
 #, object-pascal-format
 msgid "This statement can not be extracted.%sPlease select some code to extract a new procedure/method."
@@ -18241,11 +17967,6 @@ msgstr "Путь:"
 #: lazarusidestrconsts.listoolbarconfiguration
 msgid "Toolbar Configuration"
 msgstr "Настройка инструментальной панели"
-
-#: lazarusidestrconsts.listoolhasnoexecutable
-#, object-pascal-format
-msgid "tool \"%s\" has no executable"
-msgstr "средство \"%s\" не имеет исполнимого файла"
 
 #: lazarusidestrconsts.listoolheaderfailed
 msgid "Tool Header: Failed"
@@ -18583,11 +18304,6 @@ msgstr "Невозможно добавить зависимость %s, так 
 msgid "Unable to add %s to project because there is already a unit with the same name in the Project."
 msgstr "Невозможно добавить %s к проекту, так как в проекте уже есть модуль с таким именем."
 
-#: lazarusidestrconsts.lisunabletobackupfileto
-#, object-pascal-format
-msgid "Unable to backup file \"%s\" to \"%s\"!"
-msgstr "Для файла \"%s\" невозможно создать резервную копию \"%s\"!"
-
 #: lazarusidestrconsts.lisunabletochangeclassofto
 #, object-pascal-format
 msgid "%s%sUnable to change class of %s to %s"
@@ -18640,16 +18356,6 @@ msgstr "Невозможно создать новый файл, так как �
 msgid "Unable to create temporary lfm buffer."
 msgstr "Невозможно создать временный буфер LFM"
 
-#: lazarusidestrconsts.lisunabletodeleteambiguousfile
-#, object-pascal-format
-msgid "Unable to delete ambiguous file \"%s\""
-msgstr "Невозможно удалить файл с дублирующимся именем \"%s\""
-
-#: lazarusidestrconsts.lisunabletoexecute
-#, object-pascal-format
-msgid "unable to execute: %s"
-msgstr "ошибка процесса исполнения: %s"
-
 #: lazarusidestrconsts.lisunabletofindaresourcestringsectioninthisoranyofthe
 msgid "Unable to find a ResourceString section in this or any of the used units."
 msgstr "Невозможно найти секцию ResourceString в этом или любом другом используемом модуле."
@@ -18696,11 +18402,6 @@ msgstr "Невозможно определить изменения в реда
 msgid "Unable to get source for designer."
 msgstr "Невозможно получить исходный код для редактора форм."
 
-#: lazarusidestrconsts.lisunabletoloadfile2
-#, object-pascal-format
-msgid "unable to load file %s: %s"
-msgstr "невозможно загрузить файл %s: %s"
-
 #: lazarusidestrconsts.lisunabletoloadpackage
 #, object-pascal-format
 msgid "Unable to load package \"%s\""
@@ -18730,15 +18431,6 @@ msgstr "Невозможно открыть редактор форм. %sКла�
 msgid "Unable to read %s"
 msgstr "Невозможно прочитать %s"
 
-#: lazarusidestrconsts.lisunabletoreadprocessexitstatus
-msgid "unable to read process ExitStatus"
-msgstr "невозможно прочитать код завершения процесса"
-
-#: lazarusidestrconsts.lisunabletoremoveoldbackupfile
-#, object-pascal-format
-msgid "Unable to remove old backup file \"%s\"!"
-msgstr "Невозможно удалить старый файл резервной копии \"%s\"!"
-
 #: lazarusidestrconsts.lisunabletoremoveprojectscaledfromsource
 #, object-pascal-format
 msgid "Unable to remove project scaled from source.%s%s"
@@ -18748,11 +18440,6 @@ msgstr "Невозможно удалить свойство Scaled проект
 #, object-pascal-format
 msgid "Unable to remove project title from source.%s%s"
 msgstr "Невозможно удалить заголовок проекта из исходного кода.%s%s"
-
-#: lazarusidestrconsts.lisunabletorenameambiguousfileto
-#, object-pascal-format
-msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
-msgstr "Невозможно переименовать файл с дублирующимся именем \"%s\"%sв \"%s\""
 
 #: lazarusidestrconsts.lisunabletorenameforminsource
 msgid "Unable to rename form in source."
@@ -18912,14 +18599,6 @@ msgstr "Не найдены модули в файле %s"
 msgid "Unused units of %s"
 msgstr "Неиспользуемые модули в %s"
 
-#: lazarusidestrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
-msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
-msgstr "Необычное имя файла компилятора. Как правило, оно начинается с fpc, ppc либо ppcross."
-
-#: lazarusidestrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
-msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
-msgstr "Необычное имя файла компилятора pas2js. Как правило, оно начинается с pas2js."
-
 #: lazarusidestrconsts.lisup
 msgctxt "lazarusidestrconsts.lisup"
 msgid "Up"
@@ -18995,11 +18674,6 @@ msgstr "Отображать флажок для логических значе
 #: lazarusidestrconsts.lisusecommentsincustomoptions
 msgid "Use comments in custom options"
 msgstr "Комментарии в параметрах пользователя"
-
-#: lazarusidestrconsts.lisusedby
-#, object-pascal-format
-msgid " used by %s"
-msgstr ", используемый в %s"
 
 #: lazarusidestrconsts.lisusedesigntimepackages
 msgid "Use design time packages"
@@ -19179,6 +18853,14 @@ msgstr "Обновление ссылок на модуль при его пер
 msgid "When enabled the current options are saved to the template which is used when creating new projects"
 msgstr "Если включено, текущие параметры сохраняются в шаблон, используемый при создании новых проектов"
 
+#: lazarusidestrconsts.liswhenopeningasymlinkfileopenthetargetfilethesymlink
+msgid "When opening a symlink file, open the target file, the symlink file, or ask"
+msgstr "При открытии файла символической ссылки спросить, либо всегда открывать целевой файл, либо всегда открывать файл ссылки"
+
+#: lazarusidestrconsts.liswhenopeningsymlink
+msgid "When opening a Symlink"
+msgstr "При открытии символической ссылки"
+
 #: lazarusidestrconsts.liswhenthereisonlyonepossiblecompletionitemuseitimmed
 msgid "When there is only one possible completion item use it immediately, without showing the completion box"
 msgstr "Использовать единственный вариант завершения сразу, не выводя окно со списком вариантов"
@@ -19254,11 +18936,6 @@ msgstr "Не удалось записать файл сведений о про
 #: lazarusidestrconsts.liswritewhatpackagefilesares
 msgid "Write what package files are searched and found."
 msgstr "Вывести ищущиеся и найденные файлы пакетов."
-
-#: lazarusidestrconsts.liswrongversionin
-#, object-pascal-format
-msgid "wrong version in %s: %s"
-msgstr "некорректная версия в %s: %s"
 
 #: lazarusidestrconsts.lisyoucandisablethisforindividualformsviathepackageed
 msgid "You can disable this for individual forms via the package editor"

@@ -53,10 +53,11 @@ uses
   // IdeUtils
   InputHistory,
   // IdeConfig
-  RecentListProcs, IdeConfStrConsts,
+  RecentListProcs, MiscOptions, IdeConfStrConsts,
+  // IdeProject
+  Project,
   // IDE
-  LazarusIDEStrConsts, EditorOptions, MiscOptions, MainBase, SourceEditor,
-  Project;
+  LazarusIDEStrConsts, MainBase, EditorOptions, SourceEditor, EditableProject;
 
 type
 
@@ -203,7 +204,7 @@ end;
 function DoMakeResourceString: TModalResult;
 var
   ActiveSrcEdit: TSourceEditor;
-  ActiveUnitInfo: TUnitInfo;
+  ActiveUnitInfo: TEditableUnitInfo;
   SelectedStartPos, SelectedEndPos: TPoint;
   StartPos, EndPos, SectionCaretXY, CursorXY: TPoint;
   StartCode, EndCode, SectionCode, CursorCode: TCodeBuffer;

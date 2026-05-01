@@ -70,20 +70,24 @@ uses
   EnvironmentOpts, IDEOptionDefs, ModeMatrixOpts, RecentListProcs, SearchPathProcs,
   TransferMacros, IDECmdLine, IDEProcs, DialogProcs, BaseBuildManager,
   ParsedCompilerOpts, CompilerOptions, IdeConfStrConsts, IDETranslations,
+  MiscOptions, IdeBuilder,
   // IdePackager
   IdePackagerStrConsts, BasePkgManager, PackageDefs, EditablePackage,
-  PackageLinks, PackageSystem,
+  PackageLinks, PackageSystem, InterPkgConflictFiles,
   // IdeProject
   Project,
   // FCL registration
   LazarusPackageIntf,
   // IDE
-  LazarusIDEStrConsts, MiscOptions, AddToPackageDlg, ProjPackEditing,
+  MainBar, MainIntf, MainBase, LazarusIDEStrConsts, AddToPackageDlg, ProjPackEditing,
   OpenInstalledPkgDlg, PkgGraphExplorer, BrokenDependenciesDlg,
-  BuildLazDialog, NewDialog, FindInFilesDlg, ProjectInspector,
-  PackageEditor, SourceEditor, ProjPackChecks, AddFileToAPackageDlg,
-  PublishModuleDlg, PkgLinksDlg, InterPkgConflictFiles, InstallPkgSetDlg,
-  ConfirmPkgListDlg, NewPkgComponentDlg, MainBar, MainIntf, MainBase;
+  BuildLazDialog, NewDialog, FindInFilesDlg, ProjectInspector, EditableProject,
+  PackageEditor, SourceEditor, ProjPackChecks, AddFileToAPackageDlg, PublishModuleDlg,
+  PkgLinksDlg, InstallPkgSetDlg, ConfirmPkgListDlg,
+  {$IFDEF EnableCheckInterPkgFiles}
+  InterPkgConflictFileDlg,  // This adds a GUI for InterPkgConflictFiles.
+  {$ENDIF}
+  NewPkgComponentDlg;
 
 type
 
@@ -146,9 +150,6 @@ type
     procedure PackageGraphEndUpdate(Sender: TObject; GraphChanged: boolean);
     procedure PackageGraphFindFPCUnit(const AUnitName, Directory: string;
                                       var Filename: string);
-    function ShowMessageHandler(aUrgency: TMessageLineUrgency;
-                         aMsg, aSrcFilename: string; aLineNumber, aColumn: integer;
-                         aViewCaption: string): TMessageLine;
     // menu
     procedure MainIDEitmPkgOpenPackageFileClick(Sender: TObject);
     procedure MainIDEitmPkgPkgGraphClick(Sender: TObject);
@@ -714,7 +715,7 @@ end;
 procedure TPkgManager.MainIDEitmPkgOpenPackageOfCurUnitClicked(Sender: TObject);
 var
   ActiveSourceEditor: TSourceEditorInterface;
-  ActiveUnitInfo: TUnitInfo;
+  ActiveUnitInfo: TEditableUnitInfo;
   PkgFile: TPkgFile;
 begin
   MainIDE.GetCurrentUnitInfo(ActiveSourceEditor,ActiveUnitInfo);
@@ -1093,14 +1094,6 @@ begin
     RaiseGDBException(Directory);
   //DebugLn('TPkgManager.PackageGraphFindFPCUnit "',Directory,'"');
   Filename:=CodeToolBoss.DirectoryCachePool.FindUnitInUnitLinks(Directory, AUnitName);
-end;
-
-function TPkgManager.ShowMessageHandler(aUrgency: TMessageLineUrgency;
-  aMsg, aSrcFilename: string; aLineNumber, aColumn: integer; aViewCaption: string
-  ): TMessageLine;
-begin
-  Assert(Assigned(IDEMessagesWindow), 'TPkgManager.ShowMessageHandler: IDEMessagesWindow=Nil');
-  Result:=IDEMessagesWindow.AddCustomMessage(aUrgency, aMsg, aSrcFilename, aLineNumber, aColumn, aViewCaption);
 end;
 
 function TPkgManager.PackageGraphExplorerUninstallPackage(Sender: TObject;
@@ -2586,7 +2579,7 @@ var
         exit(true);
       end;
     end else if SrcProject<>nil then begin
-      OldProjFile:=SrcProject.UnitInfoWithFilename(OldFilename,[pfsfOnlyProjectFiles]);
+      OldProjFile:=TUnitInfo(SrcProject.UnitInfoWithFilename(OldFilename,[pfsfOnlyProjectFiles]));
       if OldProjFile=nil then begin
         {$IFDEF VerbosePkgEditDrag}
         debugln(['MoveOrCopyFile old file not in lpi: "',OldFilename,'"']);
@@ -2653,7 +2646,7 @@ var
 
       NewProjFile:=TargetProject.UnitInfoWithFilename(NewFilename);
       if NewProjFile=nil then begin
-        NewProjFile:=TUnitInfo.Create(nil);
+        NewProjFile:=TEditableUnitInfo.Create(nil);
         NewProjFile.Filename:=NewFilename;
         TargetProject.AddFile(NewProjFile,false);
       end;
@@ -2945,8 +2938,10 @@ begin
   // package graph
   PackageGraph:=TLazPackageGraph.Create;
   PackageGraphInterface:=PackageGraph;
+  PackageGraph.NewPackageClass:=TEditablePackage;
   PackageGraph.OnAddPackage:=@PackageGraphAddPackage;
   PackageGraph.OnBeforeCompilePackages:=@DoBeforeCompilePackages;
+  PackageGraph.OnPackageBuilding:=@LazarusIDE.DoCallPackageBuildingHandler;
   PackageGraph.OnBeginUpdate:=@PackageGraphBeginUpdate;
   PackageGraph.OnChangePackageName:=@PackageGraphChangePackageName;
   PackageGraph.OnCheckInterPkgFiles:=@PackageGraphCheckInterPkgFiles;
@@ -2957,7 +2952,6 @@ begin
   PackageGraph.OnTranslatePackage:=@DoTranslatePackage;
   PackageGraph.OnUninstallPackage:=@DoUninstallPackage;
   PackageGraph.OnSrcEditFileIsModified:=@PackageGraphSrcEditFileIsModified;
-  PackageGraph.OnShowMessage:=@ShowMessageHandler;
 
   // package editors
   PackageEditors:=TPackageEditors.Create;
@@ -3505,7 +3499,7 @@ end;
 
 function TPkgManager.DoNewPackage: TModalResult;
 var
-  NewPackage: TEditablePackage;
+  NewPackage: TLazPackage;
 begin
   Result:=mrCancel;
   // create a new package with standard dependencies
@@ -3705,7 +3699,7 @@ var
   APackage: TEditablePackage;
 begin
   for i:=0 to PackageGraph.Count-1 do begin
-    APackage:=PackageGraph.Packages[i];
+    APackage:=PackageGraph.Packages[i] as TEditablePackage;
     if (APackage.Editor=nil) and APackage.Modified
     and (APackage.UserIgnoreChangeStamp<>APackage.ChangeStamp) then begin
       PackageEditors.OpenEditor(APackage,false);
@@ -5280,7 +5274,7 @@ end;
 function TPkgManager.DoAddActiveUnitToAPackage: TModalResult;
 var
   ActiveSourceEditor: TSourceEditorInterface;
-  ActiveUnitInfo: TUnitInfo;
+  ActiveUnitInfo: TEditableUnitInfo;
   PkgFile: TPkgFile;
   Filename: String;
 begin
@@ -5329,7 +5323,7 @@ begin
   if APackage=nil then begin
     // create new package
     // create a new package with standard dependencies
-    APackage:=PackageGraph.CreateNewPackage(constNewPackageName);
+    APackage:=PackageGraph.CreateNewPackage(constNewPackageName) as TEditablePackage;
     PackageGraph.AddDependencyToPackage(APackage,
                   PackageGraph.IDEIntfPackage.CreateDependencyWithOwner(APackage));
     APackage.Modified:=false;
@@ -6643,7 +6637,7 @@ begin
       AllSaved:=true;
       i:=0;
       while i<PackageGraph.Count do begin
-        CurPackage:=PackageGraph[i];
+        CurPackage:=PackageGraph[i] as TEditablePackage;
         if CurPackage.Modified and (not CurPackage.ReadOnly)
         and (not (lpfSkipSaving in CurPackage.Flags)) then begin
           Result:=DoSavePackage(CurPackage,Flags);
@@ -6660,7 +6654,7 @@ begin
   finally
     // clear all lpfSkipSaving flags
     for i:=0 to PackageGraph.Count-1 do begin
-      CurPackage:=PackageGraph[i];
+      CurPackage:=TEditablePackage(PackageGraph[i]);
       CurPackage.Flags:=CurPackage.Flags-[lpfSkipSaving];
     end;
   end;

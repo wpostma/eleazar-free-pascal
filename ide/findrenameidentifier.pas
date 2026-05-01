@@ -46,10 +46,12 @@ uses
   // IdeUtils
   InputHistory,
   // IdeConfig
-  TransferMacros, IDEProcs, DialogProcs, SearchPathProcs, EnvironmentOpts,
+  TransferMacros, IDEProcs, DialogProcs, SearchPathProcs, EnvironmentOpts, MiscOptions,
+  // IdeProject
+  Project,
   // IDE
-  LazarusIDEStrConsts, MiscOptions, CustomFormEditor, CodeToolsOptions, SearchResultView,
-  CodeHelp, SourceFileManager, Project;
+  LazarusIDEStrConsts, CustomFormEditor, CodeToolsOptions, SearchResultView,
+  CodeHelp, SourceFileManager, EditableProject;
 
 type
   TFRIdentifierKind = (
@@ -228,7 +230,7 @@ end;
 function RenameIdentifier_UnitFile(const OldFileName, NewFilename, NewUnitName: string;
   ListOfSrcNameRefs: TObjectList; out OldRefs: TSrcNameRefs; UpdateOldRefs: boolean): TModalResult;
 var
-  anUnitInfo: TUnitInfo;
+  anUnitInfo: TEditableUnitInfo;
   LFMCode, LRSCode, OldCode, NewCode: TCodeBuffer;
   i: Integer;
   Refs: TSrcNameRefs;
@@ -240,7 +242,7 @@ begin
       and (ExtractFileName(OldFileName)=ExtractFilename(NewFilename)) then exit;
   anUnitInfo:=nil;
   if Assigned(Project1) then
-    anUnitInfo:=Project1.UnitInfoWithFilename(OldFileName);
+    anUnitInfo:=TEditableUnitInfo(Project1.UnitInfoWithFilename(OldFileName));
   if anUnitInfo=nil then begin
     debugln(['Error: RenameIdentifier_UnitFile missing unitinfo "',OldFileName,'"']);
     exit(mrCancel);
@@ -374,10 +376,6 @@ begin
   if not FilenameIsPascalUnit(DeclTool.MainFilename) then exit;
 
   if not DeclarationCanBeInLFM(DeclTool,DeclNode) then exit;
-
-  {$IFNDEF EnableFindLFMRefs}
-  exit;
-  {$ENDIF}
 
   debugln(['GatherLFMsReferences Files.Count=',Files.Count]);
   // Note: this only supports lfm, not other form formats like dfm or fmx
@@ -644,7 +642,7 @@ var
   FindRefFlags: TFindRefsFlags;
   TreeOfPCodeXYPosition, LFMTreeOfPCodeXYPosition: TAVLTree;
   Refs, OldRefs: TSrcNameRefs;
-  AUnitInfo: TUnitInfo;
+  AUnitInfo: TEditableUnitInfo;
 begin
   Result:=mrCancel;
   if not LazarusIDE.BeginCodeTools then exit(mrCancel);
@@ -663,8 +661,13 @@ begin
     exit(mrCancel);
   end;
   DeclTool:=CodeToolBoss.FindCodeToolForSource(StartSrcCode);
-  if DeclTool=nil then
-    exit(mrCancel);
+  if DeclTool=nil then begin
+    if StartSrcCode.LastIncludedByFile<>'' then
+      DeclTool:=CodeToolBoss.FindCodeToolForSource(
+        CodeToolBoss.FindFile(StartSrcCode.LastIncludedByFile));
+    if DeclTool=nil then
+      exit(mrCancel);
+  end;
   Kind:=friDeclaration;
   if DeclTool.TruePredefinedResult or DeclTool.TrueSelf then begin  // stay where you are
     DeclCodeXY.X:=StartCaretXY.X;
@@ -843,6 +846,8 @@ begin
       Include(FindRefFlags,frfPredefinedIdentifiers);
     if Options.Overrides then
       Include(FindRefFlags,frfMethodOverrides);
+    if Options.IncludeLFMs then
+      Include(FindRefFlags,frfIncludingLFM);
     if not GatherIdentifierReferences(Files,DeclCodeXY,DeclTool,DeclNode,
       Options.SearchInComments,PascalReferences,FindRefFlags) then
     begin
@@ -851,9 +856,6 @@ begin
     end;
 
     // search references in lfm files
-    if Options.IncludeLFMs then
-      Include(FindRefFlags,frfIncludingLFM);
-
     if (frfIncludingLFM in FindRefFlags)
         and (GatherLFMsReferences(Files, Identifier, DeclTool, DeclNode,
           LFMReferences, FindRefFlags)<>mrOk) then
@@ -897,6 +899,7 @@ begin
       LazarusIDE.OpenEditorsOnCodeToolChange:=true;
       try
         // todo: check for conflicts and show user list
+
         IsConflicted:=false;
         Result:=mrOk;
         if Kind=friSourceName then begin
@@ -953,7 +956,7 @@ begin
               AUnitInfo:=nil;
               for j:=low(PascalSourceExt) to high(PascalSourceExt) do begin
                 PasFilename:=ExtractFileNameWithoutExt(Code.Filename)+PascalSourceExt[j];
-                AUnitInfo:=Project1.UnitInfoWithFilename(PasFilename);
+                AUnitInfo:=TEditableUnitInfo(Project1.UnitInfoWithFilename(PasFilename));
                 if AUnitInfo<>nil then
                   break;
               end;
@@ -966,7 +969,21 @@ begin
                   CloseEditorFile(AUnitInfo.EditorInfo[j].EditorComponent,[cfQuiet,
                     cfCloseDependencies]);
 
-              //force dumb saving
+              // save or skip saving in lfm,
+              // dialog to skip saving is opened if there are pending designer changes
+
+              if AUnitInfo.EditorInfo[0].EditorComponent.ModifiedDesign then begin
+                if IDEMessageDialog(lisDesignerHasUnsavedChanges,
+                  Format(lisOverwriteDesignerChangesAnyway,[Code.Filename]),
+                  mtWarning, [mbYes, mbNo]) <> mrYes then
+                begin
+                  debugln('Changes by a designer detected, lfm file left unsaved');
+                  //the project will be inconsistent but possibly valuable work
+                  //via designer will be preserved
+                  continue;
+                end;
+              end;
+
               ReloadUnitComponent(AUnitInfo);
 
             end;
@@ -1023,6 +1040,7 @@ var
   TreeOfPCodeXYPosition: TAVLTree;
   Refs: TSrcNameRefs;
   Filename: String;
+  SrcEditor: TSourceEditorInterface;
 begin
   Result:=false;
   ListOfSrcNameRefs:=nil;
@@ -1085,6 +1103,16 @@ begin
             TreeOfPCodeXYPosition:=CodeToolBoss.CreateTreeOfPCodeXYPosition;
           CodeToolBoss.AddListToTreeOfPCodeXYPosition(ListOfPCodeXYPosition,
                                                 TreeOfPCodeXYPosition,true,false);
+          SrcEditor:=
+            SourceEditorManagerIntf.SourceEditorIntfWithFilename(Files[i]);
+
+          if (SrcEditor<>nil) and (SrcEditor.ModifiedDesign) then begin
+            debugln(['Modified designer of unit: ', Code.Scanner.SourceName]);
+            if (frfIncludingLFM in Flags) and (frfRename in Flags) then begin
+              debugln(['Saving unit to protect designer changes']);
+              SaveEditorFile(SrcEditor,[]); // experiment
+            end;
+          end;
         end;
       end;
       if TreeOfPCodeXYPosition<>nil then begin
@@ -1751,12 +1779,9 @@ begin
   ShowResultCheckBox.Checked:=Options.RenameShowResult;
   ScopeCommentsCheckBox.Checked:=Options.SearchInComments;
   ScopeOverridesCheckBox.Checked:=Options.Overrides;
-  {$IFDEF EnableFindLFMRefs}
+
   ScopeIncludeLFMs.Checked:=Options.IncludeLFMs;
-  {$ELSE}
-  ScopeIncludeLFMs.Checked:=false;
-  ScopeIncludeLFMs.Visible:=false;
-  {$ENDIF}
+
   case Options.Scope of
   frCurrentUnit: ScopeRadioGroup.ItemIndex:=0;
   frProject: ScopeRadioGroup.ItemIndex:=1;

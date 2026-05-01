@@ -17,8 +17,10 @@ uses
   SysUtils,
   // LCL
   Forms, StdCtrls, ButtonPanel, ValEdit,
+  // LazUtils
+  LazStringUtils,
   // IdeIntf
-  TextTools, ObjInspStrConsts, IDEWindowIntf;
+  ObjInspStrConsts, IDEWindowIntf;
   
 type
 

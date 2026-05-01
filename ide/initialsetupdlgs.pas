@@ -50,7 +50,7 @@ uses
   // LazUtils
   FPCAdds, FileUtil, LazUTF8, LazFileUtils, LazFileCache, LazLoggerBase,
   // IdeIntf
-  IdeIntfStrConsts, MacroDefIntf, IDEDialogs, IDEImagesIntf, IDEUtils,
+  IdeIntfStrConsts, MacroDefIntf, IDEDialogs, IDEImagesIntf, IDEIntfUtils,
   // DebuggerIntf
   DbgIntfDebuggerBase,
   // LazDebuggerGdbmi
@@ -58,10 +58,10 @@ uses
   // IdeDebugger
   IdeDebuggerOpts,
   // IdeConfig
-  LazConf, EnvironmentOpts, TransferMacros, IDEProcs, BaseBuildManager, IDETranslations,
+  LazConf, EnvironmentOpts, TransferMacros, IDEProcs, BaseBuildManager,
+  IDETranslations, InitialSetupProc,
   // IDE
-  LazarusPackageIntf,
-  LazarusIDEStrConsts, InitialSetupProc,
+  LazarusPackageIntf, LazarusIDEStrConsts,
   GenerateFppkgConfigurationDlg, InitialSetupDlgDebuggerFrame;
   
 type

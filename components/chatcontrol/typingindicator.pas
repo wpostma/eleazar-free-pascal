@@ -155,7 +155,8 @@ end;
 procedure TTypingDotIndicatorSettings.SetDotColor(AIndex: Integer; AValue: TColor);
 begin
   if FDotColors[aIndex]=aValue then exit;
-
+  FDotColors[aIndex] := aValue;
+  Changed;
 end;
 
 procedure TTypingDotIndicatorSettings.SetDotRadius(AValue: Integer);
@@ -352,6 +353,7 @@ end;
 destructor TTypingIndicator.Destroy;
 begin
   FreeAndNil(FTimer);
+  FreeAndNil(FSettings);
   inherited destroy;
 end;
 

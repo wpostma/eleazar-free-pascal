@@ -54,15 +54,13 @@ uses
   // BuildIntf
   IDEExternToolIntf, MacroDefIntf, ProjectIntf, CompOptsIntf, LazMsgWorker,
   FppkgIntf, PackageDependencyIntf, PackageLinkIntf, PackageIntf, ComponentReg,
-  // IDEIntf
-  LazIDEIntf,
   // Package registration
   LazarusPackageIntf,
   // IdeConfig
   EnvironmentOpts, LazConf, TransferMacros, IDEProcs, DialogProcs, SearchPathProcs,
   ParsedCompilerOpts, CompilerOptions, FppkgHelper, IdeConfStrConsts, IDETranslations,
   // IdePackager
-  IdePackagerStrConsts, PackageLinks, PackageDefs, PkgSysBasePkgs, EditablePackage;
+  IdePackagerStrConsts, PackageLinks, PackageDefs, PkgSysBasePkgs;
 
 const
   MakefileCompileVersion = 2;
@@ -103,16 +101,17 @@ type
                         aMsg, aSrcFilename: string; aLineNumber, aColumn: integer;
                         aViewCaption: string): TMessageLine of object;
   TPkgAddedEvent = procedure(APackage: TLazPackage) of object;
+  TPkgBeforeCompileEvent = function(aPkgList: TFPList): TModalResult of object;
+  TPkgBuildingEvent = function(APackage: TIDEPackage): TModalResult of object;
   TPkgDeleteEvent = procedure(APackage: TLazPackage) of object;
-  TPkgUninstall = function(APackage: TLazPackage;
-                    Flags: TPkgUninstallFlags; ShowAbort: boolean): TModalResult of object;
-  TPkgTranslate = procedure(APackage: TLazPackage) of object;
+  TPkgUninstallEvent = function(APackage: TLazPackage;
+          Flags: TPkgUninstallFlags; ShowAbort: boolean): TModalResult of object;
+  TPkgTranslateEvent = procedure(APackage: TLazPackage) of object;
   TDependencyModifiedEvent = procedure(ADependency: TPkgDependency) of object;
   TPkgGraphEndUpdateEvent = procedure(Sender: TObject; GraphChanged: boolean) of object;
   TFindFPCUnitEvent = procedure(const AUnitName, Directory: string;
                                 var Filename: string) of object;
   TPkgDeleteAmbiguousFiles = function(const Filename: string): TModalResult of object;
-  TOnBeforeCompilePackages = function(aPkgList: TFPList): TModalResult of object;
   TOnCheckInterPkgFiles = function(IDEObject: TObject; PkgList: TFPList;
     out FilesChanged: boolean): boolean of object;
   TSrcEditFileIsModifiedEvent = function(const SrcFilename: string): boolean of object;
@@ -121,10 +120,10 @@ type
 
   TLazPkgGraphBuildItem = class(TComponent)
   private
-    FLazPackage: TEditablePackage;
+    FLazPackage: TLazPackage;
     fTools: TFPList; // list of TExternalTools
     function GetTools(Index: integer): TAbstractExternalTool;
-    procedure SetLazPackage(AValue: TEditablePackage);
+    procedure SetLazPackage(AValue: TLazPackage);
   protected
     procedure Notification(AComponent: TComponent; Operation: TOperation);
       override;
@@ -138,7 +137,7 @@ type
     function GetFirstOrDummy: TAbstractExternalTool;
     function GetLastOrDummy: TAbstractExternalTool;
     property Tools[Index: integer]: TAbstractExternalTool read GetTools; default;
-    property LazPackage: TEditablePackage read FLazPackage write SetLazPackage;
+    property LazPackage: TLazPackage read FLazPackage write SetLazPackage;
   end;
 
   { TLazPkgGraphExtToolData }
@@ -212,7 +211,8 @@ type
     FLazControlsPackage: TLazPackage;
     // Events
     FOnAddPackage: TPkgAddedEvent;
-    FOnBeforeCompilePackages: TOnBeforeCompilePackages;
+    FOnBeforeCompilepackages: TPkgBeforeCompileEvent;
+    FOnPackageBuilding: TPkgBuildingEvent;
     FOnBeginUpdate: TNotifyEvent;
     FOnChangePackageName: TPkgChangeNameEvent;
     FOnCheckInterPkgFiles: TOnCheckInterPkgFiles;
@@ -220,10 +220,10 @@ type
     FOnDeletePackage: TPkgDeleteEvent;
     FOnDependencyModified: TDependencyModifiedEvent;
     FOnEndUpdate: TPkgGraphEndUpdateEvent;
-    FOnShowMessage: TShowMsgEvent;
     FOnSrcEditFileIsModified: TSrcEditFileIsModifiedEvent;
-    FOnTranslatePackage: TPkgTranslate;
-    FOnUninstallPackage: TPkgUninstall;
+    FOnTranslatePackage: TPkgTranslateEvent;
+    FOnUninstallPackage: TPkgUninstallEvent;
+    //
     FQuietRegistration: boolean;
     FRegistrationFile: TPkgFile;
     FRegistrationPackage: TLazPackage;
@@ -237,9 +237,10 @@ type
     FHasCompiledFpmakePackages: Boolean;
     FVerbosity: TPkgVerbosityFlags;
     FFindFileCache: TLazPackageGraphFileCache;
-    function CreateDefaultPackage: TEditablePackage;
+    FNewPackageClass: TLazPackageClass;
+    function CreateDefaultPackage: TLazPackage;
     function GetCount: Integer;
-    function GetPackages(Index: integer): TEditablePackage;
+    function GetPackages(Index: integer): TLazPackage;
     procedure DoDependencyChanged(Dependency: TPkgDependency);
     procedure SetRegistrationPackage(const AValue: TLazPackage);
     procedure UpdateBrokenDependenciesToPackage(APackage: TLazPackage);
@@ -260,13 +261,14 @@ type
     procedure ExtToolBuildStopped(Sender: TObject);
     procedure PkgModify(Sender: TObject);
   protected
+    function GetIdePkgs(Index: integer): TIDEPackage; override;
     procedure IncChangeStamp; override;
   public
     constructor Create;
     destructor Destroy; override;
     procedure Clear;
     procedure Delete(Index: integer);
-    function Count: integer; // number of Packages
+    function Count: integer; override;// number of Packages
     procedure BeginUpdate(Change: boolean);
     procedure EndUpdate;
     function Updating: boolean;
@@ -398,7 +400,7 @@ type
     procedure ConsistencyCheck;
   public
     // packages handling
-    function CreateNewPackage(const Prefix: string): TEditablePackage;
+    function CreateNewPackage(const Prefix: string): TLazPackage;
     procedure AddPackage(APackage: TLazPackage);
     procedure ReplacePackage(var OldPackage: TLazPackage; NewPackage: TLazPackage);
     procedure ClosePackage(APackage: TLazPackage);
@@ -489,9 +491,10 @@ type
     property QuietRegistration: boolean read FQuietRegistration
                                         write FQuietRegistration;
     property ErrorMsg: string read FErrorMsg write FErrorMsg;
-    property Packages[Index: integer]: TEditablePackage read GetPackages; default; // see Count for the number
+    property Packages[Index: integer]: TLazPackage read GetPackages; default; // see Count for the number
     property UpdateLock: integer read FUpdateLock;
     property Verbosity: TPkgVerbosityFlags read FVerbosity write FVerbosity;
+    property NewPackageClass: TLazPackageClass read FNewPackageClass write FNewPackageClass;
 
     // base packages
     property SrcBasePackages: TStringListUTF8Fast read FSrcBasePackages;
@@ -516,8 +519,10 @@ type
 
     // events
     property OnAddPackage: TPkgAddedEvent read FOnAddPackage write FOnAddPackage;
-    property OnBeforeCompilePackages: TOnBeforeCompilePackages read
+    property OnBeforeCompilePackages: TpkgBeforeCompileEvent read
                         FOnBeforeCompilePackages write FOnBeforeCompilePackages;
+    property OnPackageBuilding: TPkgBuildingEvent read FOnPackageBuilding
+                                                 write FOnPackageBuilding;
     property OnBeginUpdate: TNotifyEvent read FOnBeginUpdate write FOnBeginUpdate;
     property OnChangePackageName: TPkgChangeNameEvent read FOnChangePackageName
                                                      write FOnChangePackageName;
@@ -530,14 +535,12 @@ type
     property OnDependencyModified: TDependencyModifiedEvent
                          read FOnDependencyModified write FOnDependencyModified;
     property OnEndUpdate: TPkgGraphEndUpdateEvent read FOnEndUpdate write FOnEndUpdate;
-    property OnShowMessage: TShowMsgEvent read FOnShowMessage write FOnShowMessage;
     property OnSrcEditFileIsModified: TSrcEditFileIsModifiedEvent read FOnSrcEditFileIsModified
                                                  write FOnSrcEditFileIsModified;
-    property OnTranslatePackage: TPkgTranslate read FOnTranslatePackage
-                                               write FOnTranslatePackage;
-    property OnUninstallPackage: TPkgUninstall read FOnUninstallPackage
-                                               write FOnUninstallPackage;
-
+    property OnTranslatePackage: TPkgTranslateEvent read FOnTranslatePackage
+                                                   write FOnTranslatePackage;
+    property OnUninstallPackage: TPkgUninstallEvent read FOnUninstallPackage
+                                                   write FOnUninstallPackage;
     // set during calling Register procedures
     property RegistrationFile: TPkgFile read FRegistrationFile;
     property RegistrationPackage: TLazPackage read FRegistrationPackage
@@ -936,7 +939,7 @@ begin
   Result:=TAbstractExternalTool(fTools[Index]);
 end;
 
-procedure TLazPkgGraphBuildItem.SetLazPackage(AValue: TEditablePackage);
+procedure TLazPkgGraphBuildItem.SetLazPackage(AValue: TLazPackage);
 begin
   if FLazPackage=AValue then Exit;
   if FLazPackage<>nil then
@@ -1017,9 +1020,14 @@ begin
   if Assigned(OnDependencyModified) then OnDependencyModified(Dependency);
 end;
 
-function TLazPackageGraph.GetPackages(Index: integer): TEditablePackage;
+function TLazPackageGraph.GetIdePkgs(Index: integer): TIDEPackage;
 begin
-  Result:=TEditablePackage(FItems[Index]);
+  Result:=TIDEPackage(FItems[Index]);
+end;
+
+function TLazPackageGraph.GetPackages(Index: integer): TLazPackage;
+begin
+  Result:=TLazPackage(FItems[Index]);
 end;
 
 procedure TLazPackageGraph.SetRegistrationPackage(const AValue: TLazPackage);
@@ -1083,7 +1091,7 @@ begin
       PkgLink.LPKFileDate:=FileDateToDateTimeDef(FileAgeUTF8(AFilename));
       PkgLink.LPKFileDateValid:=true;
       XMLConfig:=TXMLConfig.Create(nil);
-      NewPackage:=TEditablePackage.Create;
+      NewPackage:=NewPackageClass.Create;
       NewPackage.BeginUpdate('TLazPackageGraph.OpenDependencyWithPackageLink');
       NewPackage.Filename:=AFilename;
       NewPackage.OnModifySilently := @PkgModify;
@@ -1146,8 +1154,8 @@ end;
 procedure TLazPackageGraph.AddMessage(TheUrgency: TMessageLineUrgency;
   const Msg, Filename: string);
 begin
-  if Assigned(FOnShowMessage) then
-    FOnShowMessage(TheUrgency, Msg, Filename, 0, 0, '')
+  if Assigned(OnShowMessage) then
+    OnShowMessage(TheUrgency, Msg, Filename, 0, 0, '')
   else
     DebugLn([MessageLineUrgencyNames[TheUrgency],': (lazarus) ',Msg,' Filename="',Filename,'"']);
 end;
@@ -1202,6 +1210,7 @@ begin
   FItems:=TFPList.Create;
   FLazarusBasePackages:=TFPList.Create;
   FSrcBasePackages:=TStringListUTF8Fast.Create;
+  FNewPackageClass:=TLazPackage;   // Will be changed by the IDE.
   if GlobalMacroList<>nil then begin
     GlobalMacroList.Add(TTransferMacro.Create('PkgDir','',
       lisPkgMacroPackageDirectoryParameterIsPackageID, @MacroFunctionPkgDir, []));
@@ -1533,12 +1542,12 @@ end;
 function TLazPackageGraph.FindNodeOfDependency(Dependency: TPkgDependency;
   Flags: TFindPackageFlags): TAVLTreeNode;
 var
-  CurPkg: TEditablePackage;
+  CurPkg: TLazPackage;
 begin
   // search in all packages with the same name
   Result:=FindLowestPkgNodeByName(Dependency.PackageName);
   while Result<>nil do begin
-    CurPkg:=TEditablePackage(Result.Data);
+    CurPkg:=TLazPackage(Result.Data);
     // check version
     if (not (fpfIgnoreVersion in Flags))
     and (not Dependency.IsCompatible(CurPkg)) then begin
@@ -1554,7 +1563,7 @@ begin
     if (fpfSearchInAutoInstallPckgs in Flags)
     and (CurPkg.AutoInstall<>pitNope) then exit;
     // check packages with opened editor
-    if (fpfSearchInPckgsWithEditor in Flags) and (CurPkg.Editor<>nil) then exit;
+    if (fpfSearchInPckgsWithEditor in Flags) and CurPkg.HasEditor then exit;
     // search next package node with same name
     Result:=FindNextSameName(Result);
   end;
@@ -1979,10 +1988,10 @@ begin
   end;
 end;
 
-function TLazPackageGraph.CreateNewPackage(const Prefix: string): TEditablePackage;
+function TLazPackageGraph.CreateNewPackage(const Prefix: string): TLazPackage;
 begin
   BeginUpdate(true);
-  Result:=TEditablePackage.CreateAndClear;
+  Result:=NewPackageClass.CreateAndClear;
   Result.OnModifySilently:=@PkgModify;
   Result.Name:=CreateUniquePkgName(Prefix,nil);
   AddPackage(Result);
@@ -2141,7 +2150,7 @@ begin
   IgnoreAll:=mrLast+1;
   DlgResult:=LazQuestionWorker(lisPkgSysPackageRegistrationError, ErrorMsg,
                      mtError, [mrIgnore,
-                               IgnoreAll, lispIgnoreAll,
+                               IgnoreAll, lisIgnoreAll,
                                mrAbort]);
   if DlgResult=IgnoreAll then
     QuietRegistration:=true;
@@ -2195,7 +2204,8 @@ begin
         PkgCompileTool.ErrorMessage:=Data.ErrorMessage;
         DebugLn('Error: (lazarus) failed to update .po files: ',APackage.IDAsString);
         SrcF:=Format(lisUpdatingPoFilesFailedForPackage, [APackage.IDAsString]);
-        FOnShowMessage(mluError, SrcF, '', 0, 0, '');
+        if Assigned(OnShowMessage) then
+          OnShowMessage(mluError, SrcF, '', 0, 0, '');
         exit;
       end;
     end;
@@ -2234,9 +2244,9 @@ begin
   end;
 end;
 
-function TLazPackageGraph.CreateDefaultPackage: TEditablePackage;
+function TLazPackageGraph.CreateDefaultPackage: TLazPackage;
 begin
-  Result:=TEditablePackage.CreateAndClear;
+  Result:=NewPackageClass.CreateAndClear;
   with Result do begin
     Missing:=true;
     UserReadOnly:=true;
@@ -2389,7 +2399,6 @@ procedure TLazPackageGraph.ReplacePackage(var OldPackage: TLazPackage;
 var
   OldInstalled: TPackageInstallType;
   OldAutoInstall: TPackageInstallType;
-  OldEditor: TBasePackageEditor;
   i: Integer;
 begin
   if pvPkgSearch in Verbosity then
@@ -2403,10 +2412,7 @@ begin
   // save flags
   OldInstalled:=OldPackage.Installed;
   OldAutoInstall:=OldPackage.AutoInstall;
-  Assert(OldPackage is TEditablePackage, 'TLazPackageGraph.ReplacePackage: OldPackage is not TEditablePackage');
-  OldEditor:=TEditablePackage(OldPackage).Editor;
-  if OldEditor<>nil then
-    OldEditor.LazPackage:=nil;
+  OldPackage.PushEditor;
   // migrate components
   for i:=0 to OldPackage.FileCount-1 do
     MoveInstalledComponents(OldPackage.Files[i]);
@@ -2420,8 +2426,7 @@ begin
   NewPackage.AutoInstall:=OldAutoInstall;
   // add package to graph
   AddPackage(NewPackage);
-  if OldEditor<>nil then
-    OldEditor.LazPackage:=TEditablePackage(NewPackage);
+  NewPackage.PopEditor;
   EndUpdate;
 end;
 
@@ -2607,7 +2612,7 @@ var
   Param: TFPCParamValue;
   Msg: String;
 begin
-  if FOnShowMessage=nil then exit;
+  if OnShowMessage=nil then exit;
   ParsedParams:=TObjectList.Create(true);
   try
     ParseFPCParameters(CompilerParams,ParsedParams);
@@ -2623,7 +2628,7 @@ begin
           Msg:=Format(lisPassingCompilerDefineTwiceWithDifferentValues, [Param.Name]);
         if Msg='' then continue;
         if Target<>'' then Msg:=Target+' '+Msg;
-        FOnShowMessage(mluNote, Msg, '', 0, 0, ViewCaption);
+        OnShowMessage(mluNote, Msg, '', 0, 0, ViewCaption);
       end;
     end;
   finally
@@ -4228,7 +4233,7 @@ begin
             CurPkg:=TLazPackage(PkgList[i]);
             if CurPkg.AutoUpdate=pupManually then continue;
             BuildItem:=TLazPkgGraphBuildItem.Create(nil);
-            BuildItem.LazPackage:=TEditablePackage(CurPkg);
+            BuildItem.LazPackage:=CurPkg;
             BuildItems.Add(BuildItem);
             Result:=CompilePackage(CurPkg,Flags,false,BuildItem);
             if Result<>mrOk then exit;
@@ -4504,8 +4509,8 @@ begin
     CompilerParams:=nil;
     CmdLineParams:=nil;
     try
-      if (BuildItem=nil) and (LazarusIDE<>nil) then
-        LazarusIDE.MainBarSubTitle:=APackage.Name;
+      if (BuildItem=nil) and Assigned(OnMainTitleChange) then
+        OnMainTitleChange(APackage.Name); //LazarusIDE.MainBarSubTitle:=APackage.Name;
 
       if pcfGroupCompile in Flags then
         SetFlagDependenciesNeedBuild(APackage);
@@ -4544,9 +4549,13 @@ begin
       end;
 
       // create fpmake.pp
-      if ((pcfCreateFpmakeFile in Flags)
-      or (APackage.GetActiveBuildMethod = bmFPMake)
-      or ((APackage.CompilerOptions.CreateMakefileOnBuild) and (APackage.BuildMethod in [bmBoth, bmFPMake]) and Assigned(FppkgInterface))) then begin
+      if ( (pcfCreateFpmakeFile in Flags)
+        or (APackage.GetActiveBuildMethod = bmFPMake)
+        or ( (APackage.CompilerOptions.CreateMakefileOnBuild)
+         and (APackage.BuildMethod in [bmBoth, bmFPMake])
+         and Assigned(FppkgInterface)
+        )
+      ) then begin
         Result:=WriteFpmake(APackage,pcfCreateFpmakeFile in Flags);
         if Result<>mrOk then begin
           DebugLn('Error: (lazarus) [TLazPackageGraph.CompilePackage] DoWriteFpmakeFile failed: ',APackage.IDAsString);
@@ -4574,9 +4583,9 @@ begin
         end;
       end;
 
-      if Assigned(LazarusIDE) then
+      if Assigned(OnPackageBuilding) then
       begin
-        Result := LazarusIDE.DoCallPackageBuildingHandler(APackage);
+        Result := OnPackageBuilding(APackage); //LazarusIDE.DoCallPackageBuildingHandler(APackage);
         if Result<>mrOK then
           Exit;
       end;
@@ -4720,8 +4729,8 @@ begin
       if CmdLineParams<>CompilerParams then
         CmdLineParams.Free;
       CompilerParams.Free;
-      if (BuildItem=nil) and (LazarusIDE<>nil) then
-        LazarusIDE.MainBarSubTitle:='';
+      if (BuildItem=nil) and Assigned(OnMainTitleChange) then
+        OnMainTitleChange(''); //LazarusIDE.MainBarSubTitle:='';
     end;
   finally
     PackageGraph.EndUpdate;
@@ -4743,8 +4752,8 @@ begin
   BeginUpdate(false);
   try
     try
-      if (BuildItem=nil) and (LazarusIDE<>nil) then
-        LazarusIDE.MainBarSubTitle:=APackageName;
+      if (BuildItem=nil) and Assigned(OnMainTitleChange) then
+        OnMainTitleChange(APackageName); //LazarusIDE.MainBarSubTitle:=APackageName;
 
       // create external tool to run the compiler
       //DebugLn('TLazPackageGraph.CompilePackageFPMake');
@@ -4780,8 +4789,8 @@ begin
       end;
       Result:=mrOk;
     finally
-      if (BuildItem=nil) and (LazarusIDE<>nil) then
-        LazarusIDE.MainBarSubTitle:='';
+      if (BuildItem=nil) and Assigned(OnMainTitleChange) then
+        OnMainTitleChange(''); //LazarusIDE.MainBarSubTitle:='';
     end;
   finally
     PackageGraph.EndUpdate;
@@ -6178,12 +6187,9 @@ begin
   Result:=true;
   // check if package is open, installed or will be installed
   if (APackage.Installed<>pitNope) or (APackage.AutoInstall<>pitNope)
-  or APackage.Modified
-  or ( (APackage is TEditablePackage) and (TEditablePackage(APackage).Editor<>nil) )
-  or (APackage.HoldPackageCount>0) then
-  begin
+  or APackage.Modified or APackage.HasEditor or (APackage.HoldPackageCount>0)
+  then
     exit;
-  end;
   // check if used by project
   ADependency:=APackage.FirstUsedByDependency;
   while ADependency<>nil do begin
@@ -6589,7 +6595,7 @@ end;
 procedure TLazPackageGraph.OpenInstalledDependency(Dependency: TPkgDependency;
   InstallType: TPackageInstallType; var Quiet: boolean);
 var
-  BrokenPackage: TEditablePackage;
+  BrokenPackage: TLazPackage;
   CurResult: TModalResult;
   IsBasePkg: Boolean;
 begin
@@ -6598,7 +6604,7 @@ begin
     // a valid lpk file of the installed package can not be found
     IsBasePkg:=IsCompiledInBasePackage(Dependency.PackageName);
     // -> create a broken package
-    BrokenPackage:=TEditablePackage.CreateAndClear;
+    BrokenPackage:=NewPackageClass.CreateAndClear;
     with BrokenPackage do begin
       BeginUpdate('TLazPackageGraph.OpenInstalledDependency');
       try
@@ -6718,7 +6724,7 @@ end;
 procedure TLazPackageGraph.IteratePackages(Flags: TFindPackageFlags;
   Event: TIteratePackagesEvent);
 var
-  CurPkg: TEditablePackage;
+  CurPkg: TLazPackage;
   i: Integer;
 begin
   // iterate opened packages
@@ -6729,7 +6735,7 @@ begin
     // check autoinstall packages
     or ((fpfSearchInAutoInstallPckgs in Flags) and (CurPkg.AutoInstall<>pitNope))
     // check packages with opened editor
-    or ((fpfSearchInPckgsWithEditor in Flags) and (CurPkg.Editor<>nil))
+    or ((fpfSearchInPckgsWithEditor in Flags) and CurPkg.HasEditor)
     then begin
       Event(CurPkg);
     end;
@@ -6744,17 +6750,17 @@ procedure TLazPackageGraph.IteratePackagesSorted(Flags: TFindPackageFlags;
   Event: TIteratePackagesEvent);
 var
   ANode: TAVLTreeNode;
-  CurPkg: TEditablePackage;
+  CurPkg: TLazPackage;
 begin
   ANode:=FTree.FindLowest;
   while ANode<>nil do begin
-    CurPkg:=TEditablePackage(ANode.Data);
+    CurPkg:=TLazPackage(ANode.Data);
     // check installed packages
     if ((fpfSearchInInstalledPckgs in Flags) and (CurPkg.Installed<>pitNope))
     // check autoinstall packages
     or ((fpfSearchInAutoInstallPckgs in Flags) and (CurPkg.AutoInstall<>pitNope))
     // check packages with opened editor
-    or ((fpfSearchInPckgsWithEditor in Flags) and (CurPkg.Editor<>nil))
+    or ((fpfSearchInPckgsWithEditor in Flags) and CurPkg.HasEditor)
     then
       Event(CurPkg);
     ANode:=FTree.FindSuccessor(ANode);

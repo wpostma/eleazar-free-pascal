@@ -44,6 +44,29 @@ const
   ProjDescNameEmpty = 'Empty';
 
 type
+  TLazProjectFile = class;
+
+  { TLazUnitEditorInfo }
+{
+  TLazUnitEditorInfo = class
+  private
+  protected
+    FUnitInfo: TLazProjectFile;
+  public
+    constructor Create(aUnitInfo: TLazProjectFile);
+  end;
+}
+  { TUnitEditorInfoList }
+{
+  TLazUnitEditorInfoList = class
+  private
+  protected
+    FList: TFPList;
+    FUnitInfo: TLazProjectFile;
+  public
+    constructor Create(aUnitInfo: TLazProjectFile);
+  end;
+}
   { TLazProjectFile }
 
   TLazProjectFile = class(TIDEOwnedFile)
@@ -56,7 +79,8 @@ type
   public
     constructor Create;
     destructor Destroy; override;
-    procedure SetSourceText(const SourceText: string; Beautify: boolean = false); virtual; abstract; // sets corresponding codetool buffer and source editor, clears undo history
+    // sets corresponding codetool buffer and source editor, clears undo history
+    procedure SetSourceText(const SourceText: string; Beautify: boolean = false); virtual; abstract;
     function GetSourceText: string; virtual; abstract;
     procedure ClearModifieds; virtual; abstract;
   public
@@ -626,6 +650,8 @@ type
     function GetTitle: string; virtual; abstract; // Title with macros resolved
     function GetDefaultTitle: string; // extract name from lpi file name
     function GetTitleOrName: string; // GetTitle, if this is '' then GetDefaultTitle
+    function UnitInfoWithFilename(const AFilename: string;
+        SearchFlags: TProjectFileSearchFlags): TLazProjectFile; virtual; abstract;
   public
     property ActiveBuildModeID: string read GetActiveBuildModeID
                                        write SetActiveBuildModeID;
@@ -1635,6 +1661,17 @@ begin
   LUIncreaseChangeStamp(FSessionChangeStamp);
 end;
 
+{
+constructor TLazUnitEditorInfo.Create(aUnitInfo: TLazProjectFile);
+begin
+  FUnitInfo:=aUnitInfo;
+end;
+
+constructor TLazUnitEditorInfoList.Create(aUnitInfo: TLazProjectFile);
+begin
+  FUnitInfo:=aUnitInfo;
+end;
+}
 { TLazProjectFile }
 
 procedure TLazProjectFile.SetIsPartOfProject(const AValue: boolean);

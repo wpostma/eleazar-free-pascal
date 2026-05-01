@@ -2401,11 +2401,6 @@ msgstr "Derintuvė"
 msgid "Editor"
 msgstr "Rengyklė"
 
-#: lazarusidestrconsts.dlggroupenvironment
-msgctxt "lazarusidestrconsts.dlggroupenvironment"
-msgid "Environment"
-msgstr "Aplinka"
-
 #: lazarusidestrconsts.dlggroupundo
 msgid "Group Undo"
 msgstr "Grupinis grąžinimas"
@@ -5351,10 +5346,6 @@ msgstr "Pamiršti pakeitimus?"
 msgid "Abort all loading"
 msgstr "Nutraukti visą įkėlimo procesą"
 
-#: lazarusidestrconsts.lisaborted
-msgid "Aborted"
-msgstr "Nutraukta"
-
 #: lazarusidestrconsts.lisabortloadingproject
 msgid "Abort loading project"
 msgstr "Nutraukti projekto įkrovą"
@@ -5689,18 +5680,17 @@ msgstr "Pažymėtus elementus visada piešti kaip pažymėtus"
 msgid "Always ignore"
 msgstr "Nepaisyti visada"
 
+#: lazarusidestrconsts.lisalwaysopensymlink
+msgid "Always Open Symlink"
+msgstr ""
+
+#: lazarusidestrconsts.lisalwaysopentarget
+msgid "Always Open Target"
+msgstr ""
+
 #: lazarusidestrconsts.lisamacrowiththisnamealreadyexists
 msgid "A macro with this name already exists."
 msgstr "Jau yra makrokomanda tokiu pat pavadinimu."
-
-#: lazarusidestrconsts.lisambiguousfilefound
-msgid "Ambiguous file found"
-msgstr "Rastas neaiškus failas"
-
-#: lazarusidestrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
-#, object-pascal-format
-msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
-msgstr "Rastas neaiškus failas: „%s“%sŠis failas gali būti supainiotas su „%s“%sIštrinti neaiškųjį failą?"
 
 #: lazarusidestrconsts.lisanchorbottomtobottomside
 msgid "Anchor bottom side to bottom side of sibling. Use BorderSpacing to set a distance. BorderSpacing of sibling is ignored."
@@ -5930,13 +5920,13 @@ msgstr "Galimos projekto darymo veiksenos:"
 msgid "Make backup of changed files"
 msgstr "Daryti pakitusių failų rezervines kopijas"
 
-#: lazarusidestrconsts.lisbackupfilefailed
-msgid "Backup file failed"
-msgstr "Nepavyko padaryti failo atsarginę kopiją"
-
 #: lazarusidestrconsts.lisbackuphint
 msgid "Creates a Backup directory under project directory"
 msgstr "Projekto aplanke bus sukurtas aplankas atsarginėms kopijoms"
+
+#: lazarusidestrconsts.lisbasepkg
+msgid "Base package, cannot be uninstalled"
+msgstr ""
 
 #: lazarusidestrconsts.lisbddchangingthepackagenameorversionbreaksdependencies
 #, object-pascal-format
@@ -6092,10 +6082,6 @@ msgstr "Daryti"
 msgid "Build Date"
 msgstr ""
 
-#: lazarusidestrconsts.lisbuildide
-msgid "Build IDE"
-msgstr "Daryti IKA"
-
 #: lazarusidestrconsts.lisbuildidewithpackages
 #, fuzzy
 #| msgid "build IDE with packages"
@@ -6105,10 +6091,6 @@ msgstr "kartu su IKA daryti ir paketus"
 #: lazarusidestrconsts.lisbuilding
 msgid "Building"
 msgstr "Daroma"
-
-#: lazarusidestrconsts.lisbuildinglazarusfailed
-msgid "Building Lazarus failed"
-msgstr "Lazarus darymas nepavyko"
 
 #: lazarusidestrconsts.lisbuildmode
 #, object-pascal-format
@@ -6188,21 +6170,6 @@ msgstr "Nepavyksta sukurti failą „%s“"
 msgid "Cannot delete last mode."
 msgstr ""
 
-#: lazarusidestrconsts.liscannotexecute
-#, object-pascal-format
-msgid "cannot execute \"%s\""
-msgstr "nepavyksta paleisti „%s“"
-
-#: lazarusidestrconsts.liscannotfind
-#, object-pascal-format
-msgid "Cannot find %s"
-msgstr "Nepavyko rasti „%s“"
-
-#: lazarusidestrconsts.liscannotfindexecutable
-#, object-pascal-format
-msgid "cannot find executable \"%s\""
-msgstr "nepavyko rasti vykdomojo failo „%s“"
-
 #: lazarusidestrconsts.liscannotfindlazarusstarter
 #, object-pascal-format
 msgid "Cannot find Lazarus starter:%s%s"
@@ -6230,11 +6197,6 @@ msgstr "Derinimo ar kompiliavimo metu negalima patikrinti kompiliatoriaus."
 #: lazarusidestrconsts.liscanonlychangetheclassoftcomponents
 msgid "Can only change the class of TComponents."
 msgstr "Galima keisti tik TComponent-ų klasę."
-
-#: lazarusidestrconsts.liscantfindavalidppu
-#, object-pascal-format
-msgid "Can't find a valid %s.ppu"
-msgstr "Nepavyko rasti tinkamo „%s.ppu“"
 
 #: lazarusidestrconsts.liscaptioncomparefiles
 msgid "Compare files (not for creating patches)"
@@ -6734,17 +6696,6 @@ msgctxt "lazarusidestrconsts.lischeckfordiskfilechangesviacontent"
 msgid "Check for disk file changes via content rather than timestamp"
 msgstr "Ar pakito failas diske spręsti pagal pakitusį jo turinį, o ne datą"
 
-#: lazarusidestrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
-#, object-pascal-format
-msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
-msgstr ". Patikrinit ar paketas „%s“ kuria „%s.ppu“, ar niekas netrina šio failo, du paketai neturi prieigos prie modulio pirminio kodo."
-
-#: lazarusidestrconsts.lischeckifpackageisinthedependencies
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischeckifpackageisinthedependencies"
-msgid ". Check if package %s is in the dependencies"
-msgstr ". Patikrinkit ar paketas „%s“ yra priklausomybių sąraše"
-
 #: lazarusidestrconsts.lischeckifthenexttokeninsourceisanendandifnotreturnsl
 msgid "Check if the next token in source is an \"end\" and if not return \"LineEnding + end; + LineEnding\"."
 msgstr "Tikrina ar tolimesnė leksema yra „end“, jei ne tai grąžina „LineEnding + end; + LineEnding“."
@@ -6752,12 +6703,6 @@ msgstr "Tikrina ar tolimesnė leksema yra „end“, jei ne tai grąžina „Lin
 #: lazarusidestrconsts.lischeckoptions
 msgid "Check options"
 msgstr "Tikrinimo parinktys"
-
-#: lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme"
-msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
-msgstr ". Patikrinkit paketo „%s“ paieškos kelią, bandykite išvalyti ir daryti iš naujo, patikrinkite „uses“ sekcijas „implementation“ skyriuje."
 
 #: lazarusidestrconsts.lischeckthenexttokeninsourceandaddasemicolonifneeded
 msgid "Check the next token in source and add a semicolon if needed."
@@ -6961,10 +6906,6 @@ msgstr "Paprasta sintaksė (pvz.: * vietoje .*)"
 msgid "&Clean all"
 msgstr "Visiškas apvalymas"
 
-#: lazarusidestrconsts.liscleanlazarussource
-msgid "Clean Lazarus Source"
-msgstr "Apvalyti Lazarus aplankus"
-
 #: lazarusidestrconsts.liscleanonlyonce
 #, fuzzy
 #| msgid "Switch after building to automatically"
@@ -6987,11 +6928,6 @@ msgstr ""
 #: lazarusidestrconsts.liscleanupmode
 msgid "Clean up mode"
 msgstr ""
-
-#: lazarusidestrconsts.liscleanuppackage
-#, object-pascal-format
-msgid "Clean up package \"%s\"."
-msgstr "Apvalyti paketą „%s“."
 
 #: lazarusidestrconsts.liscleanupunitpath
 msgid "Clean up unit path?"
@@ -7785,16 +7721,6 @@ msgstr ""
 msgid "Compiler"
 msgstr "Kompiliatorius"
 
-#: lazarusidestrconsts.liscompilercfgismissing
-#, object-pascal-format
-msgid "%s is missing."
-msgstr ""
-
-#: lazarusidestrconsts.liscompilerdoesnotsupporttarget
-#, object-pascal-format
-msgid "Compiler \"%s\" does not support target %s-%s"
-msgstr "„%s“ kompiliatorius nepalaiko paskirties %s-%s"
-
 #: lazarusidestrconsts.liscompilermessagesfilenotfound
 #, object-pascal-format
 msgid "Compiler messages file not found:%s%s"
@@ -7816,10 +7742,6 @@ msgstr "Kompiliuojama"
 #: lazarusidestrconsts.liscompilewithprojectsettings
 msgid "Compile with project settings"
 msgstr ""
-
-#: lazarusidestrconsts.liscompilewithvdformoredetailscheckforduplicates
-msgid "Compile with -vd for more details. Check for duplicates."
-msgstr "Kompiliuokite naudodami raktą „-vd“, tuo būdų sužinosite daugiau informacijos. Patikrinkite ar nėra dublikatų."
 
 #: lazarusidestrconsts.liscompiling
 #, object-pascal-format
@@ -8114,14 +8036,10 @@ msgstr "*** Konvertavimo metu aptikta daugiau modulių konvertavimui ***"
 msgid "*** Converting unit files belonging to project/package ***"
 msgstr "*** Konvertuojami projektui ar paketui priklausantys modulio failai ***"
 
-#: lazarusidestrconsts.lisconvdelphierror
+#: lazarusidestrconsts.lisconvdelphiconvertingunit
 #, object-pascal-format
-msgid "Error=\"%s\""
-msgstr "Klaida = „%s“"
-
-#: lazarusidestrconsts.lisconvdelphiexceptionduringconversion
-msgid "Exception happened during unit conversion. Continuing with form files of already converted units..."
-msgstr "Konvertuojant modulį įvyko išimtinė situacija. Toliau einama prie modulių, kurie jau konvertuoti, formų failų…"
+msgid "Converting unit \"%s\""
+msgstr ""
 
 #: lazarusidestrconsts.lisconvdelphifailedconvertingunit
 msgid "Failed converting unit"
@@ -9095,10 +9013,6 @@ msgstr "&Pašalinti visus"
 msgid "Delete all these files?"
 msgstr "Pašalinti visus šiuos failus?"
 
-#: lazarusidestrconsts.lisdeleteambiguousfile
-msgid "Delete ambiguous file?"
-msgstr "Ištrinti neaiškųjį failą?"
-
 #: lazarusidestrconsts.lisdeletemacro
 #, object-pascal-format
 msgid "Delete macro \"%s\"?"
@@ -9140,11 +9054,23 @@ msgstr "Skirtukas yra kabliataškis."
 msgid "Delphi compatible resources. Recommended."
 msgstr "Su „Delphi“ suderinami ištekliai. Rekomenduojama."
 
+#: lazarusidestrconsts.lisdesignerhasunsavedchanges
+msgid "Designer has unsaved changes"
+msgstr ""
+
+#: lazarusidestrconsts.lisdesigntimeonlypkg
+msgid "Designtime-only package"
+msgstr ""
+
 #: lazarusidestrconsts.lisdesigntimepackagesaddcomponentsandmenuitemstotheid
 #, fuzzy
 #| msgid "\"Design time\" packages add components and menu items to the IDE. They can be used by projects, but are not compiled into the project. The compiler will not find units of this package when compiling the project."
 msgid "\"Design time\" packages add components and menu items to the IDE. They can be used by projects but are not compiled into the project. The compiler will not find units of this package when compiling the project."
 msgstr "Konstravimo režimo paketa į IKA prideda komponenčių ir meniu elementų. Juos gali naudoti projektai, tačiau jie nekompiliuojai į projektą. Kompiliuojant projektą kompiliatorius neras šio paketo modulių."
+
+#: lazarusidestrconsts.lisdesigntimeruntimepkg
+msgid "Designtime/runtime package"
+msgstr ""
 
 #: lazarusidestrconsts.lisdesktops
 msgid "Desktops ..."
@@ -9232,11 +9158,6 @@ msgstr "Aplankas: "
 #, object-pascal-format
 msgid "Directory \"%s\" not found."
 msgstr "Nepavyko rasti aplanko „%s“."
-
-#: lazarusidestrconsts.lisdirectorynotfound2
-#, object-pascal-format
-msgid "directory %s not found"
-msgstr "nepavyko rasti aplanko „%s“"
 
 #: lazarusidestrconsts.lisdirectorywheretheideputsthepofiles
 msgid "Directory where the IDE puts the .po files"
@@ -9515,11 +9436,6 @@ msgstr "Dubliuojasi pirminiai kodai. Kažkurį reikia pašalinti arba užtikrint
 msgid "Duplicate Unit"
 msgstr "Modulis dubliuojais"
 
-#: lazarusidestrconsts.lisduplicateunitin
-#, object-pascal-format, fuzzy, badformat
-msgid "Duplicate unit \"%s\" in \"%s\""
-msgstr "„%1:s“ rastas modulio „%0:s“ dublikatas"
-
 #: lazarusidestrconsts.lisdynpkgamounttoscrollin
 msgid "Amount to scroll in"
 msgstr ""
@@ -9702,11 +9618,6 @@ msgstr ""
 msgid "Enabled only for packages."
 msgstr "Įgalinti tik paketams."
 
-#: lazarusidestrconsts.lisenableflaguseunitofunitinpackage
-#, object-pascal-format, fuzzy, badformat
-msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
-msgstr ". Įgalinkit paketo „%1:s“ modulio „%0:s“ žymę „Naudoti modulį“"
-
 #: lazarusidestrconsts.lisenablei18nforlfm
 msgid "Enable I18N for LFM"
 msgstr "„LFM“-ui įgalinti internacionalizaciją"
@@ -9795,10 +9706,6 @@ msgstr "Klaida: "
 #: lazarusidestrconsts.liserrorcreatingfile
 msgid "Error creating file"
 msgstr "Klaida kuriant failą"
-
-#: lazarusidestrconsts.liserrordeletingfile
-msgid "Error deleting file"
-msgstr "Nepavyko ištrinti failą"
 
 #: lazarusidestrconsts.liserrorin
 #, object-pascal-format
@@ -9899,10 +9806,6 @@ msgstr "Klaida skaitant XML"
 msgid "Error reading xml file \"%s\"%s%s"
 msgstr "Įvyko klaida skaitant XML failą „%s“%s%s"
 
-#: lazarusidestrconsts.liserrorrenamingfile
-msgid "Error renaming file"
-msgstr "Nepavyko pervadinti failą"
-
 #: lazarusidestrconsts.liserrors
 msgctxt "lazarusidestrconsts.liserrors"
 msgid "Errors"
@@ -9960,16 +9863,6 @@ msgstr "„%s“ išbrauktas vykdymo metu"
 msgid "Excludes for * and ** in unit and include search paths"
 msgstr ""
 
-#: lazarusidestrconsts.lisexecutableisadirectory
-#, object-pascal-format
-msgid "executable \"%s\" is a directory"
-msgstr "vykdomasis failas „%s“ yra aplankas"
-
-#: lazarusidestrconsts.lisexecutablelacksthepermissiontorun
-#, object-pascal-format
-msgid "executable \"%s\" lacks the permission to run"
-msgstr "nėra leidimo paleisti vykdomąjį failą „%s“"
-
 #: lazarusidestrconsts.lisexecuteafter
 msgid "Execute After"
 msgstr ""
@@ -9991,11 +9884,6 @@ msgstr ""
 msgctxt "lazarusidestrconsts.lisexit"
 msgid "Exit"
 msgstr "Išeiti"
-
-#: lazarusidestrconsts.lisexitcode
-#, object-pascal-format
-msgid "Exit code %s"
-msgstr "Baigimo kodas „%s“"
 
 #: lazarusidestrconsts.lisexpand
 msgid "Expand"
@@ -10114,13 +10002,20 @@ msgstr "Nepavyko pridėti neunikalių išteklių: %d"
 msgid "Failed to create Application Bundle for \"%s\""
 msgstr "Nepavyko sukurti „%s“ programą-ryšulį"
 
+#: lazarusidestrconsts.lisfailedtocreatetheconfigurationdirectory
+#, object-pascal-format
+msgid ""
+"Failed to create the configuration directory:\n"
+"%s\n"
+"\n"
+"The path may contain reserved characters or you may not have permissions.\n"
+"\n"
+"It can be specified by the command line parameter \"--pcp\" or in the file \"lazarus.cfg\"."
+msgstr ""
+
 #: lazarusidestrconsts.lisfailedtoloadfoldstat
 msgid "Failed to load fold state"
 msgstr "Nepavyko įkelti suskleidimo būsenos"
-
-#: lazarusidestrconsts.lisfailedtoresolvemacros
-msgid "failed to resolve macros"
-msgstr "nepavyko nustatyti makrokomandų"
 
 #: lazarusidestrconsts.lisfailedtosavefile
 msgid "Failed to save file."
@@ -10194,14 +10089,6 @@ msgstr "Failas „%s“ pakeistas. Įrašyti?"
 msgid "File has no project"
 msgstr "Objekto faile nėra"
 
-#: lazarusidestrconsts.lisfileisdirectory
-msgid "File is directory"
-msgstr "Failas yra aplankas"
-
-#: lazarusidestrconsts.lisfileisnotanexecutable
-msgid "File is not an executable"
-msgstr "Failas nėra vykdomasis"
-
 #: lazarusidestrconsts.lisfileisvirtual
 #, object-pascal-format
 msgid "File \"%s\" is virtual."
@@ -10210,19 +10097,6 @@ msgstr "Failas „%s“ yra virtualus."
 #: lazarusidestrconsts.lisfilenamestyle
 msgid "Filename Style"
 msgstr "Failo pavadinimo stilius"
-
-#: lazarusidestrconsts.lisfilenotfound
-msgid "File not found"
-msgstr "Failas nerastas"
-
-#: lazarusidestrconsts.lisfilenotfound3
-#, object-pascal-format
-msgid "file %s not found"
-msgstr "failas „%s“ nerastas"
-
-#: lazarusidestrconsts.lisfilenotfound4
-msgid "file not found"
-msgstr "failas nerastas"
 
 #: lazarusidestrconsts.lisfilenotfound5
 #, object-pascal-format
@@ -10465,11 +10339,6 @@ msgstr "Formato klaida"
 msgid "For Windows"
 msgstr "Dėl „Windows“"
 
-#: lazarusidestrconsts.lisfoundversionexpected
-#, object-pascal-format
-msgid "Found version %s, expected %s"
-msgstr "Rasta versija „%s“, tikėtasi „%s“"
-
 #: lazarusidestrconsts.lisfpcmessagefile2
 msgid "FPC message file:"
 msgstr "„FPC“ pranešimų failas:"
@@ -10574,7 +10443,7 @@ msgstr ""
 
 #: lazarusidestrconsts.lisfppkgfpcmkcfgtooold
 #, object-pascal-format
-msgid "The fpcmkcfg configuration tool it too old [%s]."
+msgid "The fpcmkcfg configuration tool is too old [%s]."
 msgstr ""
 
 #: lazarusidestrconsts.lisfppkginstallationpath
@@ -10621,11 +10490,6 @@ msgstr "Rėmelis"
 #: lazarusidestrconsts.lisfrbackwardsearch
 msgid "&Backward search"
 msgstr "Ieškoti a&tgal"
-
-#: lazarusidestrconsts.lisfreeingbufferlines
-#, object-pascal-format
-msgid "freeing buffer lines: %s"
-msgstr "valomos buferio eilutės: %s"
 
 #: lazarusidestrconsts.lisfreepascalcompilermessages
 msgid "Free Pascal Compiler messages"
@@ -10884,10 +10748,6 @@ msgstr "Užuomina: numatytąją vertę galima apibrėžti sąlygose"
 msgid "A hint at property's name shows its description."
 msgstr "Ties savybe rodomas sufleris pateiks jos aprašymą."
 
-#: lazarusidestrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
-msgid "Hint: Check if two packages contain a unit with the same name."
-msgstr "Užuomina: Tikrinti ar du paketai turi modulius tuo pačiu pavadinimu."
-
 #: lazarusidestrconsts.lishintclickonshowoptionstofindoutwhereinheritedpaths
 msgid "Hint: Click on \"Show Options\" to find out where inherited paths are coming from."
 msgstr "Patarimas: spustelėjus „Rodyti parinktis“ kur veda paveldėti keliai."
@@ -11118,10 +10978,6 @@ msgstr "Atsiklausti ar įrašyti sesijos informaciją tik jei ji pakito."
 msgid "If you want to use two different Lazarus versions you must start the second Lazarus with the command line parameter primary-config-path or pcp.%sFor example:"
 msgstr "Naudojant dvi „Lazarus“ laidas, antrasis „Lazarus“ turi būti startuojamas naudojant komandinės eilutės parametrą „primary-config-path“ (arba „pcp“).%sPavyzdžiui:"
 
-#: lazarusidestrconsts.lisignoreall
-msgid "Ignore all"
-msgstr "Visada ignoruoti"
-
 #: lazarusidestrconsts.lisignoreuseasancestor
 #, object-pascal-format
 msgid "Ignore, use %s as ancestor"
@@ -11192,11 +11048,6 @@ msgstr "Įterpimo keliai"
 #: lazarusidestrconsts.lisincluderecursive
 msgid "Include, recursive"
 msgstr ""
-
-#: lazarusidestrconsts.lisincompatibleppu
-#, object-pascal-format
-msgid ", incompatible ppu=%s"
-msgstr ", nesuderinamas ppu=%s"
 
 #: lazarusidestrconsts.lisincorrectconfigurationdirectoryfound
 msgid "Incorrect configuration directory found"
@@ -11460,16 +11311,6 @@ msgstr "Klaidingas filtras"
 msgid "Invalid line, column in message%s%s"
 msgstr "Klaidinga eilutė, stulpelis pranešime%s%s"
 
-#: lazarusidestrconsts.lisinvalidmacrosin
-#, object-pascal-format
-msgid "Invalid macros in \"%s\""
-msgstr "„%s“ turi klaidingą makrokomandą"
-
-#: lazarusidestrconsts.lisinvalidmacrosinexternaltool
-#, object-pascal-format, fuzzy, badformat
-msgid "Invalid macros \"%s\" in external tool \"%s\""
-msgstr "Išorės įrankyje „%1:s“ yra klaidingų makrokomandų „%0:s“"
-
 #: lazarusidestrconsts.lisinvalidmacrothemacromustbeapascalidentifie
 #, object-pascal-format
 msgid "Invalid macro \"%s\". The macro name must be a Pascal identifier."
@@ -11518,11 +11359,6 @@ msgstr "Klaidingas skelbimo aplankas"
 msgid "Invalid selection"
 msgstr "Klaidingas žymėjimas"
 
-#: lazarusidestrconsts.lisinvalidversionin
-#, object-pascal-format
-msgid "invalid version in %s"
-msgstr "„%s“ nurodyta klaidinga laida"
-
 #: lazarusidestrconsts.lisisalreadypartoftheproject
 #, object-pascal-format
 msgid "%s is already part of the Project."
@@ -11537,10 +11373,6 @@ msgstr "Projekto pavadinimas „%s“ yra klaidingas.%sNurodykite kitokį pavadi
 #, object-pascal-format
 msgid "%s is a %s.%sThis circular dependency is not allowed."
 msgstr "„%s“ yra „%s“.%sŠio priklausomybių rato neturi būti."
-
-#: lazarusidestrconsts.lisisddirectorynotfound
-msgid "directory not found"
-msgstr "aplankas nerastas"
 
 #: lazarusidestrconsts.lisissues
 msgid "Issues"
@@ -12060,10 +11892,6 @@ msgstr "Prieš darant reikalauti patvirtinimo"
 msgid "Confirm deletion"
 msgstr "Trynimo patvirtinimas"
 
-#: lazarusidestrconsts.lislazbuilddebugide
-msgid "Debug IDE"
-msgstr "Derinama IKA"
-
 #: lazarusidestrconsts.lislazbuilddefines
 #, fuzzy
 #| msgid "Defines"
@@ -12082,11 +11910,6 @@ msgstr "Keisti apibrėžtis"
 #: lazarusidestrconsts.lislazbuildeditlistofdefineswhichcanbeusedbyanyprofile
 msgid "Edit list of defines which can be used by any profile"
 msgstr "Keisti apibrėžčių sąrašą. Jas galima naudoti bet kokiame profilyje"
-
-#: lazarusidestrconsts.lislazbuilderrorwritingfile
-msgctxt "lazarusidestrconsts.lislazbuilderrorwritingfile"
-msgid "Error writing file"
-msgstr "Klaida rašant į failą"
 
 #: lazarusidestrconsts.lislazbuildisnoninteractiveabortingnow
 #, object-pascal-format
@@ -12112,14 +11935,6 @@ msgstr "Įdėti naują profilį"
 #: lazarusidestrconsts.lislazbuildnewprofinfo
 msgid "Current build options will be associated with:"
 msgstr "Veikiamosios darymo parinktys bus susietos su:"
-
-#: lazarusidestrconsts.lislazbuildnormalide
-msgid "Normal IDE"
-msgstr "Įprasta IKA"
-
-#: lazarusidestrconsts.lislazbuildoptimizedide
-msgid "Optimized IDE"
-msgstr "Optimizuota IKA"
 
 #: lazarusidestrconsts.lislazbuildoptions
 #, fuzzy
@@ -12185,11 +12000,6 @@ msgstr "Daryti aplanke:"
 msgid "Target OS:"
 msgstr "Skirtas OS:"
 
-#: lazarusidestrconsts.lislazbuildunabletowritefile
-#, object-pascal-format
-msgid "Unable to write file \"%s\":%s"
-msgstr "Nepavyko rašyti į failą „%s“:%s"
-
 #: lazarusidestrconsts.lislazbuildupdaterevinc
 msgctxt "lazarusidestrconsts.lislazbuildupdaterevinc"
 msgid "Update revision.inc"
@@ -12199,10 +12009,9 @@ msgstr "Naujinti „revision.inc“"
 msgid "Update revision info in \"About Lazarus\" dialog"
 msgstr "Naujinti dialoge „Apie Lazarus“ pateikiamą informaciją apie laidą"
 
-#: lazarusidestrconsts.lislazcleanupbuildall
-msgctxt "lazarusidestrconsts.lislazcleanupbuildall"
-msgid "Clean Up + Build all"
-msgstr "Išvalyti + Daryti viską"
+#: lazarusidestrconsts.lislazpkg
+msgid "Package distributed with Lazarus"
+msgstr ""
 
 #: lazarusidestrconsts.lisldaddlinktoinherited
 msgid "Add link to inherited"
@@ -12262,6 +12071,10 @@ msgstr "Sutapdinti kairiuosius kraštus"
 #: lazarusidestrconsts.lisleftspaceequally
 msgid "Left space equally"
 msgstr "Tolygiai rikiuoti pagal kairiuosius kraštus"
+
+#: lazarusidestrconsts.lislegend
+msgid "Legend"
+msgstr ""
 
 #: lazarusidestrconsts.lisless
 msgctxt "lazarusidestrconsts.lisless"
@@ -12437,10 +12250,6 @@ msgctxt "lazarusidestrconsts.lismakecurrent"
 msgid "Current"
 msgstr "Veikiamasis"
 
-#: lazarusidestrconsts.lismakenotfound
-msgid "Make not found"
-msgstr "Nerastas Make"
-
 #: lazarusidestrconsts.lismakeresourcestring
 msgid "Make ResourceString"
 msgstr "Kurti išteklių eilutę"
@@ -12510,10 +12319,6 @@ msgstr "Teksto konstanta pirminiame kode"
 #: lazarusidestrconsts.lismakeresstrstringswithsamevalue
 msgid "Strings with same value:"
 msgstr "Eilutės su tokia pat verte:"
-
-#: lazarusidestrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
-msgid "Make sure all ppu files of a package are in its output directory."
-msgstr "Pasirūpinkite, kad visi paketo „ppu“ failai būtų jo išvesties aplanke."
 
 #: lazarusidestrconsts.lismanagesourceeditors
 msgid "Manage Source Editors ..."
@@ -13977,19 +13782,9 @@ msgstr "Pranešimų langas"
 msgid "Method class not found"
 msgstr "Nerasta metodo klasė"
 
-#: lazarusidestrconsts.lismissingdirectory
-#, object-pascal-format
-msgid "missing directory \"%s\""
-msgstr "trūkstamas aplankas „%s“"
-
 #: lazarusidestrconsts.lismissingevents
 msgid "Missing Events"
 msgstr "Trūksta įvykių"
-
-#: lazarusidestrconsts.lismissingexecutable
-#, object-pascal-format
-msgid "missing executable \"%s\""
-msgstr "trūkstamas vykdomasis failas „%s“"
 
 #: lazarusidestrconsts.lismissingidentifiers
 msgid "Missing identifiers"
@@ -14399,10 +14194,6 @@ msgstr "Spalvos pranešimuose"
 msgid "Multiple directories are separated with semicolons"
 msgstr "Aplankai atskiriami dvitaškiais"
 
-#: lazarusidestrconsts.lismultiplepack
-msgid ", multiple packages: "
-msgstr ", daugelis paketų:"
-
 #: lazarusidestrconsts.lismvsavemessagestofiletxt
 msgid "Save messages to file (*.txt)"
 msgstr "Įrašyti pranešimus faile (*.txt)"
@@ -14635,14 +14426,6 @@ msgctxt "lazarusidestrconsts.lisnotebooktabpostop"
 msgid "Top"
 msgstr "Viršun"
 
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
-msgid "NOTE: Could not create Define Template for Free Pascal Sources"
-msgstr "Pastaba: nepavyko sukurti „Define“ šablono, skirto Free Pascal pirminiam kodui"
-
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
-msgid "NOTE: Could not create Define Template for Lazarus Sources"
-msgstr "Pastaba: nepavyko sukurti „Define“ šablono, skirto Lazarus pirminiam kodui"
-
 #: lazarusidestrconsts.lisnotemplateselected
 msgid "no template selected"
 msgstr "šablonas nepažymėtas"
@@ -14691,15 +14474,6 @@ msgstr "kelias iki objekto"
 #: lazarusidestrconsts.lisofeswitchtoobjectinspectorfavoritestab
 msgid "Switch to Object Inspector Favorites tab"
 msgstr "Pereiti į objektų inspektoriaus kortelę „Mėgiamiausi“"
-
-#: lazarusidestrconsts.lisofpackage
-#, object-pascal-format
-msgid " of package %s"
-msgstr " paketo „%s“"
-
-#: lazarusidestrconsts.lisoftheprojectinspector
-msgid " of the Project Inspector"
-msgstr " projekto inspektoriaus"
 
 #: lazarusidestrconsts.lisoifaddtofavoriteproperties
 msgid "Add to favorite properties"
@@ -15019,6 +14793,11 @@ msgstr ""
 msgid "Override the project widgetset. For example: %s. Default: %s."
 msgstr ""
 
+#: lazarusidestrconsts.lisoverwritedesignerchangesanyway
+#, object-pascal-format
+msgid "Unsaved designer changes for file \"%s\" will be lost. Overwrite anyway?"
+msgstr ""
+
 #: lazarusidestrconsts.lisownerisalreadyusedbytreadertwriterpleasechooseanot
 msgid "'Owner' is already used by TReader/TWriter. Please choose another name."
 msgstr "Klasėje „TReader“/„TWriter“ jau naudojamas „Owner“. Rinkitės kitokį pavadinimą."
@@ -15031,11 +14810,6 @@ msgstr "Paketas"
 #, object-pascal-format
 msgid "package %s"
 msgstr "paketas %s"
-
-#: lazarusidestrconsts.lispackage3
-#, object-pascal-format
-msgid ", package %s"
-msgstr ", paketas „%s“"
 
 #: lazarusidestrconsts.lispackageinfo
 msgid "Package info"
@@ -15053,10 +14827,6 @@ msgstr "Paketo pavadinimas prasideda…"
 #: lazarusidestrconsts.lispackagenamecontains
 msgid "Package name contains ..."
 msgstr "Paketo pavadinime yra…"
-
-#: lazarusidestrconsts.lispackageneedsanoutputdirectory
-msgid "Package needs an output directory."
-msgstr "Paketui reikia išvesties aplanko."
 
 #: lazarusidestrconsts.lispackageneedsinstallation
 msgid "Package needs installation"
@@ -15106,11 +14876,6 @@ msgstr "Panika"
 #: lazarusidestrconsts.lisparsed
 msgid ", parsed "
 msgstr ", nagrinėtas "
-
-#: lazarusidestrconsts.lisparser
-#, object-pascal-format
-msgid "parser \"%s\": %s"
-msgstr "analizatorius „%s“: %s"
 
 #: lazarusidestrconsts.lisparsers
 msgid "Parsers:"
@@ -16127,6 +15892,10 @@ msgctxt "lazarusidestrconsts.lispkgmgrremove"
 msgid "remove"
 msgstr "pašalinti"
 
+#: lazarusidestrconsts.lispkgoverlayinfo
+msgid "Additional information is indicated by the following overlays:"
+msgstr ""
+
 #: lazarusidestrconsts.lispkgselectapackage
 msgid "Select a package"
 msgstr "Parinkite paketą"
@@ -16145,6 +15914,14 @@ msgstr "Projektas keičia šių projektų išvesties aplankus.%sDaugiau informac
 #: lazarusidestrconsts.lispkgthisfileisnotinanyloadedpackage
 msgid "This file is not in any loaded package."
 msgstr "Failas nerastas nė viename įkeltame pakete."
+
+#: lazarusidestrconsts.lispkgtobeinstalled
+msgid "Package will be installed with next IDE rebuild"
+msgstr ""
+
+#: lazarusidestrconsts.lispkgtobeuninstalled
+msgid "Package will be uninstalled with next IDE rebuild (unless needed by an installed package)"
+msgstr ""
 
 #: lazarusidestrconsts.lispkgunabletoreadpackagefileerror
 #, object-pascal-format
@@ -16288,16 +16065,6 @@ msgstr "Pozicija"
 #, object-pascal-format
 msgid "%s (position outside of source)"
 msgstr "%s (pozicija už pirminio kodo ribų)"
-
-#: lazarusidestrconsts.lisppuinwrongdirectory
-#, object-pascal-format
-msgid "ppu in wrong directory=%s."
-msgstr "„ppu“ ne tame aplanke „%s“."
-
-#: lazarusidestrconsts.lisppunotfoundcheckyourfpccfg
-#, object-pascal-format
-msgid "%s.ppu not found. Check your fpc.cfg."
-msgstr "Nepavyko rasti „%s.ppu“. Patikrinkite failą „fpc.cfg“."
 
 #: lazarusidestrconsts.lisprecedingword
 msgid "Preceding word"
@@ -16855,10 +16622,6 @@ msgstr "Pervadinti…"
 #: lazarusidestrconsts.lisrenamefile
 msgid "Rename file?"
 msgstr "Pervadinti failą?"
-
-#: lazarusidestrconsts.lisrenamefilefailed
-msgid "Rename file failed"
-msgstr "Nepavyko pervadinti failą"
 
 #: lazarusidestrconsts.lisrenameshowresult
 msgid "Show list of renamed Identifiers"
@@ -17874,10 +17637,6 @@ msgstr "Vidinė procedūra"
 msgid "Sub Procedure on same level"
 msgstr "Vidinė procedūra tame pačiame lygyje"
 
-#: lazarusidestrconsts.lissuccess
-msgid "Success"
-msgstr "Tvarka"
-
 #: lazarusidestrconsts.lissuccessfullyexported
 #, object-pascal-format
 msgid "Successfully exported to \"%s\"."
@@ -17940,10 +17699,6 @@ msgstr "Po komponentės pavadinimo užklausimo perjungti į parankinių kortelę
 #: lazarusidestrconsts.lissyntaxmode
 msgid "Syntax mode"
 msgstr "Sintaksės veiksena"
-
-#: lazarusidestrconsts.lissystemppunotfoundcheckyourfpccfg
-msgid "system.ppu not found. Check your fpc.cfg."
-msgstr "Nerastas „system.ppu“. Patikrinkite ar geras „fpc.cfg“."
 
 #: lazarusidestrconsts.listab
 msgid "Tab"
@@ -18345,11 +18100,6 @@ msgstr ""
 msgid "The path of \"make\" is not correct: \"%s\""
 msgstr "„make“ adresas nėra tinkamas: „%s“"
 
-#: lazarusidestrconsts.listheprogrammakewasnotfoundthistoolisneededtobuildla
-#, object-pascal-format
-msgid "The program \"make\" was not found.%sThis tool is needed to build Lazarus."
-msgstr "Nerasta programa „make“.%sŠi programa reikalinga Lazarus darymui."
-
 #: lazarusidestrconsts.listheprojectcompileroptionsandthedirectivesinthemain
 msgid "The project compiler options and the directives in the main source differ. For the new unit the mode and string type of the project options are used:"
 msgstr "Skiriasi projekto kompiliatoriaus parinktys ir direktyvos pagrindiniame pirminiame kode. Naujame projekte bus naudojami projekto parinkčių veiksena ir eilutės tipas:"
@@ -18408,11 +18158,6 @@ msgstr "Prieš darymą projektas turi būti įrašytas%sAplinkos parinktyse pari
 msgid "The project uses FPC resources which require at least FPC 2.4"
 msgstr ""
 
-#: lazarusidestrconsts.listheprojectusestargetosandcputhesystemppuforthistar
-#, object-pascal-format
-msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
-msgstr "Projekto paskirties operacinė sistema yra „%s“, procesorius – „%s“.%s„FPC“ dvejetainių failų aplankuose nepavyko rasti šiai paskirčiai skirto „system.ppu“ failo. %s Pasirūpinkite kad šios paskirties tipui būtų tinkamai įdiegtas „FPC“, bei faile „fpc.cfg“ būtų įrašyti tinkamų aplankų pavadinimai."
-
 #: lazarusidestrconsts.listheprojectwritesthedebugsymbolstoanexternalfilethe
 #, object-pascal-format
 msgid "The project writes the debug symbols to an external file. The \"%s\" supports only symbols within the executable."
@@ -18432,11 +18177,6 @@ msgstr "%sPapildomų pastabų apie šį pranešimą rasite adresu%s"
 #, object-pascal-format
 msgid "There are other files in the directory with the same name,%swhich only differ in case:%s%s%sDelete them?"
 msgstr "Aplanke yra failų, kurių pavadinimai%sskiriasi tik raidžių lygiais:%s%s%sJuos ištrinti?"
-
-#: lazarusidestrconsts.listhereisafilewiththesamenameandasimilarextension
-#, object-pascal-format
-msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
-msgstr "Rastas kitas failas tokiu pat pavadinimu bei panašiu plėtiniu.%sFailas: %s%sNeaiškusis failas: %s%sPašalinti neaiškųjį failą?"
 
 #: lazarusidestrconsts.listhereisalreadyabuildmodewiththisname
 msgid "There is already a build mode with this name."
@@ -18495,16 +18235,6 @@ msgstr "Modulis tokiu pavadinimu „%s“ jau yra. Paskalio identifikatoriai tur
 #, object-pascal-format
 msgid "There is a unit with the name \"%s\" in the project.%sPlease choose a different name"
 msgstr "Projekte jau yra modulis „%s“ tokiu pat pavadinimu.%sParinkite kitokį pavadinimą."
-
-#: lazarusidestrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
-#, object-pascal-format
-msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
-msgstr "„%s“ aplanke nėra failo „fpc.exe“. Įprastai darymo vykdomasis failas būna įdiegiamas kartu su FPC kompiliatoriumi."
-
-#: lazarusidestrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
-#, object-pascal-format
-msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
-msgstr ""
 
 #: lazarusidestrconsts.listheremustbeatleastonebuildmode
 msgid "There must be at least one build mode."
@@ -18580,11 +18310,6 @@ msgstr "Modulis „%s“ jau egzistuoja."
 msgid "The unit belongs to package %s."
 msgstr "Modulis priklauso paketui „%s“."
 
-#: lazarusidestrconsts.listheunitexiststwiceintheunitpathofthe
-#, object-pascal-format
-msgid "The unit %s exists twice in the unit path of the %s:"
-msgstr "Modulis %s dubliuojasi %s modulių kelyje:"
-
 #: lazarusidestrconsts.listheunithasthisname
 msgid "The unit has this name"
 msgstr "Modulio pavadinimas yra šis"
@@ -18653,11 +18378,6 @@ msgstr "Projekte nėra pagrindinio pirminio kodo"
 msgid "This project has only the default build mode."
 msgstr "Projekte yra tik numatytoji darymo veiksena."
 
-#: lazarusidestrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
-#, object-pascal-format
-msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
-msgstr "Šis „Lazarus“ nepalaiko šių „Lazarus“ darymo parinkčių grupės.%sĮ aplanką „%s“ rašyti draudžiama.%sKitų būdų kaip įdiegti „Lazarus“ sužinosite „Lazarus“ tinklapyje."
-
 #: lazarusidestrconsts.listhisstatementcannotbeextractedpleaseselectsomecode
 #, object-pascal-format
 msgid "This statement can not be extracted.%sPlease select some code to extract a new procedure/method."
@@ -18697,11 +18417,6 @@ msgstr "Failas:"
 #: lazarusidestrconsts.listoolbarconfiguration
 msgid "Toolbar Configuration"
 msgstr "Įrankių juostos konfiguracija"
-
-#: lazarusidestrconsts.listoolhasnoexecutable
-#, object-pascal-format
-msgid "tool \"%s\" has no executable"
-msgstr "įrankis „%s“ neturi vykdomojo failo"
 
 #: lazarusidestrconsts.listoolheaderfailed
 msgid "Tool Header: Failed"
@@ -19047,11 +18762,6 @@ msgstr "Neina pridėti priklausomybės „%s“, nes nes tai sukurs priklausomyb
 msgid "Unable to add %s to project because there is already a unit with the same name in the Project."
 msgstr "Nepavyko %s įdėti į projektą, nes projekte jau yra modulis tokiu pat pavadinimu."
 
-#: lazarusidestrconsts.lisunabletobackupfileto
-#, object-pascal-format
-msgid "Unable to backup file \"%s\" to \"%s\"!"
-msgstr "Nepavyko padaryti failo „%s“ atsarginę kopiją į „%s“!"
-
 #: lazarusidestrconsts.lisunabletochangeclassofto
 #, object-pascal-format
 msgid "%s%sUnable to change class of %s to %s"
@@ -19106,16 +18816,6 @@ msgstr "Nepavyko sukurti naujo failo, nes egzistuoja aplankas tokiu pat pavadini
 msgid "Unable to create temporary lfm buffer."
 msgstr "Nepavyko sukurti laikino lfm buferio."
 
-#: lazarusidestrconsts.lisunabletodeleteambiguousfile
-#, object-pascal-format
-msgid "Unable to delete ambiguous file \"%s\""
-msgstr "Nepavyko ištrinti neaiškųjį failą „%s“"
-
-#: lazarusidestrconsts.lisunabletoexecute
-#, object-pascal-format
-msgid "unable to execute: %s"
-msgstr "nepavyko įvykdyti: %s"
-
 #: lazarusidestrconsts.lisunabletofindaresourcestringsectioninthisoranyofthe
 msgid "Unable to find a ResourceString section in this or any of the used units."
 msgstr "Nepavyko rasti „ResourceString“ sekcijos šiame ir kituose naudojamuose moduliuose."
@@ -19162,11 +18862,6 @@ msgstr "Nepavyko susekti pokyčių rengyklėje."
 msgid "Unable to get source for designer."
 msgstr "Nepavyko gauti pirminio kodo, skirto konstruktoriui."
 
-#: lazarusidestrconsts.lisunabletoloadfile2
-#, object-pascal-format
-msgid "unable to load file %s: %s"
-msgstr "nepavyko įkelti failo %s: %s"
-
 #: lazarusidestrconsts.lisunabletoloadpackage
 #, object-pascal-format
 msgid "Unable to load package \"%s\""
@@ -19197,15 +18892,6 @@ msgstr "Konstruktorių atverti neis.%s Klasė %s nepaveldi vizualinės klasės, 
 msgid "Unable to read %s"
 msgstr "Nepavyksta skaityti %s"
 
-#: lazarusidestrconsts.lisunabletoreadprocessexitstatus
-msgid "unable to read process ExitStatus"
-msgstr "nepavyko skaityti proceso „ExitStatus“"
-
-#: lazarusidestrconsts.lisunabletoremoveoldbackupfile
-#, object-pascal-format
-msgid "Unable to remove old backup file \"%s\"!"
-msgstr "Nepavyko ištrinti seną atsarginės kopijos failą „%s“!"
-
 #: lazarusidestrconsts.lisunabletoremoveprojectscaledfromsource
 #, object-pascal-format
 msgid "Unable to remove project scaled from source.%s%s"
@@ -19215,11 +18901,6 @@ msgstr "Pirminiame kode nepavyko pašalinti projekto mastelio.%s%s"
 #, object-pascal-format
 msgid "Unable to remove project title from source.%s%s"
 msgstr "Pirminiame kode nepavyko pašalinti projekto antraštės.%s%s"
-
-#: lazarusidestrconsts.lisunabletorenameambiguousfileto
-#, object-pascal-format
-msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
-msgstr "Nepavyko neaiškųjį failą „%s“%spervadinti į „%s“"
 
 #: lazarusidestrconsts.lisunabletorenameforminsource
 msgid "Unable to rename form in source."
@@ -19379,14 +19060,6 @@ msgstr ""
 msgid "Unused units of %s"
 msgstr "„%s“ nenaudojami moduliai"
 
-#: lazarusidestrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
-msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
-msgstr "Neįprastas kompiliatoriaus failo pavadinimas. Įprastai jis prasideda „fpc“, „ppc“ ar „ppcross“."
-
-#: lazarusidestrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
-msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
-msgstr ""
-
 #: lazarusidestrconsts.lisup
 msgctxt "lazarusidestrconsts.lisup"
 msgid "Up"
@@ -19462,11 +19135,6 @@ msgstr "„Boolean“ vertėms naudoti žymimąjį langelį"
 #: lazarusidestrconsts.lisusecommentsincustomoptions
 msgid "Use comments in custom options"
 msgstr "Papildytose parinktyse naudoti komentarus"
-
-#: lazarusidestrconsts.lisusedby
-#, object-pascal-format
-msgid " used by %s"
-msgstr " naudoja „%s“"
 
 #: lazarusidestrconsts.lisusedesigntimepackages
 msgid "Use design time packages"
@@ -19648,6 +19316,14 @@ msgstr "Pakeitus modulio pavadinimą, naujinti nuorodas"
 msgid "When enabled the current options are saved to the template which is used when creating new projects"
 msgstr "Jei įgalinta, tai dabartinės parinktys bus įrašytos į šabloną, naudojamą kuriant naujus projektus"
 
+#: lazarusidestrconsts.liswhenopeningasymlinkfileopenthetargetfilethesymlink
+msgid "When opening a symlink file, open the target file, the symlink file, or ask"
+msgstr ""
+
+#: lazarusidestrconsts.liswhenopeningsymlink
+msgid "When opening a Symlink"
+msgstr ""
+
 #: lazarusidestrconsts.liswhenthereisonlyonepossiblecompletionitemuseitimmed
 msgid "When there is only one possible completion item use it immediately, without showing the completion box"
 msgstr "Jei egzistuoja tik vienas užbaigimo būdas, tai jį, nerodant parinkčių langelio, iškart ir pritaikyti."
@@ -19723,11 +19399,6 @@ msgstr ""
 #: lazarusidestrconsts.liswritewhatpackagefilesares
 msgid "Write what package files are searched and found."
 msgstr ""
-
-#: lazarusidestrconsts.liswrongversionin
-#, object-pascal-format
-msgid "wrong version in %s: %s"
-msgstr "„%s“ nurodyta klaidinga laida: %s"
 
 #: lazarusidestrconsts.lisyoucandisablethisforindividualformsviathepackageed
 msgid "You can disable this for individual forms via the package editor"

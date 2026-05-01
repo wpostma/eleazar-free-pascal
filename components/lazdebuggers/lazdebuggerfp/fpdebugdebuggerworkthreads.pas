@@ -46,12 +46,12 @@ unit FpDebugDebuggerWorkThreads;
 interface
 
 uses
-  FpDebugDebuggerUtils, FpDebugValueConvertors, DbgIntfDebuggerBase,
-  DbgIntfBaseTypes, FpDbgClasses, FpDbgUtil, FPDbgController, FpPascalBuilder,
-  FpdMemoryTools, FpDbgInfo, FpPascalParser, FpErrorMessages,
-  FpDebugDebuggerBase, FpDebuggerResultData, FpDbgCallContextInfo, FpDbgDwarf,
-  FpDbgDwarfDataClasses, FpWatchResultData, FpDbgDwarfFreePascal, FpDbgDisasX86, LazDebuggerIntf,
-  LazDebuggerValueConverter, Forms, fgl, math, Classes, sysutils, LazClasses,
+  FpDebugDebuggerUtils, FpDebugValueConvertors, DbgIntfDebuggerBase, DbgIntfBaseTypes,
+  FpDbgClasses, FpDbgUtil, FPDbgController, FpPascalBuilder, FpdMemoryTools, FpDbgInfo,
+  FpPascalParser, FpErrorMessages, FpDebugDebuggerBase, FpDebuggerResultData, FpDbgCallContextInfo,
+  FpDbgDwarf, FpDbgDwarfDataClasses, FpWatchResultData, FpDbgDwarfFreePascal, FpDbgDisasX86,
+  FpDbgCommon, LazDebuggerIntf, LazDebuggerValueConverter, Forms, fgl, math, Classes, sysutils,
+  LazClasses,
   {$ifdef FORCE_LAZLOGGER_DUMMY} LazLoggerDummy {$else} LazLoggerBase {$endif};
 
 type
@@ -195,6 +195,8 @@ type
   protected
     FLocals: IDbgLocalsListIntf;
     FThreadId, FStackFrame: Integer;
+    function DoFindIntrinsic(AnExpression: TFpPascalExpression; AStart: PChar; ALen: Integer
+      ): TFpPascalExpressionPartIntrinsicBase;
     procedure UpdateLocals_DecRef(Data: PtrInt = 0); virtual; abstract;
     procedure DoExecute; override;
   end;
@@ -229,7 +231,7 @@ type
     function DoFindIntrinsic(AnExpression: TFpPascalExpression; AStart: PChar; ALen: Integer
       ): TFpPascalExpressionPartIntrinsicBase;
     function DoWatchFunctionCall(AnExpressionPart: TFpPascalExpressionPart;
-      AFunctionValue, ASelfValue: TFpValue; AParams: TFpPascalExpressionPartList;
+      AFunctionValue, ASelfValue: TFpValue; AParams: TFpValueListIntf;
       out AResult: TFpValue; var AnError: TFpError): boolean;
   protected
     FWatchValue: IDbgWatchValueIntf;
@@ -299,13 +301,15 @@ type
   TFpThreadWorkerBreakPoint = class(TFpDbgDebggerThreadWorkerItem)
   public
     procedure AbortSetBreak; virtual;
+    procedure DisableSetBreak; virtual;
   end;
 
   { TFpThreadWorkerBreakPointSet }
 
   TFpThreadWorkerBreakPointSet = class(TFpThreadWorkerBreakPoint)
   private
-    FInternalBreakpoint: FpDbgClasses.TFpDbgBreakpoint;
+    FCondition: String;
+    FInternalBreakpoint: TFpDbgBreakpoint;
     FKind: TDBGBreakPointKind;
     FAddress: TDBGPtr;
     FSource: String;
@@ -316,26 +320,19 @@ type
     FWatchKind: TDBGWatchPointKind;
   protected
     FResetBreakPoint: longint;
+    FDisableBreakPoint: longint;
+    FOnlyEnableExistingBreak: boolean;
     procedure UpdateBrkPoint_DecRef(Data: PtrInt = 0); virtual; abstract;
     procedure DoExecute; override;
   public
+    constructor CreateForEnable(ADebugger: TFpDebugDebuggerBase);
     constructor Create(ADebugger: TFpDebugDebuggerBase; AnAddress: TDBGPtr);
     constructor Create(ADebugger: TFpDebugDebuggerBase; ASource: String; ALine: Integer);
     constructor Create(ADebugger: TFpDebugDebuggerBase;
       AWatchData: String; AWatchScope: TDBGWatchPointScope; AWatchKind: TDBGWatchPointKind;
       AStackFrame, AThreadId: Integer);
-    property InternalBreakpoint: FpDbgClasses.TFpDbgBreakpoint read FInternalBreakpoint write FInternalBreakpoint;
-  end;
-
-  { TFpThreadWorkerBreakPointRemove }
-
-  TFpThreadWorkerBreakPointRemove = class(TFpThreadWorkerBreakPoint)
-  protected
-    FInternalBreakpoint: FpDbgClasses.TFpDbgBreakpoint;
-    procedure DoExecute; override;
-  public
-    constructor Create(ADebugger: TFpDebugDebuggerBase; AnInternalBreakpoint: FpDbgClasses.TFpDbgBreakpoint);
-    property InternalBreakpoint: FpDbgClasses.TFpDbgBreakpoint read FInternalBreakpoint;
+    property Condition: String read FCondition write FCondition;
+    property InternalBreakpoint: TFpDbgBreakpoint read FInternalBreakpoint write FInternalBreakpoint;
   end;
 
 implementation
@@ -654,13 +651,26 @@ end;
 
 { TFpThreadWorkerLocals }
 
+function TFpThreadWorkerLocals.DoFindIntrinsic(AnExpression: TFpPascalExpression; AStart: PChar;
+  ALen: Integer): TFpPascalExpressionPartIntrinsicBase;
+begin
+  Result := nil;
+  if (ALen = 1) and (strlicomp(AStart, pchar('e'), 1) = 0) then
+    Result := TFpPascalExpressionPartIntrinsicExceptObject.Create(AnExpression.SharedData,
+      AStart, AStart+ALen,
+      FDebugger.DbgController.CurrentProcess,
+      FDebugger.ExceptionState = esStoppedAtRaise
+    );
+end;
+
 procedure TFpThreadWorkerLocals.DoExecute;
 var
   LocalScope: TFpDbgSymbolScope;
-  ProcVal, m: TFpValue;
+  ProcVal, m, ResValue: TFpValue;
   i: Integer;
   WatchResConv: TFpLazDbgWatchResultConvertor;
   ResData: IDbgWatchDataIntf;
+  APasExpr: TFpPascalExpression;
 begin
   LocalScope := FDebugger.DbgController.CurrentProcess.FindSymbolScope(FThreadId, FStackFrame);
   if (LocalScope = nil) or (LocalScope.SymbolAtAddress = nil) then begin
@@ -692,6 +702,24 @@ begin
     end;
     if StopRequested then
       Break;
+  end;
+
+  if FDebugger.ExceptionState = esStoppedAtRaise then begin
+    ResData := FLocals.Add(':e');
+    APasExpr := TFpPascalExpression.Create(':e', LocalScope, True);
+    APasExpr.IntrinsicPrefix := ipColon;
+    APasExpr.OnFindIntrinsc := @DoFindIntrinsic;
+    APasExpr.Parse;
+    if APasExpr.Valid then
+      ResValue := APasExpr.ResultValue;
+    if not APasExpr.Valid then begin
+      ErrorHandler.OnErrorTextLookup := @GetErrorText;
+      ResData.CreateError(ErrorHandler.ErrorAsString(APasExpr.Error), APasExpr.ErrorKind);
+    end
+    else begin
+      WatchResConv.WriteWatchResultData(ResValue, ResData);
+    end;
+    APasExpr.Destroy;
   end;
 
   WatchResConv.Free;
@@ -726,7 +754,7 @@ begin
       exit;
 
     ResValue := APasExpr.ResultValue;
-    if ResValue = nil then
+    if (ResValue = nil) or IsError(ResValue.LastError) then
       exit;
 
     FSuccess := True;
@@ -755,6 +783,8 @@ begin
         otherwise
           FSuccess := False;
       end;
+      if FSuccess then
+        FSuccess := not IsError(ResValue.LastError);
     except
       FSuccess := False;
     end;
@@ -785,10 +815,9 @@ end;
 
 { TFpThreadWorkerEvaluate }
 
-function TFpThreadWorkerEvaluate.DoWatchFunctionCall(
-  AnExpressionPart: TFpPascalExpressionPart; AFunctionValue,
-  ASelfValue: TFpValue; AParams: TFpPascalExpressionPartList; out
-  AResult: TFpValue; var AnError: TFpError): boolean;
+function TFpThreadWorkerEvaluate.DoWatchFunctionCall(AnExpressionPart: TFpPascalExpressionPart;
+  AFunctionValue, ASelfValue: TFpValue; AParams: TFpValueListIntf; out AResult: TFpValue;
+  var AnError: TFpError): boolean;
 var
   FunctionSymbolData, FunctionSymbolType, FunctionResultSymbolType,
   TempSymbol, StringSymbol: TFpSymbol;
@@ -812,6 +841,7 @@ var
   ParRes: Boolean;
 begin
   Result := False;
+  AnError := NoError;
   if FExpressionScope = nil then
     exit;
 (*
@@ -890,7 +920,9 @@ begin
       exit;
     end;
 
-    PCnt := AParams.Count;
+    PCnt := 0;
+    if AParams <> nil then
+      PCnt := AParams.Count;
     FoundIdx := 0;
     if ASelfValue <> nil then
       FoundIdx := -1;
@@ -918,10 +950,11 @@ begin
           SelfTypeSym.AddReference;
         end
         else begin
-          ExprParamVal := AParams.Items[FoundIdx].ResultValue;
+          ExprParamVal := AParams.Items[FoundIdx];
           if (ExprParamVal = nil) then begin
             DebugLn(FPDBG_FUNCCALL or DBG_WARNINGS, 'Internal error for arg %d ', [FoundIdx]);
-            AnError := AnExpressionPart.ExpressionData.Error;
+            if AnExpressionPart <> nil then
+              AnError := AnExpressionPart.ExpressionData.Error;
             if not IsError(AnError) then
               AnError := CreateError(fpErrAnyError, ['internal error, computing parameter']);
             exit;
@@ -1124,6 +1157,13 @@ function TFpThreadWorkerEvaluate.DoFindIntrinsic(AnExpression: TFpPascalExpressi
   ALen: Integer): TFpPascalExpressionPartIntrinsicBase;
 begin
   Result := nil;
+  if (ALen = 1) and (strlicomp(AStart, pchar('e'), 1) = 0) then
+    Result := TFpPascalExpressionPartIntrinsicExceptObject.Create(AnExpression.SharedData,
+      AStart, AStart+ALen,
+      FDebugger.DbgController.CurrentProcess,
+      FDebugger.ExceptionState = esStoppedAtRaise
+    )
+  else
   if (ALen = 3) and (strlicomp(AStart, pchar('i2o'), 3) = 0) and
      (FDebugger.DbgController.CurrentProcess.Disassembler is TX86AsmDecoder)
   then
@@ -1207,6 +1247,8 @@ begin
         if PasExpr2.Valid then begin
           APasExpr.Free;
           APasExpr := PasExpr2;
+          if FAllowFunctions and (dfEvalFunctionCalls in FDebugger.EnabledFeatures) then
+            APasExpr.OnFunctionCall  := @DoWatchFunctionCall;
           ResValue := APasExpr.ResultValue;
         end
         else
@@ -1245,6 +1287,8 @@ begin
       WatchResConv.MaxTotalConv := TFpDebugDebuggerProperties(FDebugger.GetProperties).MemLimits.MaxTotalConversionCnt;
       WatchResConv.ExtraDepth := defExtraDepth in FWatchValue.EvaluateFlags;
       WatchResConv.FirstIndexOffs := FWatchValue.FirstIndexOffs;
+      if FAllowFunctions and (dfEvalFunctionCalls in FDebugger.EnabledFeatures) then
+        WatchResConv.OnResolveProperty := @APasExpr.ResolveProperty;
       if not (defSkipValConv in AnEvalFlags) then begin
         if (FWatchValue.GetDbgValConverter <> nil) and
            (FWatchValue.GetDbgValConverter.GetConverter.GetObject is TFpDbgValueConverter)
@@ -1436,6 +1480,11 @@ begin
   //
 end;
 
+procedure TFpThreadWorkerBreakPoint.DisableSetBreak;
+begin
+  //
+end;
+
 { TFpThreadWorkerBreakPointSet }
 
 procedure TFpThreadWorkerBreakPointSet.DoExecute;
@@ -1445,9 +1494,25 @@ var
   R: TFpValue;
   s: TFpDbgValueSize;
 begin
+  if FOnlyEnableExistingBreak then begin
+    assert(FInternalBreakpoint <> nil, 'TFpThreadWorkerBreakPointSet.DoExecute: FInternalBreakpoint <> nil');
+
+    if InterlockedExchange(FResetBreakPoint, 0) = 1 then begin
+      FDebugger.DbgController.CurrentProcess.RemoveBreak(FInternalBreakpoint);
+      FInternalBreakpoint.Free;
+      FInternalBreakpoint := nil;
+    end
+    else
+      FInternalBreakpoint.Enabled := InterlockedExchange(FDisableBreakPoint, 0) = 0;
+
+    Queue(@UpdateBrkPoint_DecRef);
+    exit;
+  end;
+
   if (FInternalBreakpoint <> nil) then begin
     FDebugger.DbgController.CurrentProcess.RemoveBreak(FInternalBreakpoint);
-    FreeAndNil(FInternalBreakpoint);
+    FInternalBreakpoint.Free;
+    FInternalBreakpoint := nil;
   end;
 
   if InterlockedExchange(FResetBreakPoint, 0) = 0 then begin
@@ -1474,15 +1539,28 @@ begin
         end;
       end;
     end;
-  end;
+    FInternalBreakpoint.SetCondition(Condition);
 
-  if InterlockedExchange(FResetBreakPoint, 0) = 1 then begin
-    if (FInternalBreakpoint <> nil) then begin
-      FDebugger.DbgController.CurrentProcess.RemoveBreak(FInternalBreakpoint);
-      FreeAndNil(FInternalBreakpoint);
+    if InterlockedExchange(FResetBreakPoint, 0) = 1 then begin
+      if (FInternalBreakpoint <> nil) then begin
+        FDebugger.DbgController.CurrentProcess.RemoveBreak(FInternalBreakpoint);
+        FInternalBreakpoint.Free;
+        FInternalBreakpoint := nil;
+      end;
+    end
+    else
+    if InterlockedExchange(FDisableBreakPoint, 0) = 1 then begin
+      if FInternalBreakpoint <> nil then
+        FInternalBreakpoint.Enabled := False;
     end;
   end;
   Queue(@UpdateBrkPoint_DecRef);
+end;
+
+constructor TFpThreadWorkerBreakPointSet.CreateForEnable(ADebugger: TFpDebugDebuggerBase);
+begin
+  FOnlyEnableExistingBreak := True;
+  inherited Create(ADebugger, twpUser);
 end;
 
 constructor TFpThreadWorkerBreakPointSet.Create(ADebugger: TFpDebugDebuggerBase; AnAddress: TDBGPtr);
@@ -1512,23 +1590,6 @@ begin
   FWatchKind  := AWatchKind;
   FStackFrame := AStackFrame;
   FThreadId   := AThreadId;
-  inherited Create(ADebugger, twpUser);
-end;
-
-{ TFpThreadWorkerBreakPointRemove }
-
-procedure TFpThreadWorkerBreakPointRemove.DoExecute;
-begin
-  if (FDebugger.DbgController <> nil) and (FDebugger.DbgController.CurrentProcess <> nil) then
-    FDebugger.DbgController.CurrentProcess.RemoveBreak(FInternalBreakpoint);
-  FreeAndNil(FInternalBreakpoint);
-end;
-
-constructor TFpThreadWorkerBreakPointRemove.Create(
-  ADebugger: TFpDebugDebuggerBase;
-  AnInternalBreakpoint: FpDbgClasses.TFpDbgBreakpoint);
-begin
-  FInternalBreakpoint := AnInternalBreakpoint;
   inherited Create(ADebugger, twpUser);
 end;
 

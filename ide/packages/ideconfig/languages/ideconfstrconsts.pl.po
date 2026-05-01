@@ -9,10 +9,59 @@ msgstr ""
 msgid "FPC message file"
 msgstr "Plik z komunikatami FPC"
 
+#: ideconfstrconsts.dlggroupenvironment
+msgid "Environment"
+msgstr "Środowisko"
+
+#: ideconfstrconsts.lisaborted
+msgid "Aborted"
+msgstr "Przerwany"
+
 #: ideconfstrconsts.lisafilealreadyexistsreplaceit
 #, object-pascal-format
 msgid "A file \"%s\" already exists.%sReplace it?"
 msgstr "Plik \"%s\" już istnieje.%sCzy chcesz go zastąpić?"
+
+#: ideconfstrconsts.lisambiguousfilefound
+msgid "Ambiguous file found"
+msgstr "Znaleziono dwuznaczny plik"
+
+#: ideconfstrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
+#, object-pascal-format
+msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
+msgstr "Znaleziono dwuznaczną nazwę pliku: \"%s\"%sTen plik może być pomylony z \"%s\"%sCzy chcesz usunąć dwuznaczy plik?"
+
+#: ideconfstrconsts.lisbackupfilefailed
+msgid "Backup file failed"
+msgstr "Nie można utworzyć kopii zapasowej pliku"
+
+#: ideconfstrconsts.lisbuildide
+msgid "Build IDE"
+msgstr "Buduj IDE"
+
+#: ideconfstrconsts.lisbuildinglazarusfailed
+msgid "Building Lazarus failed"
+msgstr "Budowanie Lazarusa nie powiodło się"
+
+#: ideconfstrconsts.liscannotexecute
+#, object-pascal-format
+msgid "cannot execute \"%s\""
+msgstr "nie można uruchomić  \"%s\""
+
+#: ideconfstrconsts.liscannotfind
+#, object-pascal-format
+msgid "Cannot find %s"
+msgstr "Nie można znaleźć %s"
+
+#: ideconfstrconsts.liscannotfindexecutable
+#, object-pascal-format
+msgid "cannot find executable \"%s\""
+msgstr "nie można znaleźć pliku uruchomieniowego\"%s\""
+
+#: ideconfstrconsts.liscantfindavalidppu
+#, object-pascal-format
+msgid "Can't find a valid %s.ppu"
+msgstr "Nie można znaleźć prawidłowego %s.ppu"
 
 #: ideconfstrconsts.liscaptionofactivebuildmode
 msgid "Caption of active build mode"
@@ -21,6 +70,30 @@ msgstr ""
 #: ideconfstrconsts.lisccoerrorcaption
 msgid "Error"
 msgstr "Błąd"
+
+#: ideconfstrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
+#, object-pascal-format
+msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
+msgstr ""
+
+#: ideconfstrconsts.lischeckifpackageisinthedependencies
+#, object-pascal-format
+msgid ". Check if package %s is in the dependencies"
+msgstr ". Sprawdź czy pakiet %s jest w zależnościach"
+
+#: ideconfstrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
+#, object-pascal-format
+msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
+msgstr ""
+
+#: ideconfstrconsts.liscleanlazarussource
+msgid "Clean Lazarus Source"
+msgstr "Czyść źródła Lazarusa (clean)"
+
+#: ideconfstrconsts.liscleanuppackage
+#, object-pascal-format, fuzzy, badformat
+msgid "Clean up package \"%s\"."
+msgstr "Wyczyść zależności pakietu"
 
 #: ideconfstrconsts.liscodetoolsdefswriteerror
 msgid "Write error"
@@ -33,6 +106,16 @@ msgstr "Parametry wiersza poleceń programu"
 #: ideconfstrconsts.liscompileproject
 msgid "Compile Project"
 msgstr "Kompilowany projekt"
+
+#: ideconfstrconsts.liscompilercfgismissing
+#, object-pascal-format
+msgid "%s is missing."
+msgstr "brak %s."
+
+#: ideconfstrconsts.liscompilerdoesnotsupporttarget
+#, object-pascal-format
+msgid "Compiler \"%s\" does not support target %s-%s"
+msgstr "Kompilator \"%s\" nie obsługuje celu %s-%s"
 
 #: ideconfstrconsts.liscompilererrorinvalidcompiler
 #, object-pascal-format
@@ -48,6 +131,10 @@ msgstr "Nazwa pliku kompilatora"
 #| msgid "Hint: you can set the compiler path in Environment->Environment options->Files->Compiler PathHint: you can set the compiler path in Tools -> Options-> Files -> Compiler Path"
 msgid "Hint: you can set the compiler executable in Tools -> Options-> Files -> Compiler executable"
 msgstr "Porada: możesz ustawić ścieżkę kompilatora w Środowisko->Opcje środowiska->Pliki->Ścieżka kompilatora"
+
+#: ideconfstrconsts.liscompilewithvdformoredetailscheckforduplicates
+msgid "Compile with -vd for more details. Check for duplicates."
+msgstr ""
 
 #: ideconfstrconsts.liscomponentnameisapascalkeyword
 #, object-pascal-format
@@ -70,9 +157,18 @@ msgstr "Katalog z konfiguracją Lazarusa"
 msgid ", CPU: %s"
 msgstr ", CPU: %s"
 
+#: ideconfstrconsts.lisdeleteambiguousfile
+msgid "Delete ambiguous file?"
+msgstr "Czy chcesz usunąć dwuznaczny plik?"
+
 #: ideconfstrconsts.lisdeletefilefailed
 msgid "Delete file failed"
 msgstr "Nie można usunąć pliku"
+
+#: ideconfstrconsts.lisdirectorynotfound2
+#, object-pascal-format
+msgid "directory %s not found"
+msgstr "nie znaleziono katalogu \"%s\""
 
 #: ideconfstrconsts.lisdirectorynotwritable
 msgid "Directory not writable"
@@ -122,6 +218,11 @@ msgstr ""
 msgid "use LineInfo unit"
 msgstr ""
 
+#: ideconfstrconsts.lisenableflaguseunitofunitinpackage
+#, object-pascal-format
+msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
+msgstr ""
+
 #: ideconfstrconsts.lisendlessloopinmacros
 msgid "Endless loop in macros"
 msgstr ""
@@ -134,15 +235,43 @@ msgstr "Zmienna środowiskowa, nazwa jako parametr"
 msgid "Directory not found"
 msgstr "Nie znaleziono katalogu"
 
+#: ideconfstrconsts.liserrordeletingfile
+msgid "Error deleting file"
+msgstr "Błąd podczas usuwania pliku"
+
 #: ideconfstrconsts.liserrorloadingfrom
 #, object-pascal-format
 msgid "Error loading %s from%s%s%s%s"
 msgstr "Błąd ładowania %s z%s%s%s%s"
 
+#: ideconfstrconsts.liserrorrenamingfile
+msgid "Error renaming file"
+msgstr "Błąd w trakcie zmiany nazwy pliku"
+
 #: ideconfstrconsts.liserrorsavingto
 #, object-pascal-format
 msgid "Error saving %s to%s%s%s%s"
 msgstr "Błąd zapisu %s do%s%s%s%s"
+
+#: ideconfstrconsts.lisexecutableisadirectory
+#, object-pascal-format, fuzzy
+msgid "executable \"%s\" is a directory"
+msgstr "Wybierz plik wykonywalny kompilatora (%s)"
+
+#: ideconfstrconsts.lisexecutablelacksthepermissiontorun
+#, object-pascal-format
+msgid "executable \"%s\" lacks the permission to run"
+msgstr ""
+
+#: ideconfstrconsts.lisexitcode
+#, object-pascal-format
+msgid "Exit code %s"
+msgstr "Kod wyjścia %s"
+
+#: ideconfstrconsts.lisfailedtoresolvemacros
+#, fuzzy
+msgid "failed to resolve macros"
+msgstr "Makra"
 
 #: ideconfstrconsts.lisfiledoesnotlooklikeatextfileopenitanyway
 #, object-pascal-format
@@ -153,6 +282,14 @@ msgstr "Plik \"%s\"%snie wygląda na tekstowy.%sCzy pomimo tego chcesz go otworz
 msgid "File extension of programs"
 msgstr "Rozszerzenie nazwy pliku dla programów"
 
+#: ideconfstrconsts.lisfileisdirectory
+msgid "File is directory"
+msgstr "Plik jest katalogiem"
+
+#: ideconfstrconsts.lisfileisnotanexecutable
+msgid "File is not an executable"
+msgstr "Plik nie jest wykonywalny"
+
 #: ideconfstrconsts.lisfileisnotwritable
 msgid "File is not writable"
 msgstr "Nie można zapisywać do pliku"
@@ -161,9 +298,27 @@ msgstr "Nie można zapisywać do pliku"
 msgid "File is symlink"
 msgstr "Plik jest dowiązaniem symbolicznym"
 
+#: ideconfstrconsts.lisfilenotfound
+msgid "File not found"
+msgstr "Nie znaleziono pliku"
+
+#: ideconfstrconsts.lisfilenotfound3
+#, object-pascal-format
+msgid "file %s not found"
+msgstr "nie znaleziono pliku %s"
+
+#: ideconfstrconsts.lisfilenotfound4
+msgid "file not found"
+msgstr "nie znaleziono pliku"
+
 #: ideconfstrconsts.lisfilenottext
 msgid "File not text"
 msgstr "To nie jest plik tekstowy"
+
+#: ideconfstrconsts.lisfoundversionexpected
+#, object-pascal-format, fuzzy, badformat
+msgid "Found version %s, expected %s"
+msgstr "zamiast końca programu \"end.\" znaleziono %s"
 
 #: ideconfstrconsts.lisfpcfullversioneg20701
 msgid "FPC version as one number (e.g. 20701)"
@@ -192,9 +347,18 @@ msgstr ""
 msgid "Fppkg reports that the RTL is not installed."
 msgstr ""
 
+#: ideconfstrconsts.lisfreeingbufferlines
+#, object-pascal-format
+msgid "freeing buffer lines: %s"
+msgstr ""
+
 #: ideconfstrconsts.lisfreepascalsourcedirectory
 msgid "Free Pascal source directory"
 msgstr "Katalog ze źródłami Free Pascala"
+
+#: ideconfstrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
+msgid "Hint: Check if two packages contain a unit with the same name."
+msgstr ""
 
 #: ideconfstrconsts.lisidebuildoptions
 msgid "IDE build options"
@@ -203,6 +367,30 @@ msgstr "Opcje budowania IDE"
 #: ideconfstrconsts.lisignoreandcontinue
 msgid "Ignore and continue"
 msgstr "Ignoruj i kontynuuj"
+
+#: ideconfstrconsts.lisincompatibleppu
+#, object-pascal-format, fuzzy, badformat
+msgid ", incompatible ppu=%s"
+msgstr "Niekompatybilny identyfikator"
+
+#: ideconfstrconsts.lisinvalidmacrosin
+#, object-pascal-format, fuzzy, badformat
+msgid "Invalid macros in \"%s\""
+msgstr "niedozwolony znak \"%s\" w %s"
+
+#: ideconfstrconsts.lisinvalidmacrosinexternaltool
+#, object-pascal-format
+msgid "Invalid macros \"%s\" in external tool \"%s\""
+msgstr ""
+
+#: ideconfstrconsts.lisinvalidversionin
+#, object-pascal-format, fuzzy, badformat
+msgid "invalid version in %s"
+msgstr "Nieodpowiednia wersja"
+
+#: ideconfstrconsts.lisisddirectorynotfound
+msgid "directory not found"
+msgstr "nie znaleziono katalogu"
 
 #: ideconfstrconsts.lislaunchingcmdline
 msgid "Launching target command line"
@@ -226,6 +414,31 @@ msgstr "Identyfikator języka Lazarus (np. ep, pl, de)"
 msgid "Eleazar language name (e.g. english, deutsch)"
 msgstr "Nazwa języka Lazarusa (np. english, polski)"
 
+#: ideconfstrconsts.lislazbuilddebugide
+msgid "Debug IDE"
+msgstr "IDE Odpluskwiania"
+
+#: ideconfstrconsts.lislazbuilderrorwritingfile
+msgid "Error writing file"
+msgstr "Błąd podczas zapisu do pliku"
+
+#: ideconfstrconsts.lislazbuildnormalide
+msgid "Normal IDE"
+msgstr "Normalne IDE"
+
+#: ideconfstrconsts.lislazbuildoptimizedide
+msgid "Optimized IDE"
+msgstr "Zoptymalizowane IDE"
+
+#: ideconfstrconsts.lislazbuildunabletowritefile
+#, object-pascal-format
+msgid "Unable to write file \"%s\":%s"
+msgstr "Nie powiódł się zapis pliku \"%s\":%s"
+
+#: ideconfstrconsts.lislazcleanupbuildall
+msgid "Clean Up + Build all"
+msgstr "Czyść + Buduj wszystko"
+
 #: ideconfstrconsts.lislazver
 #, fuzzy
 #| msgid "Lazarus Version (e.g. 1.2.4)"
@@ -242,10 +455,32 @@ msgstr "Typ widżetu LCL"
 msgid "Make Executable"
 msgstr "Utwórz plik wykonywalny"
 
+#: ideconfstrconsts.lismakenotfound
+msgid "Make not found"
+msgstr "Nie znaleziono \"make\""
+
+#: ideconfstrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
+msgid "Make sure all ppu files of a package are in its output directory."
+msgstr ""
+
+#: ideconfstrconsts.lismissingdirectory
+#, object-pascal-format
+msgid "missing directory \"%s\""
+msgstr "brak katalogu \"%s\""
+
+#: ideconfstrconsts.lismissingexecutable
+#, object-pascal-format
+msgid "missing executable \"%s\""
+msgstr "brak pliku wykonywalnego \"%s\""
+
 #: ideconfstrconsts.lismode
 #, object-pascal-format, fuzzy
 msgid ", Mode: %s"
 msgstr "Tryb budowania: %s"
+
+#: ideconfstrconsts.lismultiplepack
+msgid ", multiple packages: "
+msgstr ", wiele pakietów: "
 
 #: ideconfstrconsts.lisnameofactivebuildmode
 msgid "Name of active build mode"
@@ -255,6 +490,14 @@ msgstr "Nazwa aktywnego trybu budowania"
 msgid "(new project)"
 msgstr "(nowy projekt)"
 
+#: ideconfstrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
+msgid "NOTE: Could not create Define Template for Free Pascal Sources"
+msgstr "UWAGA: Nie można było utworzyć szablonu define dla źródeł Free Pascala"
+
+#: ideconfstrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
+msgid "NOTE: Could not create Define Template for Lazarus Sources"
+msgstr "UWAGA: Nie można było utworzyć szablonu define dla źródeł Lazarusa"
+
 #: ideconfstrconsts.lisnotimplemented
 msgid "Not implemented"
 msgstr "Nie zaimplementowane"
@@ -263,6 +506,20 @@ msgstr "Nie zaimplementowane"
 #, object-pascal-format
 msgid "Not implemented yet:%s%s"
 msgstr "Jeszcze nie zaimplementowane: %s%s"
+
+#: ideconfstrconsts.lisofpackage
+#, object-pascal-format, fuzzy
+msgid " of package %s"
+msgstr ", pakiet %s"
+
+#: ideconfstrconsts.lisoftheprojectinspector
+#, fuzzy
+msgid " of the Project Inspector"
+msgstr "Inspektor projektu"
+
+#: ideconfstrconsts.lisok
+msgid "OK"
+msgstr ""
 
 #: ideconfstrconsts.lisopensymlink
 msgid "Open symlink"
@@ -289,6 +546,20 @@ msgstr "Zastąpić plik?"
 msgid "Overwrite file on disk"
 msgstr "Zastąpić plik na dysku"
 
+#: ideconfstrconsts.lispackage3
+#, object-pascal-format
+msgid ", package %s"
+msgstr ", pakiet %s"
+
+#: ideconfstrconsts.lispackageneedsanoutputdirectory
+msgid "Package needs an output directory."
+msgstr "Pakiet wymaga katalogu wyjściowego."
+
+#: ideconfstrconsts.lisparser
+#, object-pascal-format, fuzzy
+msgid "parser \"%s\": %s"
+msgstr "%s nie istnieje: %s"
+
 #: ideconfstrconsts.lispathoftheinstantfpccache
 #, fuzzy
 msgid "path of the instantfpc cache"
@@ -306,6 +577,16 @@ msgstr "Nie można utworzyć katalogu"
 #, object-pascal-format
 msgid "Unable to delete file \"%s\"."
 msgstr "Nie można usunąć pliku \"%s\"."
+
+#: ideconfstrconsts.lisppuinwrongdirectory
+#, object-pascal-format, fuzzy, badformat
+msgid "ppu in wrong directory=%s."
+msgstr "Katalog wyjściowy projektu (tzn. katalog plików *.ppu)"
+
+#: ideconfstrconsts.lisppunotfoundcheckyourfpccfg
+#, object-pascal-format
+msgid "%s.ppu not found. Check your fpc.cfg."
+msgstr ""
 
 #: ideconfstrconsts.lisprimaryconfigpath
 msgid "Primary config path"
@@ -357,6 +638,10 @@ msgstr "Publikuj katalog projektu"
 msgid "Read Error"
 msgstr "Błąd odczytu"
 
+#: ideconfstrconsts.lisrenamefilefailed
+msgid "Rename file failed"
+msgstr "Nie można zmienić nazwy pliku"
+
 #: ideconfstrconsts.lissecondaryconfigpath
 msgid "Secondary config path"
 msgstr "Drugoplanowa ścieżka konfiguracji"
@@ -377,6 +662,14 @@ msgstr "ścieżka źródłowa dla kompilowanych modułów"
 
 #: ideconfstrconsts.lissubtarget
 msgid "Subtarget"
+msgstr ""
+
+#: ideconfstrconsts.lissuccess
+msgid "Success"
+msgstr "Zakończony powodzeniem"
+
+#: ideconfstrconsts.lissystemppunotfoundcheckyourfpccfg
+msgid "system.ppu not found. Check your fpc.cfg."
 msgstr ""
 
 #: ideconfstrconsts.listarget2
@@ -419,6 +712,41 @@ msgstr "Brak prawa zapisu w katalogu \"%s\"."
 msgid "The file \"%s\" is a symlink.%sOpen \"%s\" instead?"
 msgstr ""
 
+#: ideconfstrconsts.listheprogrammakewasnotfound
+#, object-pascal-format
+msgid "The program \"make\" was not found.%sIt is needed to build Lazarus."
+msgstr ""
+
+#: ideconfstrconsts.listheprojectusestargetosandcputhesystemppuforthistar
+#, object-pascal-format
+msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
+msgstr ""
+
+#: ideconfstrconsts.listhereisafilewiththesamenameandasimilarextension
+#, object-pascal-format
+msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
+msgstr "Istnieje plik z taką samą nazwą i podobnym rozszerzeniem na dysku%sPlik: %s%sNiejednoznaczny plik: %s%sCzy chcesz usunąć niejednoznaczny plik?"
+
+#: ideconfstrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
+#, object-pascal-format
+msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
+msgstr ""
+
+#: ideconfstrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
+#, object-pascal-format
+msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
+msgstr ""
+
+#: ideconfstrconsts.listheunitexiststwiceintheunitpathofthe
+#, object-pascal-format, fuzzy, badformat
+msgid "The unit %s exists twice in the unit path of the %s:"
+msgstr "Nazwa modułu \"%s\" już istnieje w projekcie%sw pliku: \"%s\"."
+
+#: ideconfstrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
+#, object-pascal-format
+msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
+msgstr ""
+
 #: ideconfstrconsts.listmfunctionappendpathdelimiter
 msgid "Function: append path delimiter"
 msgstr "Funkcja: dołącz rozgranicznik ścieżki"
@@ -451,6 +779,16 @@ msgstr "Funkcja: wyodrębnij ścieżkę pliku"
 #, object-pascal-format
 msgid "(unknown macro: %s)"
 msgstr "(nieznane makro: %s)"
+
+#: ideconfstrconsts.listoolhasnoexecutable
+#, object-pascal-format, fuzzy
+msgid "tool \"%s\" has no executable"
+msgstr "brak pliku wykonywalnego \"%s\""
+
+#: ideconfstrconsts.lisunabletobackupfileto
+#, object-pascal-format
+msgid "Unable to backup file \"%s\" to \"%s\"!"
+msgstr "Nie można utworzyć kopii zapasowej pliku \"%s\" jako \"%s\"!"
 
 #: ideconfstrconsts.lisunabletocopyfile
 msgid "Unable to copy file"
@@ -485,6 +823,21 @@ msgstr "Nie można utworzyć pliku%s\"%s\""
 msgid "Unable to create link \"%s\" with target \"%s\""
 msgstr "Nie można utworzyć katalogu z kopią zapasową \"%s\"."
 
+#: ideconfstrconsts.lisunabletodeleteambiguousfile
+#, object-pascal-format
+msgid "Unable to delete ambiguous file \"%s\""
+msgstr "Nie można usunąć niejednoznacznego pliku \"%s\""
+
+#: ideconfstrconsts.lisunabletoexecute
+#, object-pascal-format
+msgid "unable to execute: %s"
+msgstr "nie można uruchomić: %s"
+
+#: ideconfstrconsts.lisunabletoloadfile2
+#, object-pascal-format
+msgid "unable to load file %s: %s"
+msgstr "nie można załadować pliku %s:%s"
+
 #: ideconfstrconsts.lisunabletoreadfile
 msgid "Unable to read file"
 msgstr "Nie można czytać pliku"
@@ -498,6 +851,21 @@ msgstr "Nie można odczytać pliku \"%s\"."
 #, object-pascal-format
 msgid "Unable to read file \"%s\"%sError: %s"
 msgstr "Nie można odczytać pliku \"%s\"%sBład: %s"
+
+#: ideconfstrconsts.lisunabletoreadprocessexitstatus
+#, fuzzy
+msgid "unable to read process ExitStatus"
+msgstr "Nie można pobrać wersji raportu"
+
+#: ideconfstrconsts.lisunabletoremoveoldbackupfile
+#, object-pascal-format
+msgid "Unable to remove old backup file \"%s\"!"
+msgstr "Nie można usunąć starego pliku kopii zapasowej \"%s\"!"
+
+#: ideconfstrconsts.lisunabletorenameambiguousfileto
+#, object-pascal-format
+msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
+msgstr "Nie udało się zmienić nazwy niejednoznacznego pliku \"%s\"%sna \"%s\""
 
 #: ideconfstrconsts.lisunabletorenamefile
 msgid "Unable to rename file"
@@ -542,6 +910,19 @@ msgstr "Nie można zapisywać do pliku \"%s\"."
 msgid "Unable to write xml stream to %s%sError: %s"
 msgstr "Nie można zapisać do pliku \"%s\"%sBłąd: %s"
 
+#: ideconfstrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
+msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
+msgstr "Nietypowa nazwa kompilatora. Zwykle zaczyna się od fpc, ppc lub ppcross."
+
+#: ideconfstrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
+msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
+msgstr "Nietypowa nazwa kompilatora pas2js. Zwykle zaczyna się od pas2js."
+
+#: ideconfstrconsts.lisusedby
+#, object-pascal-format
+msgid " used by %s"
+msgstr " używane przez %s"
+
 #: ideconfstrconsts.lisusershomedirectory
 msgid "User's home directory"
 msgstr "Katalog domowy użytkownika"
@@ -554,6 +935,11 @@ msgstr "Błąd zapisu"
 #, object-pascal-format
 msgid "Write error: %s%sFile: %s%s%s"
 msgstr "Błąd zapisu: %s%sPlik: %s%s%s"
+
+#: ideconfstrconsts.liswrongversionin
+#, object-pascal-format
+msgid "wrong version in %s: %s"
+msgstr "zła wersja w %s: %s"
 
 #: ideconfstrconsts.lisxmlerror
 msgid "XML Error"

@@ -177,6 +177,9 @@ type
     procedure DrawAxisLine;
     procedure DrawTitle(ASize: Integer);
     function GetChart: TCustomChart; inline;
+    function GetIndexOfFirstVisibleMark: Integer;
+    function GetIndexOfLastVisibleMark: Integer;
+    function GetMarkIndexAt(APoint: TPoint): Integer;
     function GetOrthogonalAxis: TChartAxis;
     function GetTransform: TChartAxisTransformations;
     function IsDefaultPosition: Boolean;
@@ -528,6 +531,7 @@ var
   dist, loc: Integer;
   p, prev: Integer;
   pt: Double;
+  idx: Integer;
   t: TChartValueText;
 begin
   Result := [];
@@ -574,11 +578,15 @@ begin
   end;
 
   if (ahtLine in ATest) and IsPointInRect(APoint, Rline) then
-    Include(Result, ahtLine)
-  else
-  if (ahtLabels in ATest) and IsPointInside(APoint) then
-    Include(Result, ahtLabels)
-  else
+    Include(Result, ahtLine);
+
+  if (ahtLabels in ATest) then
+  begin
+    idx := GetMarkIndexAt(APoint);
+    if idx > -1 then
+      Include(Result, ahtLabels);
+  end;
+
   if (ahtGrid in ATest) then
   begin
     R := Rax;
@@ -612,7 +620,7 @@ begin
     end;
   end;
 
-  if Result = [] then
+  if (Result = []) and not IsPointInside(APoint) then
     exit;
 
   if [ahtAxisStart, ahtAxisCenter, ahtAxisEnd] * ATest <> [] then
@@ -740,7 +748,9 @@ begin
   pv := SafeNaN;
   ppv := SafeNaN;
   FHelper.BeginDrawing;
-  for t in FMarkValues do begin
+  for i := 0 to High(FMarkValues) do
+  begin
+    t := FMarkValues[i];
     trV := FHelper.FAxisTransf(t.FValue);
     if GridCentered then
     begin
@@ -753,6 +763,7 @@ begin
       FHelper.DrawMark(fixedCoord, trV, t.FText);
       DrawMinors(fixedCoord, pv, t.FValue);
     end;
+    FMarkValues[i].FPolygon := FHelper.FCurrLabelPoly;
     pv := t.FValue;    // "previous t.FValue"
     prevTrV := trV;    // "previous transformed t.FValue"
   end;
@@ -800,6 +811,40 @@ begin
   if not Visible then Result := Result + ', ' + rsHidden;
   if IsFlipped then Result := Result + ', ' + rsInverted;
   Result := Result + FormatIfNotEmpty(' (%s)', Title.Caption);
+end;
+
+function TChartAxis.GetIndexOfFirstVisibleMark: Integer;
+var
+  coord: Integer;
+begin
+  for Result := 0 to High(FMarkValues) do begin
+    coord := FHelper.GraphToImage(FMarkValues[Result].FValue);
+    if FHelper.IsInClipRange(coord) then
+      exit;
+  end;
+  Result := -1;
+end;
+
+function TChartAxis.GetIndexOfLastVisibleMark: Integer;
+var
+  coord: Integer;
+begin
+  for Result := High(FMarkValues) downto 0 do begin
+    coord := FHelper.GraphToImage(FMarkValues[Result].FValue);
+    if FHelper.IsInClipRange(coord) then
+      exit;
+  end;
+  Result := -1;
+end;
+
+function TChartAxis.GetMarkIndexAt(APoint: TPoint): Integer;
+var
+  t: TChartValueText;
+begin
+  for Result := 0 to High(FMarkValues) do
+    if IsPointInPolygon(APoint, FMarkValues[Result].FPolygon) then
+      exit;
+  Result := -1;
 end;
 
 function TChartAxis.GetMarks: TChartAxisMarks;

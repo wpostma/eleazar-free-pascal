@@ -512,24 +512,32 @@ begin
 end;
 
 procedure TCocoaMenuItem_Quit.lclItemSelected(sender: id);
+var
+  mainForm: TCustomForm;
+  canClose: Boolean;
 begin
   {$ifdef COCOALOOPHIJACK}
   // see bug #36265. if hot-key (Cmd+Q) is used the menu item
   // would be called once. 1) in LCL controlled loop 2) after the loop finished
   // The following if statement prevents "double" form close
-  if LoopHiJackEnded then Exit;
+  if CocoaWidgetSetState.LoopHiJackEnded then Exit;
   {$endif}
-  // Should be used instead of Application.Terminate when possible
-  // to allow events to be sent, see bug 32148
-  if Assigned(CocoaConfigApplication.events.onQuitApp) then
-    { Don't call directly since key/mouse events need to unwind in case
-      OnQuitApp frees the caller }
-    Application.QueueAsyncCall(
-      TDataEvent(CocoaConfigApplication.events.onQuitApp), PtrInt(nil))
-  else if Assigned(Application.MainForm) then
-    Application.MainForm.Close
-  else
+
+  mainForm:= Application.MainForm;
+  canClose:= True;
+  if Assigned(mainForm) then
+    canClose:= mainForm.CloseQuery;
+
+  if NOT canClose then
+    Exit;
+
+  if NOT Application.Terminated then begin
+    if Assigned(mainForm) then begin
+      mainForm.OnCloseQuery:= nil;
+      mainForm.Close;
+    end;
     Application.Terminate;
+  end;
 end;
 
 { TCocoaMenuUtil }

@@ -626,11 +626,11 @@ begin
     end;
     obj.lclSetEnabled(bEnable);
 
-    if (CocoaWidgetSetState.captureControl <> 0)
+    if (CocoaWidgetSetState.lclCaptureControl <> 0)
       and (not bEnable)
       and (obj.isKindOfClass(NSView))
       and TCocoaViewUtil.isLCLEnabled(NSView(obj)) then
-      ReleaseCapture
+      ReleaseCapture;
   end;
 end;
 
@@ -943,7 +943,7 @@ end;
 
 function TCocoaWidgetSet.GetCapture: HWND;
 begin
-  Result:= CocoaWidgetSetState.captureControl;
+  Result:= CocoaWidgetSetState.lclCaptureControl;
 end;
 
 function TCocoaWidgetSet.GetCaretPos(var lpPoint: TPoint): Boolean;
@@ -1013,13 +1013,12 @@ function TCocoaWidgetSet.SystemParametersInfo(uiAction: DWord; uiParam: DWord;
 begin
   Result := True;
   case uiAction of
-    SPI_GETWHEELSCROLLLINES: PDword(pvPAram)^ := 1;
+    SPI_GETWHEELSCROLLLINES:
+      PDword(pvPAram)^ := 1;
     SPI_GETWORKAREA:
-    begin
-      TCocoaTypeUtil.toRect( TCocoaScreenUtil.primaryScreen.visibleFrame,
-                   TCocoaScreenUtil.primaryScreenFrame.size.height,
-                   TRect(pvParam^) );
-    end;
+      PRect(pvParam)^ := TCocoaTypeUtil.toRect(
+                           TCocoaScreenUtil.primaryScreen.visibleFrame,
+                           TCocoaScreenUtil.primaryScreenFrame.size.height );
   else
     Result := False;
   end
@@ -1578,14 +1577,14 @@ begin
     obj := TCocoaManualScrollHost(obj).documentView;
 
   if obj.isKindOfClass(TCocoaScrollBar) then
-    Result := TCocoaScrollUtil.setToScrollInfo(TCocoaScrollBar(obj), scrollInfo)
+    Result := TCocoaWSScrollingUtil.setToScrollInfo(TCocoaScrollBar(obj), scrollInfo)
   else
   if obj.isKindOfClass(TCocoaManualScrollView) then
   begin
     if BarFlag = SB_Vert then
-      Result := TCocoaScrollUtil.setToScrollInfo( TCocoaScrollBar(TCocoaManualScrollView(obj).verticalScroller), scrollInfo)
+      Result := TCocoaWSScrollingUtil.setToScrollInfo( TCocoaScrollBar(TCocoaManualScrollView(obj).verticalScroller), scrollInfo)
     else
-      Result := TCocoaScrollUtil.setToScrollInfo( TCocoaScrollBar(TCocoaManualScrollView(obj).horizontalScroller), scrollInfo);
+      Result := TCocoaWSScrollingUtil.setToScrollInfo( TCocoaScrollBar(TCocoaManualScrollView(obj).horizontalScroller), scrollInfo);
   end else if obj.isKindOfClass(TCocoaScrollView) then
     TCocoaScrollView(obj).fillScrollInfo(BarFlag, scrollInfo)
   else
@@ -1729,7 +1728,7 @@ begin
         end;
       end;
       sc.ensureDocumentViewSizeChanged(documentSize, ensureWidth, ensureHeight);
-      TCocoaWSScrollerUtil.asyncAdjustSize(lclControl);
+      TCocoaWSScrollingUtil.asyncAdjustSize(lclControl);
 
       // frame changed, Need to update another ScrollBar too
       if SbStyle=SB_Horz then begin
@@ -1758,7 +1757,7 @@ begin
 
     if Assigned(bar) then
     begin
-      Result := TCocoaScrollUtil.getFromScrollInfo(bar, ScrollInfo);
+      Result := TCocoaWSScrollingUtil.getFromScrollInfo(bar, ScrollInfo);
       //debugln('TCocoaWidgetSet.SetScrollInfo page=',bar.pageInt,' min=',bar.minInt,' max=',bar.maxInt,' ',bar.lclPos);
       ShowScrollBar(Handle, SBStyle, bar.pageInt < bar.maxInt-bar.minInt);
     end
@@ -1770,7 +1769,7 @@ begin
 
   end else if obj.isKindOfClass(TCocoaScrollBar) then
   begin
-    Result := TCocoaScrollUtil.getFromScrollInfo(TCocoaScrollBar(obj), ScrollInfo);
+    Result := TCocoaWSScrollingUtil.getFromScrollInfo(TCocoaScrollBar(obj), ScrollInfo);
   end
   else
     Result := 0;
@@ -1925,7 +1924,7 @@ type
 
 procedure TLCLEventMessage.lclRunEvent(sender: id);
 begin
-  res := NSObject(handle).lclDeliverMessage(msg, wp, lp);
+  res := TCocoaLCLMessageUtil.deliverMessage(NSObject(handle), msg, wp, lp);
   if releaseAfterRun then self.release;
 end;
 
@@ -2387,8 +2386,8 @@ end;
 
 function TCocoaWidgetSet.SetCapture(AHandle: HWND): HWND;
 begin
-  Result := CocoaWidgetSetState.captureControl;
-  CocoaWidgetSetState.captureControl := AHandle;
+  Result := CocoaWidgetSetState.lclCaptureControl;
+  CocoaWidgetSetState.lclCaptureControl := AHandle;
 end;
 
 function TCocoaWidgetSet.SetCaretPos(X, Y: Integer): Boolean;

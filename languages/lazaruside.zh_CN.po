@@ -2330,11 +2330,6 @@ msgstr "调试器"
 msgid "Editor"
 msgstr "编辑器"
 
-#: lazarusidestrconsts.dlggroupenvironment
-msgctxt "lazarusidestrconsts.dlggroupenvironment"
-msgid "Environment"
-msgstr "环境"
-
 #: lazarusidestrconsts.dlggroupundo
 msgid "Group Undo"
 msgstr "组撤销"
@@ -5195,10 +5190,6 @@ msgstr "放弃修改？"
 msgid "Abort all loading"
 msgstr "中止所有加载"
 
-#: lazarusidestrconsts.lisaborted
-msgid "Aborted"
-msgstr "中止"
-
 #: lazarusidestrconsts.lisabortloadingproject
 msgid "Abort loading project"
 msgstr "取消加载项目"
@@ -5530,18 +5521,17 @@ msgstr "总是集中绘制选定的项目"
 msgid "Always ignore"
 msgstr "始终忽略"
 
+#: lazarusidestrconsts.lisalwaysopensymlink
+msgid "Always Open Symlink"
+msgstr ""
+
+#: lazarusidestrconsts.lisalwaysopentarget
+msgid "Always Open Target"
+msgstr ""
+
 #: lazarusidestrconsts.lisamacrowiththisnamealreadyexists
 msgid "A macro with this name already exists."
 msgstr "带有这个名称的宏已经存在."
-
-#: lazarusidestrconsts.lisambiguousfilefound
-msgid "Ambiguous file found"
-msgstr "多义文件找到"
-
-#: lazarusidestrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
-#, object-pascal-format
-msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
-msgstr "多义文件找到: \"%s\"%s这个文件可能被\"%s\"%s弄错 删除多义文件?"
 
 #: lazarusidestrconsts.lisanchorbottomtobottomside
 msgid "Anchor bottom side to bottom side of sibling. Use BorderSpacing to set a distance. BorderSpacing of sibling is ignored."
@@ -5765,13 +5755,13 @@ msgstr "可用的项目构建模式"
 msgid "Make backup of changed files"
 msgstr "制作更改文件的备份"
 
-#: lazarusidestrconsts.lisbackupfilefailed
-msgid "Backup file failed"
-msgstr "备份文件失败"
-
 #: lazarusidestrconsts.lisbackuphint
 msgid "Creates a Backup directory under project directory"
 msgstr "创建一个备份目录 在项目目录下"
+
+#: lazarusidestrconsts.lisbasepkg
+msgid "Base package, cannot be uninstalled"
+msgstr ""
 
 #: lazarusidestrconsts.lisbddchangingthepackagenameorversionbreaksdependencies
 #, object-pascal-format
@@ -5917,10 +5907,6 @@ msgstr "构建"
 msgid "Build Date"
 msgstr "构建日期"
 
-#: lazarusidestrconsts.lisbuildide
-msgid "Build IDE"
-msgstr "构建 IDE"
-
 #: lazarusidestrconsts.lisbuildidewithpackages
 msgid "Build IDE with packages. Optional compiler options will be passed after the options from used build mode and can be specified here or with the --opt option."
 msgstr "使用包构建 IDE。可选的编译器选项将在使用构建模式的选项之后传递，并可以在这里或使用 --opt 选项指定。"
@@ -5928,10 +5914,6 @@ msgstr "使用包构建 IDE。可选的编译器选项将在使用构建模式�
 #: lazarusidestrconsts.lisbuilding
 msgid "Building"
 msgstr "构建"
-
-#: lazarusidestrconsts.lisbuildinglazarusfailed
-msgid "Building Lazarus failed"
-msgstr "构建 Lazarus 失败"
 
 #: lazarusidestrconsts.lisbuildmode
 #, object-pascal-format
@@ -6009,21 +5991,6 @@ msgstr "不能创建文件\"%s\""
 msgid "Cannot delete last mode."
 msgstr "不能最后的模式."
 
-#: lazarusidestrconsts.liscannotexecute
-#, object-pascal-format
-msgid "cannot execute \"%s\""
-msgstr "不能执行\"%s\""
-
-#: lazarusidestrconsts.liscannotfind
-#, object-pascal-format
-msgid "Cannot find %s"
-msgstr "不能找到%s"
-
-#: lazarusidestrconsts.liscannotfindexecutable
-#, object-pascal-format
-msgid "cannot find executable \"%s\""
-msgstr "不能找到可执行的\"%s\""
-
 #: lazarusidestrconsts.liscannotfindlazarusstarter
 #, object-pascal-format
 msgid "Cannot find Lazarus starter:%s%s"
@@ -6051,11 +6018,6 @@ msgstr "不能测试编译器 当调试中或编译中."
 #: lazarusidestrconsts.liscanonlychangetheclassoftcomponents
 msgid "Can only change the class of TComponents."
 msgstr "仅能更改TComponents的类."
-
-#: lazarusidestrconsts.liscantfindavalidppu
-#, object-pascal-format
-msgid "Can't find a valid %s.ppu"
-msgstr "不能找到有效的%s.ppu"
 
 #: lazarusidestrconsts.liscaptioncomparefiles
 msgid "Compare files (not for creating patches)"
@@ -6555,17 +6517,6 @@ msgctxt "lazarusidestrconsts.lischeckfordiskfilechangesviacontent"
 msgid "Check for disk file changes via content rather than timestamp"
 msgstr "通过文件内容而不是时间戳来检查磁盘文件是否更改"
 
-#: lazarusidestrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
-#, object-pascal-format
-msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
-msgstr ". 检查包 %s 是否创建了 %s.ppu，检查没有任何操作会删除此文件，并检查没有两个包可以访问该单元源代码。"
-
-#: lazarusidestrconsts.lischeckifpackageisinthedependencies
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischeckifpackageisinthedependencies"
-msgid ". Check if package %s is in the dependencies"
-msgstr ".检查是否软件包%s在依赖关系中"
-
 #: lazarusidestrconsts.lischeckifthenexttokeninsourceisanendandifnotreturnsl
 msgid "Check if the next token in source is an \"end\" and if not return \"LineEnding + end; + LineEnding\"."
 msgstr "检查源中的下一个标记是否为“end”，如果不是，则返回“LineEnding + end; + LineEnding”。"
@@ -6573,12 +6524,6 @@ msgstr "检查源中的下一个标记是否为“end”，如果不是，则返
 #: lazarusidestrconsts.lischeckoptions
 msgid "Check options"
 msgstr "检查选项"
-
-#: lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
-#, object-pascal-format
-msgctxt "lazarusidestrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme"
-msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
-msgstr ". 核查软件包%s的搜索路径,尝试一次清理重新构建,核查implementation uses分句."
 
 #: lazarusidestrconsts.lischeckthenexttokeninsourceandaddasemicolonifneeded
 msgid "Check the next token in source and add a semicolon if needed."
@@ -6779,10 +6724,6 @@ msgstr "简单语法 (例如 * 取代 .*)"
 msgid "&Clean all"
 msgstr "清理所有(&C)"
 
-#: lazarusidestrconsts.liscleanlazarussource
-msgid "Clean Lazarus Source"
-msgstr "清理 Lazarus 源代码"
-
 #: lazarusidestrconsts.liscleanonlyonce
 #, fuzzy
 #| msgid "Switch after building to automatically"
@@ -6805,11 +6746,6 @@ msgstr "清理 + 编译构建"
 #: lazarusidestrconsts.liscleanupmode
 msgid "Clean up mode"
 msgstr ""
-
-#: lazarusidestrconsts.liscleanuppackage
-#, object-pascal-format
-msgid "Clean up package \"%s\"."
-msgstr "清理软件包\"%s\"."
 
 #: lazarusidestrconsts.liscleanupunitpath
 msgid "Clean up unit path?"
@@ -7588,16 +7524,6 @@ msgstr "编译包两次并检查是否有任何单元被再次编译。"
 msgid "Compiler"
 msgstr "编译器"
 
-#: lazarusidestrconsts.liscompilercfgismissing
-#, object-pascal-format
-msgid "%s is missing."
-msgstr "%s是丢失的."
-
-#: lazarusidestrconsts.liscompilerdoesnotsupporttarget
-#, object-pascal-format
-msgid "Compiler \"%s\" does not support target %s-%s"
-msgstr "编译器\"%s\"不支持目标%s-%s"
-
 #: lazarusidestrconsts.liscompilermessagesfilenotfound
 #, object-pascal-format
 msgid "Compiler messages file not found:%s%s"
@@ -7619,10 +7545,6 @@ msgstr "编译"
 #: lazarusidestrconsts.liscompilewithprojectsettings
 msgid "Compile with project settings"
 msgstr "编译 带有项目设置"
-
-#: lazarusidestrconsts.liscompilewithvdformoredetailscheckforduplicates
-msgid "Compile with -vd for more details. Check for duplicates."
-msgstr "编译时使用-vd以获得更多详细信息.检查重复项."
 
 #: lazarusidestrconsts.liscompiling
 #, object-pascal-format
@@ -7916,14 +7838,10 @@ msgstr "***在转换期间转换单元文件找到***"
 msgid "*** Converting unit files belonging to project/package ***"
 msgstr "***转换单元文件属于项目/软件包***"
 
-#: lazarusidestrconsts.lisconvdelphierror
+#: lazarusidestrconsts.lisconvdelphiconvertingunit
 #, object-pascal-format
-msgid "Error=\"%s\""
-msgstr "错误=\"%s\""
-
-#: lazarusidestrconsts.lisconvdelphiexceptionduringconversion
-msgid "Exception happened during unit conversion. Continuing with form files of already converted units..."
-msgstr "在单位转换期间发生了异常。继续处理已转换单位的表单文件..."
+msgid "Converting unit \"%s\""
+msgstr ""
 
 #: lazarusidestrconsts.lisconvdelphifailedconvertingunit
 msgid "Failed converting unit"
@@ -8893,10 +8811,6 @@ msgstr "删除所有(&D)"
 msgid "Delete all these files?"
 msgstr "删除所有这些文件？"
 
-#: lazarusidestrconsts.lisdeleteambiguousfile
-msgid "Delete ambiguous file?"
-msgstr "删除多义文件？"
-
 #: lazarusidestrconsts.lisdeletemacro
 #, object-pascal-format
 msgid "Delete macro \"%s\"?"
@@ -8938,9 +8852,21 @@ msgstr "分隔符分号."
 msgid "Delphi compatible resources. Recommended."
 msgstr "Delphi兼容资源.推荐."
 
+#: lazarusidestrconsts.lisdesignerhasunsavedchanges
+msgid "Designer has unsaved changes"
+msgstr ""
+
+#: lazarusidestrconsts.lisdesigntimeonlypkg
+msgid "Designtime-only package"
+msgstr ""
+
 #: lazarusidestrconsts.lisdesigntimepackagesaddcomponentsandmenuitemstotheid
 msgid "\"Design time\" packages add components and menu items to the IDE. They can be used by projects but are not compiled into the project. The compiler will not find units of this package when compiling the project."
 msgstr "\"设计时\"软件包添加组件和菜单项目到IDE.它们可以被项目使用,但是不编译到项目中.当编译项目时,编译器将不会查找这个软件包的单元."
+
+#: lazarusidestrconsts.lisdesigntimeruntimepkg
+msgid "Designtime/runtime package"
+msgstr ""
 
 #: lazarusidestrconsts.lisdesktops
 msgid "Desktops ..."
@@ -9028,11 +8954,6 @@ msgstr "目录："
 #, object-pascal-format
 msgid "Directory \"%s\" not found."
 msgstr "未找到目录 \"%s\"。"
-
-#: lazarusidestrconsts.lisdirectorynotfound2
-#, object-pascal-format
-msgid "directory %s not found"
-msgstr "未找到目录 %s"
 
 #: lazarusidestrconsts.lisdirectorywheretheideputsthepofiles
 msgid "Directory where the IDE puts the .po files"
@@ -9305,11 +9226,6 @@ msgstr "重复的源文件.删除一个或确保所有搜索的路径有正确�
 msgid "Duplicate Unit"
 msgstr "重复单元"
 
-#: lazarusidestrconsts.lisduplicateunitin
-#, object-pascal-format
-msgid "Duplicate unit \"%s\" in \"%s\""
-msgstr "重复单元 \"%s\" 在 \"%s\""
-
 #: lazarusidestrconsts.lisdynpkgamounttoscrollin
 msgid "Amount to scroll in"
 msgstr "滚动量"
@@ -9490,11 +9406,6 @@ msgstr "发布的目标目录可以是相对路径或为空。"
 msgid "Enabled only for packages."
 msgstr "仅对软件包启用."
 
-#: lazarusidestrconsts.lisenableflaguseunitofunitinpackage
-#, object-pascal-format
-msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
-msgstr ". 启用单元 %s （软件包 %s） 的 \"Use Unit\" 标志"
-
 #: lazarusidestrconsts.lisenablei18nforlfm
 msgid "Enable I18N for LFM"
 msgstr "禁用I18N(国际化)对于LFM"
@@ -9583,10 +9494,6 @@ msgstr "错误："
 #: lazarusidestrconsts.liserrorcreatingfile
 msgid "Error creating file"
 msgstr "创建文件错误"
-
-#: lazarusidestrconsts.liserrordeletingfile
-msgid "Error deleting file"
-msgstr "删除文件错误"
 
 #: lazarusidestrconsts.liserrorin
 #, object-pascal-format
@@ -9686,10 +9593,6 @@ msgstr "读取XML出错"
 msgid "Error reading xml file \"%s\"%s%s"
 msgstr "读取XML文件\"%s\"%s%s错误"
 
-#: lazarusidestrconsts.liserrorrenamingfile
-msgid "Error renaming file"
-msgstr "重命名文件错误"
-
 #: lazarusidestrconsts.liserrors
 msgctxt "lazarusidestrconsts.liserrors"
 msgid "Errors"
@@ -9745,16 +9648,6 @@ msgstr "在运行时%s被排除"
 msgid "Excludes for * and ** in unit and include search paths"
 msgstr "排除单元和包含搜索路径中的 * 和 **"
 
-#: lazarusidestrconsts.lisexecutableisadirectory
-#, object-pascal-format
-msgid "executable \"%s\" is a directory"
-msgstr "可执行的\"%s\"是一个目录"
-
-#: lazarusidestrconsts.lisexecutablelacksthepermissiontorun
-#, object-pascal-format
-msgid "executable \"%s\" lacks the permission to run"
-msgstr "可执行的\"%s\"缺少权限来运行"
-
 #: lazarusidestrconsts.lisexecuteafter
 msgid "Execute After"
 msgstr "执行后"
@@ -9776,11 +9669,6 @@ msgstr "执行因退出代码 %1:d ($%2:s) 而停止"
 msgctxt "lazarusidestrconsts.lisexit"
 msgid "Exit"
 msgstr "退出"
-
-#: lazarusidestrconsts.lisexitcode
-#, object-pascal-format
-msgid "Exit code %s"
-msgstr "退出代码%s"
 
 #: lazarusidestrconsts.lisexpand
 msgid "Expand"
@@ -9895,15 +9783,22 @@ msgstr "未能添加 %d 个不唯一的资源"
 msgid "Failed to create Application Bundle for \"%s\""
 msgstr "创建应用程序包失败对于\"%s\""
 
+#: lazarusidestrconsts.lisfailedtocreatetheconfigurationdirectory
+#, object-pascal-format
+msgid ""
+"Failed to create the configuration directory:\n"
+"%s\n"
+"\n"
+"The path may contain reserved characters or you may not have permissions.\n"
+"\n"
+"It can be specified by the command line parameter \"--pcp\" or in the file \"lazarus.cfg\"."
+msgstr ""
+
 #: lazarusidestrconsts.lisfailedtoloadfoldstat
 msgid "Failed to load fold state"
 msgstr ""
 "加载折叠状态\n"
 "失败"
-
-#: lazarusidestrconsts.lisfailedtoresolvemacros
-msgid "failed to resolve macros"
-msgstr "解决(resolve)宏失败"
 
 #: lazarusidestrconsts.lisfailedtosavefile
 msgid "Failed to save file."
@@ -9977,14 +9872,6 @@ msgstr "文件 \"%s\" 已修改，是否保存？"
 msgid "File has no project"
 msgstr "文件没有项目"
 
-#: lazarusidestrconsts.lisfileisdirectory
-msgid "File is directory"
-msgstr "文件是目录"
-
-#: lazarusidestrconsts.lisfileisnotanexecutable
-msgid "File is not an executable"
-msgstr "文件不是可执行文件"
-
 #: lazarusidestrconsts.lisfileisvirtual
 #, object-pascal-format
 msgid "File \"%s\" is virtual."
@@ -9993,19 +9880,6 @@ msgstr "文件\"%s\"是虚拟的."
 #: lazarusidestrconsts.lisfilenamestyle
 msgid "Filename Style"
 msgstr "文件名样式"
-
-#: lazarusidestrconsts.lisfilenotfound
-msgid "File not found"
-msgstr "文件未找到"
-
-#: lazarusidestrconsts.lisfilenotfound3
-#, object-pascal-format
-msgid "file %s not found"
-msgstr "文件\"%s\"未找到"
-
-#: lazarusidestrconsts.lisfilenotfound4
-msgid "file not found"
-msgstr "文件未找到"
 
 #: lazarusidestrconsts.lisfilenotfound5
 #, object-pascal-format
@@ -10233,11 +10107,6 @@ msgstr "格式错误"
 msgid "For Windows"
 msgstr "适用于 Windows 系统"
 
-#: lazarusidestrconsts.lisfoundversionexpected
-#, object-pascal-format
-msgid "Found version %s, expected %s"
-msgstr "找到版本 %s，要求 %s"
-
 #: lazarusidestrconsts.lisfpcmessagefile2
 msgid "FPC message file:"
 msgstr "FPC 消息文件:"
@@ -10341,8 +10210,9 @@ msgid "It is probably too old to create the configuration files."
 msgstr "它可能太旧，无法创建配置文件。"
 
 #: lazarusidestrconsts.lisfppkgfpcmkcfgtooold
-#, object-pascal-format
-msgid "The fpcmkcfg configuration tool it too old [%s]."
+#, object-pascal-format, fuzzy
+#| msgid "The fpcmkcfg configuration tool it too old [%s]."
+msgid "The fpcmkcfg configuration tool is too old [%s]."
 msgstr "fpcmkcfg 配置工具版本过旧 [%s]。"
 
 #: lazarusidestrconsts.lisfppkginstallationpath
@@ -10389,11 +10259,6 @@ msgstr "框架"
 #: lazarusidestrconsts.lisfrbackwardsearch
 msgid "&Backward search"
 msgstr "向后搜索(&B)"
-
-#: lazarusidestrconsts.lisfreeingbufferlines
-#, object-pascal-format
-msgid "freeing buffer lines: %s"
-msgstr "释放缓冲器行: %s"
 
 #: lazarusidestrconsts.lisfreepascalcompilermessages
 msgid "Free Pascal Compiler messages"
@@ -10639,10 +10504,6 @@ msgstr "提示:一个默认值可以被定义在条件句(conditionals)."
 msgid "A hint at property's name shows its description."
 msgstr "一个在属性名称处的提示显示它的描述."
 
-#: lazarusidestrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
-msgid "Hint: Check if two packages contain a unit with the same name."
-msgstr "提示:检查是否两个软件包软件包含了同名单元."
-
 #: lazarusidestrconsts.lishintclickonshowoptionstofindoutwhereinheritedpaths
 msgid "Hint: Click on \"Show Options\" to find out where inherited paths are coming from."
 msgstr "提示:单击\"显示选项\" 来找到来自通过继承得到的的路径."
@@ -10870,10 +10731,6 @@ msgstr "如果仅仅会话信息更改,询问是否保存它."
 msgid "If you want to use two different Lazarus versions you must start the second Lazarus with the command line parameter primary-config-path or pcp.%sFor example:"
 msgstr "如果您想使用两个不同版本的 Lazarus，您必需使用命令行参数 --primary-config-path 或 --pcp 来启动第二个 Lazarus。%s例如："
 
-#: lazarusidestrconsts.lisignoreall
-msgid "Ignore all"
-msgstr "忽略所有"
-
 #: lazarusidestrconsts.lisignoreuseasancestor
 #, object-pascal-format
 msgid "Ignore, use %s as ancestor"
@@ -10942,11 +10799,6 @@ msgstr "包含路径"
 #: lazarusidestrconsts.lisincluderecursive
 msgid "Include, recursive"
 msgstr "包括，递归"
-
-#: lazarusidestrconsts.lisincompatibleppu
-#, object-pascal-format
-msgid ", incompatible ppu=%s"
-msgstr ",不兼容ppu=%s"
 
 #: lazarusidestrconsts.lisincorrectconfigurationdirectoryfound
 msgid "Incorrect configuration directory found"
@@ -11210,16 +11062,6 @@ msgstr "无效的过滤器"
 msgid "Invalid line, column in message%s%s"
 msgstr "无效的行,列在信息%s%s"
 
-#: lazarusidestrconsts.lisinvalidmacrosin
-#, object-pascal-format
-msgid "Invalid macros in \"%s\""
-msgstr "无效的宏命令在\"%s\""
-
-#: lazarusidestrconsts.lisinvalidmacrosinexternaltool
-#, object-pascal-format
-msgid "Invalid macros \"%s\" in external tool \"%s\""
-msgstr "无效的宏命令\"%s\"在外部工具\"%s\""
-
 #: lazarusidestrconsts.lisinvalidmacrothemacromustbeapascalidentifie
 #, object-pascal-format
 msgid "Invalid macro \"%s\". The macro name must be a Pascal identifier."
@@ -11268,11 +11110,6 @@ msgstr "无效的发布目录"
 msgid "Invalid selection"
 msgstr "无效的选择"
 
-#: lazarusidestrconsts.lisinvalidversionin
-#, object-pascal-format
-msgid "invalid version in %s"
-msgstr "无效版本在%s"
-
 #: lazarusidestrconsts.lisisalreadypartoftheproject
 #, object-pascal-format
 msgid "%s is already part of the Project."
@@ -11287,10 +11124,6 @@ msgstr "\"%s\"是一个无效的项目名.%s请选择另一个 (例如project.lp
 #, object-pascal-format
 msgid "%s is a %s.%sThis circular dependency is not allowed."
 msgstr "%s是一个%s.%s这个循环依赖关系是不被允许的."
-
-#: lazarusidestrconsts.lisisddirectorynotfound
-msgid "directory not found"
-msgstr "目录未找到"
 
 #: lazarusidestrconsts.lisissues
 msgid "Issues"
@@ -11788,10 +11621,6 @@ msgstr "构建前确认"
 msgid "Confirm deletion"
 msgstr "确认删除"
 
-#: lazarusidestrconsts.lislazbuilddebugide
-msgid "Debug IDE"
-msgstr "调试的 IDE"
-
 #: lazarusidestrconsts.lislazbuilddefines
 msgid "&Defines"
 msgstr "&定义"
@@ -11808,11 +11637,6 @@ msgstr "编辑定义"
 #: lazarusidestrconsts.lislazbuildeditlistofdefineswhichcanbeusedbyanyprofile
 msgid "Edit list of defines which can be used by any profile"
 msgstr "编辑定义列表，这些定义可以被任何配置文件使用"
-
-#: lazarusidestrconsts.lislazbuilderrorwritingfile
-msgctxt "lazarusidestrconsts.lislazbuilderrorwritingfile"
-msgid "Error writing file"
-msgstr "写文件错误"
 
 #: lazarusidestrconsts.lislazbuildisnoninteractiveabortingnow
 #, object-pascal-format
@@ -11838,14 +11662,6 @@ msgstr "添加新配置文件"
 #: lazarusidestrconsts.lislazbuildnewprofinfo
 msgid "Current build options will be associated with:"
 msgstr "当前构建选项将被关联于:"
-
-#: lazarusidestrconsts.lislazbuildnormalide
-msgid "Normal IDE"
-msgstr "常规的 IDE"
-
-#: lazarusidestrconsts.lislazbuildoptimizedide
-msgid "Optimized IDE"
-msgstr "优化的 IDE"
 
 #: lazarusidestrconsts.lislazbuildoptions
 msgid "&Options:"
@@ -11905,11 +11721,6 @@ msgstr "目标目录："
 msgid "Target OS:"
 msgstr "目标操作系统："
 
-#: lazarusidestrconsts.lislazbuildunabletowritefile
-#, object-pascal-format
-msgid "Unable to write file \"%s\":%s"
-msgstr "不能写入文件\"%s\":%s"
-
 #: lazarusidestrconsts.lislazbuildupdaterevinc
 msgctxt "lazarusidestrconsts.lislazbuildupdaterevinc"
 msgid "Update revision.inc"
@@ -11919,10 +11730,9 @@ msgstr "更新 revision.inc"
 msgid "Update revision info in \"About Lazarus\" dialog"
 msgstr "更新在\"关于 Lazarus\"对话框中的修订信息"
 
-#: lazarusidestrconsts.lislazcleanupbuildall
-msgctxt "lazarusidestrconsts.lislazcleanupbuildall"
-msgid "Clean Up + Build all"
-msgstr "清除+构建所有"
+#: lazarusidestrconsts.lislazpkg
+msgid "Package distributed with Lazarus"
+msgstr ""
 
 #: lazarusidestrconsts.lisldaddlinktoinherited
 msgid "Add link to inherited"
@@ -11979,6 +11789,10 @@ msgstr "左边"
 #: lazarusidestrconsts.lisleftspaceequally
 msgid "Left space equally"
 msgstr "左侧空间相等"
+
+#: lazarusidestrconsts.lislegend
+msgid "Legend"
+msgstr ""
 
 #: lazarusidestrconsts.lisless
 msgctxt "lazarusidestrconsts.lisless"
@@ -12140,10 +11954,6 @@ msgctxt "lazarusidestrconsts.lismakecurrent"
 msgid "Current"
 msgstr "当前"
 
-#: lazarusidestrconsts.lismakenotfound
-msgid "Make not found"
-msgstr "Make未找到"
-
 #: lazarusidestrconsts.lismakeresourcestring
 msgid "Make ResourceString"
 msgstr "制作 ResourceString"
@@ -12213,10 +12023,6 @@ msgstr "字符串常量在源文件中"
 #: lazarusidestrconsts.lismakeresstrstringswithsamevalue
 msgid "Strings with same value:"
 msgstr "字符串带有相同的值:"
-
-#: lazarusidestrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
-msgid "Make sure all ppu files of a package are in its output directory."
-msgstr "确保员工软件包的所有ppu文件在它的输出目录中。"
 
 #: lazarusidestrconsts.lismanagesourceeditors
 msgid "Manage Source Editors ..."
@@ -13662,19 +13468,9 @@ msgstr "信息窗口"
 msgid "Method class not found"
 msgstr "方法类未找到"
 
-#: lazarusidestrconsts.lismissingdirectory
-#, object-pascal-format
-msgid "missing directory \"%s\""
-msgstr "缺少目录\"%s\""
-
 #: lazarusidestrconsts.lismissingevents
 msgid "Missing Events"
 msgstr "缺少事件"
-
-#: lazarusidestrconsts.lismissingexecutable
-#, object-pascal-format
-msgid "missing executable \"%s\""
-msgstr "缺少可执行的\"%s\""
 
 #: lazarusidestrconsts.lismissingidentifiers
 msgid "Missing identifiers"
@@ -14054,10 +13850,6 @@ msgstr "信息颜色"
 msgid "Multiple directories are separated with semicolons"
 msgstr "多个目录被使用分号分开"
 
-#: lazarusidestrconsts.lismultiplepack
-msgid ", multiple packages: "
-msgstr ",多个软件包: "
-
 #: lazarusidestrconsts.lismvsavemessagestofiletxt
 msgid "Save messages to file (*.txt)"
 msgstr "保存信息到文件 (*.txt)"
@@ -14290,14 +14082,6 @@ msgctxt "lazarusidestrconsts.lisnotebooktabpostop"
 msgid "Top"
 msgstr "上部"
 
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
-msgid "NOTE: Could not create Define Template for Free Pascal Sources"
-msgstr "注意: 不能为Free Pascal源代码创建自定义模板"
-
-#: lazarusidestrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
-msgid "NOTE: Could not create Define Template for Lazarus Sources"
-msgstr "注意:不能为Lazarus源代码创建自定义模板"
-
 #: lazarusidestrconsts.lisnotemplateselected
 msgid "no template selected"
 msgstr "没有模板选择"
@@ -14346,15 +14130,6 @@ msgstr "对象路径"
 #: lazarusidestrconsts.lisofeswitchtoobjectinspectorfavoritestab
 msgid "Switch to Object Inspector Favorites tab"
 msgstr "切换到 对象查看器 的收藏夹标签页"
-
-#: lazarusidestrconsts.lisofpackage
-#, object-pascal-format
-msgid " of package %s"
-msgstr " 属于软件包%s"
-
-#: lazarusidestrconsts.lisoftheprojectinspector
-msgid " of the Project Inspector"
-msgstr " 属于项目查看器"
 
 #: lazarusidestrconsts.lisoifaddtofavoriteproperties
 msgid "Add to favorite properties"
@@ -14668,6 +14443,11 @@ msgstr "覆盖项目子目标。"
 msgid "Override the project widgetset. For example: %s. Default: %s."
 msgstr "覆盖项目的小部件集。例如：%s。默认：%s。"
 
+#: lazarusidestrconsts.lisoverwritedesignerchangesanyway
+#, object-pascal-format
+msgid "Unsaved designer changes for file \"%s\" will be lost. Overwrite anyway?"
+msgstr ""
+
 #: lazarusidestrconsts.lisownerisalreadyusedbytreadertwriterpleasechooseanot
 msgid "'Owner' is already used by TReader/TWriter. Please choose another name."
 msgstr "'Owner'已经被TReader/TWriter使用.请选择另一个名称."
@@ -14680,11 +14460,6 @@ msgstr "软件包"
 #, object-pascal-format
 msgid "package %s"
 msgstr "软件包%s"
-
-#: lazarusidestrconsts.lispackage3
-#, object-pascal-format
-msgid ", package %s"
-msgstr ",软件包%s"
 
 #: lazarusidestrconsts.lispackageinfo
 msgid "Package info"
@@ -14702,10 +14477,6 @@ msgstr "软件包名称开头为 ..."
 #: lazarusidestrconsts.lispackagenamecontains
 msgid "Package name contains ..."
 msgstr "软件包名称包含 ..."
-
-#: lazarusidestrconsts.lispackageneedsanoutputdirectory
-msgid "Package needs an output directory."
-msgstr "软件包需要输出目录."
 
 #: lazarusidestrconsts.lispackageneedsinstallation
 msgid "Package needs installation"
@@ -14755,11 +14526,6 @@ msgstr "Panic(恐慌)"
 #: lazarusidestrconsts.lisparsed
 msgid ", parsed "
 msgstr ",解析 "
-
-#: lazarusidestrconsts.lisparser
-#, object-pascal-format
-msgid "parser \"%s\": %s"
-msgstr "解析\"%s\": %s"
 
 #: lazarusidestrconsts.lisparsers
 msgid "Parsers:"
@@ -15770,6 +15536,10 @@ msgctxt "lazarusidestrconsts.lispkgmgrremove"
 msgid "remove"
 msgstr "移除"
 
+#: lazarusidestrconsts.lispkgoverlayinfo
+msgid "Additional information is indicated by the following overlays:"
+msgstr ""
+
 #: lazarusidestrconsts.lispkgselectapackage
 msgid "Select a package"
 msgstr "选择一个软件包"
@@ -15786,6 +15556,14 @@ msgstr "项目覆盖了以下软件包的输出目录。%s请参阅项目 / 项�
 #: lazarusidestrconsts.lispkgthisfileisnotinanyloadedpackage
 msgid "This file is not in any loaded package."
 msgstr "这个文件不在任何加载的软件包."
+
+#: lazarusidestrconsts.lispkgtobeinstalled
+msgid "Package will be installed with next IDE rebuild"
+msgstr ""
+
+#: lazarusidestrconsts.lispkgtobeuninstalled
+msgid "Package will be uninstalled with next IDE rebuild (unless needed by an installed package)"
+msgstr ""
 
 #: lazarusidestrconsts.lispkgunabletoreadpackagefileerror
 #, object-pascal-format
@@ -15927,16 +15705,6 @@ msgstr "位置"
 #, object-pascal-format
 msgid "%s (position outside of source)"
 msgstr "%s(位置在源代码外面)"
-
-#: lazarusidestrconsts.lisppuinwrongdirectory
-#, object-pascal-format
-msgid "ppu in wrong directory=%s."
-msgstr "ppu在错误目录=%s."
-
-#: lazarusidestrconsts.lisppunotfoundcheckyourfpccfg
-#, object-pascal-format
-msgid "%s.ppu not found. Check your fpc.cfg."
-msgstr "%s.ppu未找到.检查您的fpc.cfg."
 
 #: lazarusidestrconsts.lisprecedingword
 msgid "Preceding word"
@@ -16492,10 +16260,6 @@ msgstr "重命名 ..."
 #: lazarusidestrconsts.lisrenamefile
 msgid "Rename file?"
 msgstr "重命名文件?"
-
-#: lazarusidestrconsts.lisrenamefilefailed
-msgid "Rename file failed"
-msgstr "重命名文件失败"
 
 #: lazarusidestrconsts.lisrenameshowresult
 msgid "Show list of renamed Identifiers"
@@ -17467,10 +17231,6 @@ msgstr "子程序"
 msgid "Sub Procedure on same level"
 msgstr "同级子程序"
 
-#: lazarusidestrconsts.lissuccess
-msgid "Success"
-msgstr "成功"
-
 #: lazarusidestrconsts.lissuccessfullyexported
 #, object-pascal-format
 msgid "Successfully exported to \"%s\"."
@@ -17533,10 +17293,6 @@ msgstr "在询问组件名称后转换到收藏夹选项卡."
 #: lazarusidestrconsts.lissyntaxmode
 msgid "Syntax mode"
 msgstr "语法模式"
-
-#: lazarusidestrconsts.lissystemppunotfoundcheckyourfpccfg
-msgid "system.ppu not found. Check your fpc.cfg."
-msgstr "system.ppu未找到.检查您的fpc.cfg."
 
 #: lazarusidestrconsts.listab
 msgid "Tab"
@@ -17932,11 +17688,6 @@ msgstr "软件包 “%s” 被使用于"
 msgid "The path of \"make\" is not correct: \"%s\""
 msgstr "\"make\"的路径不正确:\"%s\""
 
-#: lazarusidestrconsts.listheprogrammakewasnotfoundthistoolisneededtobuildla
-#, object-pascal-format
-msgid "The program \"make\" was not found.%sThis tool is needed to build Lazarus."
-msgstr "程序\"make\"未找到%s这个工具被需要用来构建Lazarus."
-
 #: lazarusidestrconsts.listheprojectcompileroptionsandthedirectivesinthemain
 msgid "The project compiler options and the directives in the main source differ. For the new unit the mode and string type of the project options are used:"
 msgstr "项目编译器选项和主源文件中的指令不同。对于新单元，使用项目选项的模式和字符串类型："
@@ -17995,11 +17746,6 @@ msgstr "在构建之前必须保存项目%s如果您在 IDE 选项中设置了�
 msgid "The project uses FPC resources which require at least FPC 2.4"
 msgstr "项目使用的 FPC 资源至少需要 FPC 2.4"
 
-#: lazarusidestrconsts.listheprojectusestargetosandcputhesystemppuforthistar
-#, object-pascal-format
-msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
-msgstr "项目使用目标操作系统=%s 和 CPU=%s。%s未在 FPC 二进制目录中找到此目标的 system.ppu。%s请确保为此目标正确安装了 fpc，并且 fpc.cfg 包含正确的目录。"
-
 #: lazarusidestrconsts.listheprojectwritesthedebugsymbolstoanexternalfilethe
 #, object-pascal-format
 msgid "The project writes the debug symbols to an external file. The \"%s\" supports only symbols within the executable."
@@ -18019,11 +17765,6 @@ msgstr "%s此消息有附加说明%s"
 #, object-pascal-format
 msgid "There are other files in the directory with the same name,%swhich only differ in case:%s%s%sDelete them?"
 msgstr "在目录下有另外一个同名的文件,%s仅在实例:%s%s%s处不同,删除它们?"
-
-#: lazarusidestrconsts.listhereisafilewiththesamenameandasimilarextension
-#, object-pascal-format
-msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
-msgstr "磁盘上有一个名称相同且扩展名相似的文件%s文件: %s%s不明确的文件: %s%s删除不明确的文件？"
 
 #: lazarusidestrconsts.listhereisalreadyabuildmodewiththisname
 msgid "There is already a build mode with this name."
@@ -18082,16 +17823,6 @@ msgstr "这里已经有一个单元带有名称\"%s\".Pascal标识符必须是�
 #, object-pascal-format
 msgid "There is a unit with the name \"%s\" in the project.%sPlease choose a different name"
 msgstr "这里有一个单元带有名称\"%s\"在项目.%s请选择一个不同的名称"
-
-#: lazarusidestrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
-#, object-pascal-format
-msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
-msgstr "在%s目录中没有fpc.exe.make可执行文件通常与FPC编译器安装在一起."
-
-#: lazarusidestrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
-#, object-pascal-format
-msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
-msgstr "在项目选项中没有配置 Free Pascal 编译器（例如 fpc%0:s 或 ppc<cpu>%0:s）。CodeTools 将无法正常工作。%1:s%1:s错误信息：%1:s%2:s"
 
 #: lazarusidestrconsts.listheremustbeatleastonebuildmode
 msgid "There must be at least one build mode."
@@ -18167,11 +17898,6 @@ msgstr "该单元\"%s\"已经存在."
 msgid "The unit belongs to package %s."
 msgstr "该单元属于软件包%s."
 
-#: lazarusidestrconsts.listheunitexiststwiceintheunitpathofthe
-#, object-pascal-format
-msgid "The unit %s exists twice in the unit path of the %s:"
-msgstr "单元%s在%s的单元路径在存在两个:"
-
 #: lazarusidestrconsts.listheunithasthisname
 msgid "The unit has this name"
 msgstr "该单元有这个名称"
@@ -18236,11 +17962,6 @@ msgstr "项目没有main源代码文件"
 msgid "This project has only the default build mode."
 msgstr "这个项目仅有默认构建模式."
 
-#: lazarusidestrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
-#, object-pascal-format
-msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
-msgstr "此安装不支持用于构建Lazarus的此组选项。%s目录“%s”不可写。%s请参阅Lazarus网站以了解其他安装Lazarus的方法。"
-
 #: lazarusidestrconsts.listhisstatementcannotbeextractedpleaseselectsomecode
 #, object-pascal-format
 msgid "This statement can not be extracted.%sPlease select some code to extract a new procedure/method."
@@ -18278,11 +17999,6 @@ msgstr "路径:"
 #: lazarusidestrconsts.listoolbarconfiguration
 msgid "Toolbar Configuration"
 msgstr "工具栏配置"
-
-#: lazarusidestrconsts.listoolhasnoexecutable
-#, object-pascal-format
-msgid "tool \"%s\" has no executable"
-msgstr "工具 \"%s\" 没有可执行程序"
 
 #: lazarusidestrconsts.listoolheaderfailed
 msgid "Tool Header: Failed"
@@ -18620,11 +18336,6 @@ msgstr "无法添加依赖项 %s ，因为这会导致循环依赖。依赖项 %
 msgid "Unable to add %s to project because there is already a unit with the same name in the Project."
 msgstr "无法将 %s 添加到项目中，因为项目中已存在同名的单元。"
 
-#: lazarusidestrconsts.lisunabletobackupfileto
-#, object-pascal-format
-msgid "Unable to backup file \"%s\" to \"%s\"!"
-msgstr "不能备份文件\"%s\"到\"%s\"!"
-
 #: lazarusidestrconsts.lisunabletochangeclassofto
 #, object-pascal-format
 msgid "%s%sUnable to change class of %s to %s"
@@ -18677,16 +18388,6 @@ msgstr "无法创建新文件，因为已存在同名的目录。"
 msgid "Unable to create temporary lfm buffer."
 msgstr "无法创建临时的lfm缓冲区。"
 
-#: lazarusidestrconsts.lisunabletodeleteambiguousfile
-#, object-pascal-format
-msgid "Unable to delete ambiguous file \"%s\""
-msgstr "无法删除不明确的文件 \"%s\""
-
-#: lazarusidestrconsts.lisunabletoexecute
-#, object-pascal-format
-msgid "unable to execute: %s"
-msgstr "无法执行：%s"
-
 #: lazarusidestrconsts.lisunabletofindaresourcestringsectioninthisoranyofthe
 msgid "Unable to find a ResourceString section in this or any of the used units."
 msgstr "无法在这个或任何使用的单元中找到 ResourceString 部分。"
@@ -18733,11 +18434,6 @@ msgstr "无法收集编辑器的变化。"
 msgid "Unable to get source for designer."
 msgstr "无法获取设计器的源码。"
 
-#: lazarusidestrconsts.lisunabletoloadfile2
-#, object-pascal-format
-msgid "unable to load file %s: %s"
-msgstr "无法加载文件 %s：%s"
-
 #: lazarusidestrconsts.lisunabletoloadpackage
 #, object-pascal-format
 msgid "Unable to load package \"%s\""
@@ -18767,15 +18463,6 @@ msgstr "无法打开设计器，%s 类 %s 没有从一个可设计的类（如TF
 msgid "Unable to read %s"
 msgstr "无法读取 %s"
 
-#: lazarusidestrconsts.lisunabletoreadprocessexitstatus
-msgid "unable to read process ExitStatus"
-msgstr "无法读取进程的退出状态码"
-
-#: lazarusidestrconsts.lisunabletoremoveoldbackupfile
-#, object-pascal-format
-msgid "Unable to remove old backup file \"%s\"!"
-msgstr "无法删除旧的备份文件 \"%s\"！"
-
 #: lazarusidestrconsts.lisunabletoremoveprojectscaledfromsource
 #, object-pascal-format
 msgid "Unable to remove project scaled from source.%s%s"
@@ -18785,11 +18472,6 @@ msgstr "无法从源码中删除项目的比例，%s%s"
 #, object-pascal-format
 msgid "Unable to remove project title from source.%s%s"
 msgstr "无法从源码中删除项目的标题，%s%s"
-
-#: lazarusidestrconsts.lisunabletorenameambiguousfileto
-#, object-pascal-format
-msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
-msgstr "无法将不明确的文件 \"%s\"%s 重命名为 \"%s\""
 
 #: lazarusidestrconsts.lisunabletorenameforminsource
 msgid "Unable to rename form in source."
@@ -18949,14 +18631,6 @@ msgstr "文件 %s 中没有找到单元"
 msgid "Unused units of %s"
 msgstr "%s 中的未使用单元"
 
-#: lazarusidestrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
-msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
-msgstr "不常见的编译器文件名，通常它以 fpc、ppc 或 ppcross 开头。"
-
-#: lazarusidestrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
-msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
-msgstr "不常见的 pas2js 编译器文件名，通常它以 pas2js 开头。"
-
 #: lazarusidestrconsts.lisup
 msgctxt "lazarusidestrconsts.lisup"
 msgid "Up"
@@ -19032,11 +18706,6 @@ msgstr "为布尔值使用复选框"
 #: lazarusidestrconsts.lisusecommentsincustomoptions
 msgid "Use comments in custom options"
 msgstr "在自定义选项中使用注释"
-
-#: lazarusidestrconsts.lisusedby
-#, object-pascal-format
-msgid " used by %s"
-msgstr " 由 %s 使用"
 
 #: lazarusidestrconsts.lisusedesigntimepackages
 msgid "Use design time packages"
@@ -19216,6 +18885,14 @@ msgstr "当一个单元被重命名时，更新相关的引用"
 msgid "When enabled the current options are saved to the template which is used when creating new projects"
 msgstr "启用后，当前选项将保存到创建新项目时使用的模板中"
 
+#: lazarusidestrconsts.liswhenopeningasymlinkfileopenthetargetfilethesymlink
+msgid "When opening a symlink file, open the target file, the symlink file, or ask"
+msgstr ""
+
+#: lazarusidestrconsts.liswhenopeningsymlink
+msgid "When opening a Symlink"
+msgstr ""
+
 #: lazarusidestrconsts.liswhenthereisonlyonepossiblecompletionitemuseitimmed
 msgid "When there is only one possible completion item use it immediately, without showing the completion box"
 msgstr "当只有一个自动完成的可选项时不显示自动完成提示框而直接应用它"
@@ -19291,11 +18968,6 @@ msgstr "写入项目信息文件失败。"
 #: lazarusidestrconsts.liswritewhatpackagefilesares
 msgid "Write what package files are searched and found."
 msgstr "写出哪些包文件被搜索和找到。"
-
-#: lazarusidestrconsts.liswrongversionin
-#, object-pascal-format
-msgid "wrong version in %s: %s"
-msgstr "在 %s 中发现错误版本：%s"
 
 #: lazarusidestrconsts.lisyoucandisablethisforindividualformsviathepackageed
 msgid "You can disable this for individual forms via the package editor"

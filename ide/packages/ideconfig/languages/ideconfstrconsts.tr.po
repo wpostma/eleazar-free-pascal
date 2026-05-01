@@ -9,10 +9,59 @@ msgstr ""
 msgid "FPC message file"
 msgstr "FPC mesaj dosyası"
 
+#: ideconfstrconsts.dlggroupenvironment
+msgid "Environment"
+msgstr "Ortam"
+
+#: ideconfstrconsts.lisaborted
+msgid "Aborted"
+msgstr "Yoksay"
+
 #: ideconfstrconsts.lisafilealreadyexistsreplaceit
 #, object-pascal-format
 msgid "A file \"%s\" already exists.%sReplace it?"
 msgstr "\"%s\" dosyası zaten var.%s Değiştirilsin mi?"
+
+#: ideconfstrconsts.lisambiguousfilefound
+msgid "Ambiguous file found"
+msgstr "Belirsiz dosya bulundu"
+
+#: ideconfstrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
+#, object-pascal-format
+msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
+msgstr "Belirsiz dosya bulundu: \"%s\"%sBu dosya \"%s\" ile karıştırılabilir %sBelirsiz dosya silinsin mi?"
+
+#: ideconfstrconsts.lisbackupfilefailed
+msgid "Backup file failed"
+msgstr "Yedek dosyası başarısız oldu"
+
+#: ideconfstrconsts.lisbuildide
+msgid "Build IDE"
+msgstr "IDE oluştur"
+
+#: ideconfstrconsts.lisbuildinglazarusfailed
+msgid "Building Lazarus failed"
+msgstr "Lazarus'u derlemek başarısız oldu"
+
+#: ideconfstrconsts.liscannotexecute
+#, object-pascal-format
+msgid "cannot execute \"%s\""
+msgstr "\"%s\" çalıştırılamıyor"
+
+#: ideconfstrconsts.liscannotfind
+#, object-pascal-format
+msgid "Cannot find %s"
+msgstr "%s  bulunamadı"
+
+#: ideconfstrconsts.liscannotfindexecutable
+#, object-pascal-format
+msgid "cannot find executable \"%s\""
+msgstr "\"%s\" çalıştırılabilir dosyası bulamıyor"
+
+#: ideconfstrconsts.liscantfindavalidppu
+#, object-pascal-format
+msgid "Can't find a valid %s.ppu"
+msgstr "Geçerli bir %s.ppu bulunamadı"
 
 #: ideconfstrconsts.liscaptionofactivebuildmode
 msgid "Caption of active build mode"
@@ -21,6 +70,30 @@ msgstr ""
 #: ideconfstrconsts.lisccoerrorcaption
 msgid "Error"
 msgstr "Hata"
+
+#: ideconfstrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
+#, object-pascal-format
+msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
+msgstr ". %s paketinin %s.ppu dosyasını oluşturup oluşturmadığını kontrol edin, bu dosyayı hiçbir şeyin silmediğini kontrol edin ve iki paketin birim kaynağına erişimi olmadığını kontrol edin."
+
+#: ideconfstrconsts.lischeckifpackageisinthedependencies
+#, object-pascal-format
+msgid ". Check if package %s is in the dependencies"
+msgstr "%s paketinin bağımlılıklarda olup olmadığını kontrol edin"
+
+#: ideconfstrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
+#, object-pascal-format
+msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
+msgstr ". %s paketinin arama yolunu kontrol edin, temiz bir yeniden oluşturmayı deneyin, implementation uses bölümünü kontrol edin."
+
+#: ideconfstrconsts.liscleanlazarussource
+msgid "Clean Lazarus Source"
+msgstr "Lazarus Kaynağını Temizle"
+
+#: ideconfstrconsts.liscleanuppackage
+#, object-pascal-format
+msgid "Clean up package \"%s\"."
+msgstr "\"%s\" Paketini temizle ."
 
 #: ideconfstrconsts.liscodetoolsdefswriteerror
 msgid "Write error"
@@ -33,6 +106,16 @@ msgstr "Programın komut satırı parametreleri"
 #: ideconfstrconsts.liscompileproject
 msgid "Compile Project"
 msgstr "Projeyi Derle"
+
+#: ideconfstrconsts.liscompilercfgismissing
+#, object-pascal-format
+msgid "%s is missing."
+msgstr "%s kayıp."
+
+#: ideconfstrconsts.liscompilerdoesnotsupporttarget
+#, object-pascal-format
+msgid "Compiler \"%s\" does not support target %s-%s"
+msgstr "Derleyici \"%s\" hedef %s- %s'yi desteklemez"
 
 #: ideconfstrconsts.liscompilererrorinvalidcompiler
 #, object-pascal-format
@@ -48,6 +131,10 @@ msgstr "Derleyici dosya adı"
 #| msgid "Hint: you can set the compiler path in Tools -> Options-> Files -> Compiler Path"
 msgid "Hint: you can set the compiler executable in Tools -> Options-> Files -> Compiler executable"
 msgstr "İpucu: Araçlar -> Seçenekler -> Dosyalar -> Derleyici Yolu'nda derleyici yolunu ayarlayabilirsiniz"
+
+#: ideconfstrconsts.liscompilewithvdformoredetailscheckforduplicates
+msgid "Compile with -vd for more details. Check for duplicates."
+msgstr "Daha fazla ayrıntı için -vd ile derleyin.Yinelenenleri kontrol edin."
 
 #: ideconfstrconsts.liscomponentnameisapascalkeyword
 #, object-pascal-format
@@ -70,9 +157,18 @@ msgstr "Lazarus yapılandırma dizini"
 msgid ", CPU: %s"
 msgstr ", CPU: %s"
 
+#: ideconfstrconsts.lisdeleteambiguousfile
+msgid "Delete ambiguous file?"
+msgstr "Belirsiz dosya silinsin mi?"
+
 #: ideconfstrconsts.lisdeletefilefailed
 msgid "Delete file failed"
 msgstr "Dosya silinemedi"
+
+#: ideconfstrconsts.lisdirectorynotfound2
+#, object-pascal-format
+msgid "directory %s not found"
+msgstr "dizin %s bulunamadı"
 
 #: ideconfstrconsts.lisdirectorynotwritable
 msgid "Directory not writable"
@@ -122,6 +218,11 @@ msgstr ""
 msgid "use LineInfo unit"
 msgstr ""
 
+#: ideconfstrconsts.lisenableflaguseunitofunitinpackage
+#, object-pascal-format
+msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
+msgstr ". Paket %s içindeki %s birimi \" Birimi kullan\" bayrağını etkinleştir"
+
 #: ideconfstrconsts.lisendlessloopinmacros
 msgid "Endless loop in macros"
 msgstr ""
@@ -134,15 +235,42 @@ msgstr "Ortam değişkeni, parametrenin adı"
 msgid "Directory not found"
 msgstr "Dizin bulunamadı"
 
+#: ideconfstrconsts.liserrordeletingfile
+msgid "Error deleting file"
+msgstr "Dosya silinirken hata oluştu"
+
 #: ideconfstrconsts.liserrorloadingfrom
 #, object-pascal-format
 msgid "Error loading %s from%s%s%s%s"
 msgstr "%s%s%s%s adresinden %s yüklenirken hata oluştu"
 
+#: ideconfstrconsts.liserrorrenamingfile
+msgid "Error renaming file"
+msgstr "Dosya yeniden adlandırılırken bir hata oluştu"
+
 #: ideconfstrconsts.liserrorsavingto
 #, object-pascal-format
 msgid "Error saving %s to%s%s%s%s"
 msgstr "%s, %s %s %s %s'ye kaydedilirken hata oluştu"
+
+#: ideconfstrconsts.lisexecutableisadirectory
+#, object-pascal-format
+msgid "executable \"%s\" is a directory"
+msgstr "çalıştırılabilir \"%s\" bir dizin"
+
+#: ideconfstrconsts.lisexecutablelacksthepermissiontorun
+#, object-pascal-format
+msgid "executable \"%s\" lacks the permission to run"
+msgstr "çalıştırılabilir \"%s\" çalıştırılacak izin yok"
+
+#: ideconfstrconsts.lisexitcode
+#, object-pascal-format
+msgid "Exit code %s"
+msgstr "Çıkış kodu %s"
+
+#: ideconfstrconsts.lisfailedtoresolvemacros
+msgid "failed to resolve macros"
+msgstr "makroları çözemedi"
 
 #: ideconfstrconsts.lisfiledoesnotlooklikeatextfileopenitanyway
 #, object-pascal-format
@@ -153,6 +281,14 @@ msgstr "\"%s\"%s dosyası bir metin dosyasına benzemiyor.%s Yine de açılsın 
 msgid "File extension of programs"
 msgstr "Programların dosya uzantıları"
 
+#: ideconfstrconsts.lisfileisdirectory
+msgid "File is directory"
+msgstr "Dosya dizin"
+
+#: ideconfstrconsts.lisfileisnotanexecutable
+msgid "File is not an executable"
+msgstr "Dosya yürütülebilir değil"
+
 #: ideconfstrconsts.lisfileisnotwritable
 msgid "File is not writable"
 msgstr "Dosya yazılabilir değil"
@@ -161,9 +297,27 @@ msgstr "Dosya yazılabilir değil"
 msgid "File is symlink"
 msgstr "Dosya sembolik bağ"
 
+#: ideconfstrconsts.lisfilenotfound
+msgid "File not found"
+msgstr "Dosya bulunamadı"
+
+#: ideconfstrconsts.lisfilenotfound3
+#, object-pascal-format
+msgid "file %s not found"
+msgstr "dosya %s bulunamadı"
+
+#: ideconfstrconsts.lisfilenotfound4
+msgid "file not found"
+msgstr "dosya bulunamadı"
+
 #: ideconfstrconsts.lisfilenottext
 msgid "File not text"
 msgstr "Metin değil dosya"
+
+#: ideconfstrconsts.lisfoundversionexpected
+#, object-pascal-format
+msgid "Found version %s, expected %s"
+msgstr "%s sürümü bulundu, %s bekleniyor"
 
 #: ideconfstrconsts.lisfpcfullversioneg20701
 msgid "FPC version as one number (e.g. 20701)"
@@ -192,9 +346,18 @@ msgstr ""
 msgid "Fppkg reports that the RTL is not installed."
 msgstr ""
 
+#: ideconfstrconsts.lisfreeingbufferlines
+#, object-pascal-format
+msgid "freeing buffer lines: %s"
+msgstr "arabellek satırlarını boşaltma: %s"
+
 #: ideconfstrconsts.lisfreepascalsourcedirectory
 msgid "Free Pascal source directory"
 msgstr "Free Pascal kaynak dizini"
+
+#: ideconfstrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
+msgid "Hint: Check if two packages contain a unit with the same name."
+msgstr "İpucu: İki paketin aynı ada sahip bir birimi olup olmadığını kontrol edin."
 
 #: ideconfstrconsts.lisidebuildoptions
 msgid "IDE build options"
@@ -203,6 +366,30 @@ msgstr "IDE kurulum seçenekleri"
 #: ideconfstrconsts.lisignoreandcontinue
 msgid "Ignore and continue"
 msgstr "Yoksay ve devam et"
+
+#: ideconfstrconsts.lisincompatibleppu
+#, object-pascal-format
+msgid ", incompatible ppu=%s"
+msgstr ", Uyumsuz ppu = %s"
+
+#: ideconfstrconsts.lisinvalidmacrosin
+#, object-pascal-format
+msgid "Invalid macros in \"%s\""
+msgstr "\"%s\" daki geçersiz makrolar"
+
+#: ideconfstrconsts.lisinvalidmacrosinexternaltool
+#, object-pascal-format
+msgid "Invalid macros \"%s\" in external tool \"%s\""
+msgstr "Harici araç \"%s\" daki \"%s\" geçersiz makrolar"
+
+#: ideconfstrconsts.lisinvalidversionin
+#, object-pascal-format
+msgid "invalid version in %s"
+msgstr "%s sürümü geçersiz"
+
+#: ideconfstrconsts.lisisddirectorynotfound
+msgid "directory not found"
+msgstr "dizin bulunamadı"
 
 #: ideconfstrconsts.lislaunchingcmdline
 msgid "Launching target command line"
@@ -226,6 +413,31 @@ msgstr "Lazarus dil kimliği (ör. En, de, tr, fi)"
 msgid "Eleazar language name (e.g. english, deutsch)"
 msgstr "Lazarus dil adı (ör. Ingilizce, türkçe)"
 
+#: ideconfstrconsts.lislazbuilddebugide
+msgid "Debug IDE"
+msgstr "IDE hata ayıklama"
+
+#: ideconfstrconsts.lislazbuilderrorwritingfile
+msgid "Error writing file"
+msgstr "Dosya yazarken hata oluştu"
+
+#: ideconfstrconsts.lislazbuildnormalide
+msgid "Normal IDE"
+msgstr "Normal IDE"
+
+#: ideconfstrconsts.lislazbuildoptimizedide
+msgid "Optimized IDE"
+msgstr "İyileştirilmiş IDE"
+
+#: ideconfstrconsts.lislazbuildunabletowritefile
+#, object-pascal-format
+msgid "Unable to write file \"%s\":%s"
+msgstr "Dosya \"%s\" yazamadı: %s"
+
+#: ideconfstrconsts.lislazcleanupbuildall
+msgid "Clean Up + Build all"
+msgstr "Temizle + Hepsini kur"
+
 #: ideconfstrconsts.lislazver
 #, fuzzy
 #| msgid "Lazarus Version (e.g. 1.2.4)"
@@ -242,10 +454,32 @@ msgstr "LCL widget türü"
 msgid "Make Executable"
 msgstr "Yürütülebilir Dosyayı Yap"
 
+#: ideconfstrconsts.lismakenotfound
+msgid "Make not found"
+msgstr "Make Bulunamadı"
+
+#: ideconfstrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
+msgid "Make sure all ppu files of a package are in its output directory."
+msgstr "Bir paketin tüm ppu dosyalarının çıkış dizininde olduğundan emin olun."
+
+#: ideconfstrconsts.lismissingdirectory
+#, object-pascal-format
+msgid "missing directory \"%s\""
+msgstr "eksik dizin \"%s\""
+
+#: ideconfstrconsts.lismissingexecutable
+#, object-pascal-format
+msgid "missing executable \"%s\""
+msgstr "eksik çalıştırılabilir \"%s\""
+
 #: ideconfstrconsts.lismode
 #, object-pascal-format
 msgid ", Mode: %s"
 msgstr ", Mod: %s"
+
+#: ideconfstrconsts.lismultiplepack
+msgid ", multiple packages: "
+msgstr ", Birden çok paket: "
 
 #: ideconfstrconsts.lisnameofactivebuildmode
 msgid "Name of active build mode"
@@ -255,6 +489,14 @@ msgstr "Etkin yapı modunun adı"
 msgid "(new project)"
 msgstr "(yeni proje)"
 
+#: ideconfstrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
+msgid "NOTE: Could not create Define Template for Free Pascal Sources"
+msgstr "NOT: Free Pascal Kaynakları için Şablon Tanımlama Oluşturulamadı"
+
+#: ideconfstrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
+msgid "NOTE: Could not create Define Template for Lazarus Sources"
+msgstr "NOT: Lazarus Kaynakları için Şablon Tanımlama Oluşturulamadı"
+
 #: ideconfstrconsts.lisnotimplemented
 msgid "Not implemented"
 msgstr "Uygulanmadı"
@@ -263,6 +505,19 @@ msgstr "Uygulanmadı"
 #, object-pascal-format
 msgid "Not implemented yet:%s%s"
 msgstr "Henüz uygulanmadı: %s %s"
+
+#: ideconfstrconsts.lisofpackage
+#, object-pascal-format
+msgid " of package %s"
+msgstr " %s paketinin"
+
+#: ideconfstrconsts.lisoftheprojectinspector
+msgid " of the Project Inspector"
+msgstr " Proje denetleyicisinin"
+
+#: ideconfstrconsts.lisok
+msgid "OK"
+msgstr ""
 
 #: ideconfstrconsts.lisopensymlink
 msgid "Open symlink"
@@ -289,6 +544,20 @@ msgstr "Dosyanın üzerine yazılsın mı?"
 msgid "Overwrite file on disk"
 msgstr "Diskdeki dosya üzerine yaz"
 
+#: ideconfstrconsts.lispackage3
+#, object-pascal-format
+msgid ", package %s"
+msgstr ", paket %s"
+
+#: ideconfstrconsts.lispackageneedsanoutputdirectory
+msgid "Package needs an output directory."
+msgstr "Paket bir çıkış dizinine ihtiyaç duyar."
+
+#: ideconfstrconsts.lisparser
+#, object-pascal-format
+msgid "parser \"%s\": %s"
+msgstr "ayrıştırıcı \"%s\": %s"
+
 #: ideconfstrconsts.lispathoftheinstantfpccache
 msgid "path of the instantfpc cache"
 msgstr "anlık önbellek yolunun yolu"
@@ -305,6 +574,16 @@ msgstr "Dizin oluşturulamadı"
 #, object-pascal-format
 msgid "Unable to delete file \"%s\"."
 msgstr "Dosya \"%s\" silinemiyor."
+
+#: ideconfstrconsts.lisppuinwrongdirectory
+#, object-pascal-format
+msgid "ppu in wrong directory=%s."
+msgstr "ppu yanlış dizinde = %s."
+
+#: ideconfstrconsts.lisppunotfoundcheckyourfpccfg
+#, object-pascal-format
+msgid "%s.ppu not found. Check your fpc.cfg."
+msgstr "%s .ppu bulunamadı. Fpc.cfg dosyanızı kontrol edin."
 
 #: ideconfstrconsts.lisprimaryconfigpath
 msgid "Primary config path"
@@ -354,6 +633,10 @@ msgstr "Proje dizini yayınla"
 msgid "Read Error"
 msgstr "Okuma hatası"
 
+#: ideconfstrconsts.lisrenamefilefailed
+msgid "Rename file failed"
+msgstr "Dosya yeniden adlandırılamadı"
+
 #: ideconfstrconsts.lissecondaryconfigpath
 msgid "Secondary config path"
 msgstr "İkincil yapılandırma yolu"
@@ -374,6 +657,14 @@ msgstr "Src OS"
 #: ideconfstrconsts.lissubtarget
 msgid "Subtarget"
 msgstr "Althedef"
+
+#: ideconfstrconsts.lissuccess
+msgid "Success"
+msgstr "Başarılı"
+
+#: ideconfstrconsts.lissystemppunotfoundcheckyourfpccfg
+msgid "system.ppu not found. Check your fpc.cfg."
+msgstr "system.ppu bulunamadı. Fpc.cfg dosyanızı kontrol edin."
 
 #: ideconfstrconsts.listarget2
 #, object-pascal-format
@@ -415,6 +706,41 @@ msgstr "\"%s\"dizini yazılabilir değil."
 msgid "The file \"%s\" is a symlink.%sOpen \"%s\" instead?"
 msgstr "\"%s\"dosyası bir sembolik bağ.%s \"%s\" yerine Aç?"
 
+#: ideconfstrconsts.listheprogrammakewasnotfound
+#, object-pascal-format
+msgid "The program \"make\" was not found.%sIt is needed to build Lazarus."
+msgstr ""
+
+#: ideconfstrconsts.listheprojectusestargetosandcputhesystemppuforthistar
+#, object-pascal-format
+msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
+msgstr "Proje hedef OS=%s ve CPU=%s kullanıyor.%sBu hedef için system.ppu FPC ikili dizinlerinde bulunamadı.%sBu hedef için fpc'nin doğru yüklendiğinden ve fpc.cfg'nin doğru dizinleri içerdiğinden emin olun."
+
+#: ideconfstrconsts.listhereisafilewiththesamenameandasimilarextension
+#, object-pascal-format
+msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
+msgstr "%s diskinde aynı adı ve benzer bir uzantısı olan bir dosya var. Dosya:%s%s Belirsiz Dosya:%s%s Belirsiz dosyayı sil?"
+
+#: ideconfstrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
+#, object-pascal-format
+msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
+msgstr "%s dizininde fpc.exe dosyası yok. Genellikle make çalıştırılabilir dosyası FPC derleyicisi ile birlikte yüklenir."
+
+#: ideconfstrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
+#, object-pascal-format
+msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
+msgstr "Proje seçeneklerinde yapılandırılmış bir Free Pascal Derleyicisi (örn. fpc%0:s veya ppc<cpu>%0:s) yok. CodeTools düzgün çalışmayacaktır.%1:s%1:sHata mesajı:%1:s%2:s"
+
+#: ideconfstrconsts.listheunitexiststwiceintheunitpathofthe
+#, object-pascal-format
+msgid "The unit %s exists twice in the unit path of the %s:"
+msgstr "%s  birimi %s birim yolunda iki kez var:"
+
+#: ideconfstrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
+#, object-pascal-format
+msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
+msgstr "Lazarus'u oluşturmak için bu seçenekler kümesi bu kurulum tarafından desteklenmiyor.%s\"%s\" dizini yazılabilir değil.%sLazarus'u kurmanın diğer yolları için Lazarus web sitesine bakın."
+
 #: ideconfstrconsts.listmfunctionappendpathdelimiter
 msgid "Function: append path delimiter"
 msgstr "Fonksiyon: yol sınırlayıcı ekleme"
@@ -447,6 +773,16 @@ msgstr "Fonksiyon: dosya yolunu ayıkla"
 #, object-pascal-format
 msgid "(unknown macro: %s)"
 msgstr "(Bilinmeyen makro: %s)"
+
+#: ideconfstrconsts.listoolhasnoexecutable
+#, object-pascal-format
+msgid "tool \"%s\" has no executable"
+msgstr "\"%s\" aracının yürütülebilir dosyası yok"
+
+#: ideconfstrconsts.lisunabletobackupfileto
+#, object-pascal-format
+msgid "Unable to backup file \"%s\" to \"%s\"!"
+msgstr "\"%s\" dosyası \"%s\" dosyasına yedeklenemiyor!"
 
 #: ideconfstrconsts.lisunabletocopyfile
 msgid "Unable to copy file"
@@ -481,6 +817,21 @@ msgstr "%s dosyası \" %s\" dosyası oluşturulamadı."
 msgid "Unable to create link \"%s\" with target \"%s\""
 msgstr "Hedef \"%s\"\" ile \" %s \" bağlantısı oluşturulamadı"
 
+#: ideconfstrconsts.lisunabletodeleteambiguousfile
+#, object-pascal-format
+msgid "Unable to delete ambiguous file \"%s\""
+msgstr "Belirsiz dosya \"%s\" silinemiyor"
+
+#: ideconfstrconsts.lisunabletoexecute
+#, object-pascal-format
+msgid "unable to execute: %s"
+msgstr "yürütemedi: %s"
+
+#: ideconfstrconsts.lisunabletoloadfile2
+#, object-pascal-format
+msgid "unable to load file %s: %s"
+msgstr "%s  dosyası yüklenemedi: %s"
+
 #: ideconfstrconsts.lisunabletoreadfile
 msgid "Unable to read file"
 msgstr "Dosyayı okunamıyor"
@@ -494,6 +845,20 @@ msgstr "Dosya \"%s\" okunamadı."
 #, object-pascal-format
 msgid "Unable to read file \"%s\"%sError: %s"
 msgstr "Dosya okunamıyor \"%s\"%sHata: %s"
+
+#: ideconfstrconsts.lisunabletoreadprocessexitstatus
+msgid "unable to read process ExitStatus"
+msgstr "süreç ExitStatus'u okuyamıyor"
+
+#: ideconfstrconsts.lisunabletoremoveoldbackupfile
+#, object-pascal-format
+msgid "Unable to remove old backup file \"%s\"!"
+msgstr "Eski yedekleme dosyası \"%s\" kaldırılamıyor!"
+
+#: ideconfstrconsts.lisunabletorenameambiguousfileto
+#, object-pascal-format
+msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
+msgstr "Belirsiz dosya \"%s\" %s dan \"%s\"\" olarak yeniden adlandıramıyor"
 
 #: ideconfstrconsts.lisunabletorenamefile
 msgid "Unable to rename file"
@@ -538,6 +903,19 @@ msgstr "\"%s\" dosyasına yazılamıyor."
 msgid "Unable to write xml stream to %s%sError: %s"
 msgstr "%s%s xml akışı yazılamadı Hata:%s"
 
+#: ideconfstrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
+msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
+msgstr "Alışılmadık derleyici dosya adı Genellikle fpc, ppc veya ppcross ile başlar."
+
+#: ideconfstrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
+msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
+msgstr "Olağandışı pas2js derleyici dosya adı. Genellikle pas2js ile başlar."
+
+#: ideconfstrconsts.lisusedby
+#, object-pascal-format
+msgid " used by %s"
+msgstr " %s tarafından kullanılıyor"
+
 #: ideconfstrconsts.lisusershomedirectory
 msgid "User's home directory"
 msgstr "Kullanıcının ana dizini"
@@ -550,6 +928,11 @@ msgstr "Yazma Hatası"
 #, object-pascal-format
 msgid "Write error: %s%sFile: %s%s%s"
 msgstr "Yazma hatası: %s%sDosya: %s%s%s"
+
+#: ideconfstrconsts.liswrongversionin
+#, object-pascal-format
+msgid "wrong version in %s: %s"
+msgstr "%s  içindeki yanlış sürüm: %s"
 
 #: ideconfstrconsts.lisxmlerror
 msgid "XML Error"

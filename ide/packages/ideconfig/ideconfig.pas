@@ -10,12 +10,14 @@ interface
 uses
   ApplicationBundle, BaseBuildManager, Compiler, CompilerOptions, 
   CompOptsModes, CoolBarOptions, DialogProcs, DiffPatch, EditDefineTree, 
-  EditorToolBarOptions, EnvironmentOpts, etFPCMsgFilePool, etMakeMsgParser, 
-  FppkgHelper, IDECmdLine, IdeConfigPckTest, IdeConfStrConsts, IDEGuiCmdLine, 
-  IDEOptionDefs, IDEProcs, IDETranslations, IdeXmlConfigProcs, LazConf, 
+  EditorToolBarOptions, EnvironmentOpts, etFPCMsgFilePool, etFPCMsgParser, 
+  etMakeMsgParser, etPas2jsMsgParser, ExtTools, ExtToolsConsole, 
+  FindProjPackUnit, FppkgHelper, IdeBuilder, IDECmdLine, IdeConfigPckTest, 
+  IdeConfStrConsts, IDEGuiCmdLine, IDEOptionDefs, IDEProcs, IdeTransferMacros, 
+  IDETranslations, IdeXmlConfigProcs, InitialSetupProc, LazConf, MiscOptions, 
   ModeMatrixOpts, ParsedCompilerOpts, ProjectBuildMode, ProjPackCommon, 
-  RecentListProcs, SearchPathProcs, ToolBarOptionsBase, TransferMacros, 
-  LazarusPackageIntf;
+  RecentListProcs, ResourceConvertProc, SearchPathProcs, ToolBarOptionsBase, 
+  TransferMacros, LazarusPackageIntf;
 
 implementation
 

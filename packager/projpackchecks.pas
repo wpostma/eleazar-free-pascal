@@ -6,8 +6,6 @@ interface
 
 uses
   Classes, SysUtils, System.UITypes,
-  // LCL
-  Forms, Dialogs,
   // LazUtils
   FileUtil, LazLoggerBase, LazFileUtils,
   // Codetools
@@ -17,9 +15,13 @@ uses
   // IDEIntf
   IDEDialogs,
   // IdeConfig
-  ProjPackCommon,
+  ProjPackCommon, IdeConfStrConsts,
+  // IdeProject
+  Project,
+  // IdePackage
+  PackageSystem, PackageDefs,
   // IDE
-  LazarusIDEStrConsts, IDEDefs, Project, PackageSystem, PackageDefs;
+  LazarusIDEStrConsts, IDEDefs;
 
 type
 

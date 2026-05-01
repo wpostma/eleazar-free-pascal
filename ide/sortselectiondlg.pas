@@ -43,15 +43,17 @@ uses
   // LCL
   Forms, Controls, StdCtrls, ExtCtrls, ButtonPanel,
   // LazUtils
-  LazLoggerBase,
+  LazStringUtils, LazLoggerBase,
   // Codetools
   BasicCodeTools,
   // SynEdit
   SynEdit,
   // IdeIntf
-  TextTools, IDEWindowIntf, LazEditHighlighter,
+  IDEWindowIntf, LazEditHighlighter,
+  // IdeConfig
+  MiscOptions,
   // IDE
-  LazarusIDEStrConsts, EditorOptions, MiscOptions, SourceMarks;
+  LazarusIDEStrConsts, EditorOptions, SourceMarks;
   
 type
   TSortSelDlgState = (
@@ -515,8 +517,8 @@ begin
 end;
 
 initialization
-  TextTools.ShowSortSelectionDialogFunc:=@ShowSortSelectionDialogBase;
-  TextTools.SortTextFunc:=@SortText;
+  ShowSortSelectionDialogFunc:=@ShowSortSelectionDialogBase;
+  SortTextFunc:=@SortText;
 
 end.
 

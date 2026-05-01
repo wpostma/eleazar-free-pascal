@@ -9,10 +9,59 @@ msgstr ""
 msgid "FPC message file"
 msgstr "FPC üzenetfájl"
 
+#: ideconfstrconsts.dlggroupenvironment
+msgid "Environment"
+msgstr "Környezet"
+
+#: ideconfstrconsts.lisaborted
+msgid "Aborted"
+msgstr "Megszakítva"
+
 #: ideconfstrconsts.lisafilealreadyexistsreplaceit
 #, object-pascal-format
 msgid "A file \"%s\" already exists.%sReplace it?"
 msgstr "A(z) \"%s\" fájl már létezik.%sLecseréli?"
+
+#: ideconfstrconsts.lisambiguousfilefound
+msgid "Ambiguous file found"
+msgstr "Megtévesztő fájl"
+
+#: ideconfstrconsts.lisambiguousfilefoundthisfilecanbemistakenwithdelete
+#, object-pascal-format
+msgid "Ambiguous file found: \"%s\"%sThis file can be mistaken with \"%s\"%sDelete the ambiguous file?"
+msgstr "Megtévesztő fájl: \"%s\"%sEz a fájl összetéveszthető ezzel: \"%s\"%sTörli a megtévesztő fájlt?"
+
+#: ideconfstrconsts.lisbackupfilefailed
+msgid "Backup file failed"
+msgstr "Biztonsági mentés sikertelen"
+
+#: ideconfstrconsts.lisbuildide
+msgid "Build IDE"
+msgstr "IDE építése"
+
+#: ideconfstrconsts.lisbuildinglazarusfailed
+msgid "Building Lazarus failed"
+msgstr "A Lazarus építése nem sikerült"
+
+#: ideconfstrconsts.liscannotexecute
+#, object-pascal-format
+msgid "cannot execute \"%s\""
+msgstr "nem futtatható: \"%s\""
+
+#: ideconfstrconsts.liscannotfind
+#, object-pascal-format
+msgid "Cannot find %s"
+msgstr "Nem található: %s"
+
+#: ideconfstrconsts.liscannotfindexecutable
+#, object-pascal-format
+msgid "cannot find executable \"%s\""
+msgstr "nem található a program \"%s\""
+
+#: ideconfstrconsts.liscantfindavalidppu
+#, object-pascal-format
+msgid "Can't find a valid %s.ppu"
+msgstr "Nem található érvényes %s.ppu"
 
 #: ideconfstrconsts.liscaptionofactivebuildmode
 msgid "Caption of active build mode"
@@ -21,6 +70,30 @@ msgstr ""
 #: ideconfstrconsts.lisccoerrorcaption
 msgid "Error"
 msgstr "Hiba"
+
+#: ideconfstrconsts.lischeckifpackagecreatesppuchecknothingdeletesthisfil
+#, object-pascal-format
+msgid ". Check if package %s creates %s.ppu, check nothing deletes this file and check that no two packages have access to the unit source."
+msgstr ". Ellenőrizni kell, hogy a(z) %s csomag létrehozza-e a(z) %s.ppu-t, hogy semmi sem törli ezt a fájlt és hogy nem két csomag használja-e a unit forrását!"
+
+#: ideconfstrconsts.lischeckifpackageisinthedependencies
+#, object-pascal-format
+msgid ". Check if package %s is in the dependencies"
+msgstr ". Ellenőrizni kell, hogy a(z) %s csomag szerepel-e a függőségek között"
+
+#: ideconfstrconsts.lischecksearchpathpackagetryacleanrebuildcheckimpleme
+#, object-pascal-format
+msgid ". Check search path of package %s, try a clean rebuild, check implementation uses sections."
+msgstr ". Ellenőrizze a(z) %s csomag keresési útvonalát, próbáljon tiszta újraépítést, ellenőrizze a kidolgozás uses szakaszát!"
+
+#: ideconfstrconsts.liscleanlazarussource
+msgid "Clean Lazarus Source"
+msgstr "Lazarus forráskód tisztítása"
+
+#: ideconfstrconsts.liscleanuppackage
+#, object-pascal-format
+msgid "Clean up package \"%s\"."
+msgstr "Csomag tisztítása: \"%s\""
 
 #: ideconfstrconsts.liscodetoolsdefswriteerror
 msgid "Write error"
@@ -33,6 +106,16 @@ msgstr "A program parancssori paraméterei"
 #: ideconfstrconsts.liscompileproject
 msgid "Compile Project"
 msgstr "Projekt fordítása"
+
+#: ideconfstrconsts.liscompilercfgismissing
+#, object-pascal-format
+msgid "%s is missing."
+msgstr "%s nem található."
+
+#: ideconfstrconsts.liscompilerdoesnotsupporttarget
+#, object-pascal-format
+msgid "Compiler \"%s\" does not support target %s-%s"
+msgstr "A(z) \"%s\" fordító nem támogatja a célt: %s-%s"
 
 #: ideconfstrconsts.liscompilererrorinvalidcompiler
 #, object-pascal-format
@@ -48,6 +131,10 @@ msgstr "Fordító fájlneve"
 #| msgid "Hint: you can set the compiler path in Tools -> Options-> Files -> Compiler Path"
 msgid "Hint: you can set the compiler executable in Tools -> Options-> Files -> Compiler executable"
 msgstr "Tipp: A fordító útvonala beállítható a menüben: Eszközök -> Beállítások -> Fájlok -> Fordító útvonala"
+
+#: ideconfstrconsts.liscompilewithvdformoredetailscheckforduplicates
+msgid "Compile with -vd for more details. Check for duplicates."
+msgstr "A részletekért -vd használatával kell újrafordítani. Másolatokat kell keresni!"
 
 #: ideconfstrconsts.liscomponentnameisapascalkeyword
 #, object-pascal-format
@@ -70,9 +157,18 @@ msgstr "Lazarus beállítások könyvtára"
 msgid ", CPU: %s"
 msgstr ", CPU: %s"
 
+#: ideconfstrconsts.lisdeleteambiguousfile
+msgid "Delete ambiguous file?"
+msgstr "Törli a megtévesztő fájlt?"
+
 #: ideconfstrconsts.lisdeletefilefailed
 msgid "Delete file failed"
 msgstr "A fájl törlése sikertelen"
+
+#: ideconfstrconsts.lisdirectorynotfound2
+#, object-pascal-format
+msgid "directory %s not found"
+msgstr "A(z) %s könyvtár nem található."
 
 #: ideconfstrconsts.lisdirectorynotwritable
 msgid "Directory not writable"
@@ -122,6 +218,11 @@ msgstr ""
 msgid "use LineInfo unit"
 msgstr ""
 
+#: ideconfstrconsts.lisenableflaguseunitofunitinpackage
+#, object-pascal-format
+msgid ". Enable flag \"Use Unit\" of unit %s in package %s"
+msgstr ". Engedélyezze a(z) %s \"Unit használatát\" a(z) %s csomagban!"
+
 #: ideconfstrconsts.lisendlessloopinmacros
 msgid "Endless loop in macros"
 msgstr ""
@@ -134,15 +235,42 @@ msgstr "Környezeti változó, neve, mint paraméter"
 msgid "Directory not found"
 msgstr "Könyvtár nem található"
 
+#: ideconfstrconsts.liserrordeletingfile
+msgid "Error deleting file"
+msgstr "Hiba a fájl törlése közben"
+
 #: ideconfstrconsts.liserrorloadingfrom
 #, object-pascal-format
 msgid "Error loading %s from%s%s%s%s"
 msgstr "Hiba %s innen történő betöltése közben:%s%s%s%s"
 
+#: ideconfstrconsts.liserrorrenamingfile
+msgid "Error renaming file"
+msgstr "Hiba a fájl átnevezése közben"
+
 #: ideconfstrconsts.liserrorsavingto
 #, object-pascal-format
 msgid "Error saving %s to%s%s%s%s"
 msgstr "Hiba %s ide történő mentése közben:%s%s%s%s"
+
+#: ideconfstrconsts.lisexecutableisadirectory
+#, object-pascal-format
+msgid "executable \"%s\" is a directory"
+msgstr "a(z) \"%s\" állomány egy könyvtár"
+
+#: ideconfstrconsts.lisexecutablelacksthepermissiontorun
+#, object-pascal-format
+msgid "executable \"%s\" lacks the permission to run"
+msgstr "a \"%s\" állománynak nincs futási engedélye"
+
+#: ideconfstrconsts.lisexitcode
+#, object-pascal-format
+msgid "Exit code %s"
+msgstr "Kilépési kód: %s"
+
+#: ideconfstrconsts.lisfailedtoresolvemacros
+msgid "failed to resolve macros"
+msgstr "a makrók feloldása sikertelen"
 
 #: ideconfstrconsts.lisfiledoesnotlooklikeatextfileopenitanyway
 #, object-pascal-format
@@ -153,6 +281,14 @@ msgstr "A(z) \"%s\"%s fájl nem tűnik szövegfájlnak.%sMindenképpen megnyitja
 msgid "File extension of programs"
 msgstr "Programok fájlkiterjesztése"
 
+#: ideconfstrconsts.lisfileisdirectory
+msgid "File is directory"
+msgstr "A fájl egy könyvtár"
+
+#: ideconfstrconsts.lisfileisnotanexecutable
+msgid "File is not an executable"
+msgstr "A fájl nem futtatható"
+
 #: ideconfstrconsts.lisfileisnotwritable
 msgid "File is not writable"
 msgstr "Fájl nem írható"
@@ -161,9 +297,27 @@ msgstr "Fájl nem írható"
 msgid "File is symlink"
 msgstr "A fájl egy szimbolikus hivatkozás"
 
+#: ideconfstrconsts.lisfilenotfound
+msgid "File not found"
+msgstr "A fájl nem található"
+
+#: ideconfstrconsts.lisfilenotfound3
+#, object-pascal-format
+msgid "file %s not found"
+msgstr "A fájl nem található: %s"
+
+#: ideconfstrconsts.lisfilenotfound4
+msgid "file not found"
+msgstr "A fájl nem található"
+
 #: ideconfstrconsts.lisfilenottext
 msgid "File not text"
 msgstr "A fájl nem szöveges típusú"
+
+#: ideconfstrconsts.lisfoundversionexpected
+#, object-pascal-format
+msgid "Found version %s, expected %s"
+msgstr "A talált változat: %s, a szükséges: %s"
 
 #: ideconfstrconsts.lisfpcfullversioneg20701
 msgid "FPC version as one number (e.g. 20701)"
@@ -192,9 +346,18 @@ msgstr ""
 msgid "Fppkg reports that the RTL is not installed."
 msgstr ""
 
+#: ideconfstrconsts.lisfreeingbufferlines
+#, object-pascal-format
+msgid "freeing buffer lines: %s"
+msgstr "felszabadított puffersorok: %s"
+
 #: ideconfstrconsts.lisfreepascalsourcedirectory
 msgid "Free Pascal source directory"
 msgstr "Free Pascal források könyvtára"
+
+#: ideconfstrconsts.lishintcheckiftwopackagescontainaunitwiththesamename
+msgid "Hint: Check if two packages contain a unit with the same name."
+msgstr "Tipp: Ellenőrizze, hogy két csomag tartalmaz-e egyforma nevű unit-ot."
 
 #: ideconfstrconsts.lisidebuildoptions
 msgid "IDE build options"
@@ -203,6 +366,30 @@ msgstr "IDE építési beállítások"
 #: ideconfstrconsts.lisignoreandcontinue
 msgid "Ignore and continue"
 msgstr "Kihagyás és folytatás"
+
+#: ideconfstrconsts.lisincompatibleppu
+#, object-pascal-format
+msgid ", incompatible ppu=%s"
+msgstr ", összeférhetetlen ppu=%s"
+
+#: ideconfstrconsts.lisinvalidmacrosin
+#, object-pascal-format
+msgid "Invalid macros in \"%s\""
+msgstr "Érvényytelen makrók ebben: \"%s\""
+
+#: ideconfstrconsts.lisinvalidmacrosinexternaltool
+#, object-pascal-format
+msgid "Invalid macros \"%s\" in external tool \"%s\""
+msgstr "Érvénytelen makrók \"%s\" a külső eszközben: \"%s\""
+
+#: ideconfstrconsts.lisinvalidversionin
+#, object-pascal-format
+msgid "invalid version in %s"
+msgstr "Érvénytelen változat a(z) %s fájlban"
+
+#: ideconfstrconsts.lisisddirectorynotfound
+msgid "directory not found"
+msgstr "Könyvtár nem található"
 
 #: ideconfstrconsts.lislaunchingcmdline
 msgid "Launching target command line"
@@ -226,6 +413,31 @@ msgstr "Lazarus nyelv azonosító (pl. en, de, br, fi)"
 msgid "Eleazar language name (e.g. english, deutsch)"
 msgstr "Lazarus nyelv neve (pl. english, deutsch)"
 
+#: ideconfstrconsts.lislazbuilddebugide
+msgid "Debug IDE"
+msgstr "Hibakereső IDE"
+
+#: ideconfstrconsts.lislazbuilderrorwritingfile
+msgid "Error writing file"
+msgstr "Hiba a fájl írása közben"
+
+#: ideconfstrconsts.lislazbuildnormalide
+msgid "Normal IDE"
+msgstr "Normál IDE"
+
+#: ideconfstrconsts.lislazbuildoptimizedide
+msgid "Optimized IDE"
+msgstr "Optimalizált IDE"
+
+#: ideconfstrconsts.lislazbuildunabletowritefile
+#, object-pascal-format
+msgid "Unable to write file \"%s\":%s"
+msgstr "A(z) \"%s\" fájl nem írható:%s"
+
+#: ideconfstrconsts.lislazcleanupbuildall
+msgid "Clean Up + Build all"
+msgstr "Tisztítás és minden építése"
+
 #: ideconfstrconsts.lislazver
 #, fuzzy
 #| msgid "Lazarus Version (e.g. 1.2.4)"
@@ -242,10 +454,32 @@ msgstr "LCL vezérlőkészlet típusa"
 msgid "Make Executable"
 msgstr "Futtatható fájl készítése"
 
+#: ideconfstrconsts.lismakenotfound
+msgid "Make not found"
+msgstr "Make nem található"
+
+#: ideconfstrconsts.lismakesureallppufilesofapackageareinitsoutputdirecto
+msgid "Make sure all ppu files of a package are in its output directory."
+msgstr "Győződjön meg róla, hogy az egyes csomagok ppu fájljai annak kimeneti könyvtárában találhatók!"
+
+#: ideconfstrconsts.lismissingdirectory
+#, object-pascal-format
+msgid "missing directory \"%s\""
+msgstr "hiányzó könyvtár: \"%s\""
+
+#: ideconfstrconsts.lismissingexecutable
+#, object-pascal-format
+msgid "missing executable \"%s\""
+msgstr "hiányzó futtatható állomány: \"%s\""
+
 #: ideconfstrconsts.lismode
 #, object-pascal-format
 msgid ", Mode: %s"
 msgstr ", Mód: %s"
+
+#: ideconfstrconsts.lismultiplepack
+msgid ", multiple packages: "
+msgstr ", többpéldányos csomagok: "
 
 #: ideconfstrconsts.lisnameofactivebuildmode
 msgid "Name of active build mode"
@@ -255,6 +489,14 @@ msgstr "Jelenlegi építési mód neve"
 msgid "(new project)"
 msgstr "(új projekt)"
 
+#: ideconfstrconsts.lisnotecouldnotcreatedefinetemplateforfreepascal
+msgid "NOTE: Could not create Define Template for Free Pascal Sources"
+msgstr "MEGJEGYZÉS: Nem hozható létre definíció sablon a Free Pascal forrásokhoz"
+
+#: ideconfstrconsts.lisnotecouldnotcreatedefinetemplateforlazarussources
+msgid "NOTE: Could not create Define Template for Lazarus Sources"
+msgstr "MEGJEGYZÉS: Nem hozható létre definíció sablon a Lazarus forrásokhoz"
+
 #: ideconfstrconsts.lisnotimplemented
 msgid "Not implemented"
 msgstr "Nincs megvalósítva"
@@ -263,6 +505,19 @@ msgstr "Nincs megvalósítva"
 #, object-pascal-format
 msgid "Not implemented yet:%s%s"
 msgstr "Egyelőre nincs megvalósítva: %s%s"
+
+#: ideconfstrconsts.lisofpackage
+#, object-pascal-format
+msgid " of package %s"
+msgstr " a(z) %s csomagban"
+
+#: ideconfstrconsts.lisoftheprojectinspector
+msgid " of the Project Inspector"
+msgstr " a Projektfelügyelőben"
+
+#: ideconfstrconsts.lisok
+msgid "OK"
+msgstr ""
 
 #: ideconfstrconsts.lisopensymlink
 msgid "Open symlink"
@@ -289,6 +544,20 @@ msgstr "Felülírja a fájlt?"
 msgid "Overwrite file on disk"
 msgstr "Lemezen lévő fájl felülírása"
 
+#: ideconfstrconsts.lispackage3
+#, object-pascal-format
+msgid ", package %s"
+msgstr ", %s csomag"
+
+#: ideconfstrconsts.lispackageneedsanoutputdirectory
+msgid "Package needs an output directory."
+msgstr "A csomag számára meg kell adni a kimeneti könyvtárat."
+
+#: ideconfstrconsts.lisparser
+#, object-pascal-format
+msgid "parser \"%s\": %s"
+msgstr "\"%s\" elemző: %s"
+
 #: ideconfstrconsts.lispathoftheinstantfpccache
 msgid "path of the instantfpc cache"
 msgstr "az instantfpc gyorsítótár útvonala"
@@ -305,6 +574,16 @@ msgstr "Könyvtár létrehozása nem lehetséges"
 #, object-pascal-format
 msgid "Unable to delete file \"%s\"."
 msgstr "A(z) \"%s\" fájl törlése nem lehetséges"
+
+#: ideconfstrconsts.lisppuinwrongdirectory
+#, object-pascal-format
+msgid "ppu in wrong directory=%s."
+msgstr "ppu egy nem megfelelő könyvtárban: \"%s\""
+
+#: ideconfstrconsts.lisppunotfoundcheckyourfpccfg
+#, object-pascal-format
+msgid "%s.ppu not found. Check your fpc.cfg."
+msgstr "A(z) %s.ppu nem található. Ellenőrizze az fpc.cfg fájlt!"
 
 #: ideconfstrconsts.lisprimaryconfigpath
 msgid "Primary config path"
@@ -354,6 +633,10 @@ msgstr "Projekt könyvtár közzététele"
 msgid "Read Error"
 msgstr "Olvasási hiba"
 
+#: ideconfstrconsts.lisrenamefilefailed
+msgid "Rename file failed"
+msgstr "A fájl átnevezése sikertelen"
+
 #: ideconfstrconsts.lissecondaryconfigpath
 msgid "Secondary config path"
 msgstr "Másodlagos beállítások útvonala"
@@ -374,6 +657,14 @@ msgstr "Forrás OS"
 #: ideconfstrconsts.lissubtarget
 msgid "Subtarget"
 msgstr ""
+
+#: ideconfstrconsts.lissuccess
+msgid "Success"
+msgstr "Sikerült"
+
+#: ideconfstrconsts.lissystemppunotfoundcheckyourfpccfg
+msgid "system.ppu not found. Check your fpc.cfg."
+msgstr "A system.ppu nem található. Ellenőrizze az fpc.cfg fájlt!"
 
 #: ideconfstrconsts.listarget2
 #, object-pascal-format
@@ -415,6 +706,41 @@ msgstr "A(z) \"%s\" könyvtár nem írható."
 msgid "The file \"%s\" is a symlink.%sOpen \"%s\" instead?"
 msgstr "A(z) \"%s\" fájl egy szimbolikus hivatkozás.%sMegnyitja a(z) \"%s\"-t helyette?"
 
+#: ideconfstrconsts.listheprogrammakewasnotfound
+#, object-pascal-format
+msgid "The program \"make\" was not found.%sIt is needed to build Lazarus."
+msgstr ""
+
+#: ideconfstrconsts.listheprojectusestargetosandcputhesystemppuforthistar
+#, object-pascal-format
+msgid "The project uses target OS=%s and CPU=%s.%sThe system.ppu for this target was not found in the FPC binary directories.%sMake sure fpc is installed correctly for this target and the fpc.cfg contains the right directories."
+msgstr "A projekt %s cél OS-t és %s cél CPU-t használ.%sA system.ppu ehhez a célhoz nem található az FPC bináris könyvtáraiban.%sGyőződjön meg róla, hogy az FPC megfelelően lett telepítve ehhez a célhoz, és az fpc.cfg a helyes könyvtárakat tartalmazza."
+
+#: ideconfstrconsts.listhereisafilewiththesamenameandasimilarextension
+#, object-pascal-format
+msgid "There is a file with the same name and a similar extension on disk%sFile: %s%sAmbiguous File: %s%sDelete ambiguous file?"
+msgstr "Van egy fájl ugyanilyen névvel és hasonló kiterjesztéssel a meghajtón%sFájl: %s%sMegtévesztő fájl: %s%sTörli a megtévesztő fájlt?"
+
+#: ideconfstrconsts.listhereisnofpcexeinthedirectoryofusuallythemakeexecu
+#, object-pascal-format
+msgid "There is no fpc.exe in the directory of %s. Usually the make executable is installed together with the FPC compiler."
+msgstr "Nincs fpc.exe a(z) %s könyvtárában. Általában a make program együtt van telepítve az FPC fordítóval."
+
+#: ideconfstrconsts.listhereisnofreepascalcompileregfpcorppccpuconfigured
+#, object-pascal-format
+msgid "There is no Free Pascal Compiler (e. g. fpc%0:s or ppc<cpu>%0:s) configured in the project options. CodeTools will not work properly.%1:s%1:sError message:%1:s%2:s"
+msgstr ""
+
+#: ideconfstrconsts.listheunitexiststwiceintheunitpathofthe
+#, object-pascal-format
+msgid "The unit %s exists twice in the unit path of the %s:"
+msgstr "A(z) %s unit kétszer is létezik a(z) %s unit elérési útjában:"
+
+#: ideconfstrconsts.listhissetofoptionstobuildlazarusisnotsupportedbythis
+#, object-pascal-format
+msgid "This set of options to build Lazarus is not supported by this installation.%sThe directory \"%s\" is not writable.%sSee the Lazarus website for other ways to install Lazarus."
+msgstr "A Lazarus építésének ezen beállításai nincsenek támogatva e telepítésben.%sA(z) \"%s\" könyvtár nem írható.%sLásd a telepítés egyéb módjait a Lazarus weblapján."
+
 #: ideconfstrconsts.listmfunctionappendpathdelimiter
 msgid "Function: append path delimiter"
 msgstr "Művelet: útvonal-elválasztó hozzáfűzése"
@@ -447,6 +773,16 @@ msgstr "Művelet: fájl elérési útjának kibontása"
 #, object-pascal-format
 msgid "(unknown macro: %s)"
 msgstr "(ismeretlen makró: %s)"
+
+#: ideconfstrconsts.listoolhasnoexecutable
+#, object-pascal-format
+msgid "tool \"%s\" has no executable"
+msgstr "a(z) \"%s\" eszköz nem tartalmaz futtatható állományt"
+
+#: ideconfstrconsts.lisunabletobackupfileto
+#, object-pascal-format
+msgid "Unable to backup file \"%s\" to \"%s\"!"
+msgstr "Nem készíthető biztonsági mentés erről: \"%s\" ide: \"%s\"!"
 
 #: ideconfstrconsts.lisunabletocopyfile
 msgid "Unable to copy file"
@@ -481,6 +817,21 @@ msgstr "A fájl nem hozható létre:%s\"%s\""
 msgid "Unable to create link \"%s\" with target \"%s\""
 msgstr "A(z) \"%s\" hivatkozás nem hozható létre erre: \"%s\""
 
+#: ideconfstrconsts.lisunabletodeleteambiguousfile
+#, object-pascal-format
+msgid "Unable to delete ambiguous file \"%s\""
+msgstr "A megtévesztő fájl nem törölhető: \"%s\""
+
+#: ideconfstrconsts.lisunabletoexecute
+#, object-pascal-format
+msgid "unable to execute: %s"
+msgstr "nem futtatható: %s"
+
+#: ideconfstrconsts.lisunabletoloadfile2
+#, object-pascal-format
+msgid "unable to load file %s: %s"
+msgstr "Nem tölthető be a fájl %s: %s"
+
 #: ideconfstrconsts.lisunabletoreadfile
 msgid "Unable to read file"
 msgstr "A fájl olvasása nem lehetséges"
@@ -494,6 +845,20 @@ msgstr "Nem olvasható a fájl: \"%s\"."
 #, object-pascal-format
 msgid "Unable to read file \"%s\"%sError: %s"
 msgstr "Nem olvasható a fájl: \"%s\"%sHiba: %s"
+
+#: ideconfstrconsts.lisunabletoreadprocessexitstatus
+msgid "unable to read process ExitStatus"
+msgstr "Nem olvasható a folyamat kilépési állapota (ExitStatus)"
+
+#: ideconfstrconsts.lisunabletoremoveoldbackupfile
+#, object-pascal-format
+msgid "Unable to remove old backup file \"%s\"!"
+msgstr "Nem törölhető a régi biztonsági mentés fájl: \"%s\"!"
+
+#: ideconfstrconsts.lisunabletorenameambiguousfileto
+#, object-pascal-format
+msgid "Unable to rename ambiguous file \"%s\"%sto \"%s\""
+msgstr "A megtévesztő fájl nem nevezhető át erről: \"%s\"%serre: \"%s\""
 
 #: ideconfstrconsts.lisunabletorenamefile
 msgid "Unable to rename file"
@@ -538,6 +903,19 @@ msgstr "Nem írható a fájl: \"%s\"."
 msgid "Unable to write xml stream to %s%sError: %s"
 msgstr "Nem írható az XML folyam ide: %s%sHiba: %s"
 
+#: ideconfstrconsts.lisunusualcompilerfilenameusuallyitstartswithfpcppcor
+msgid "Unusual compiler file name. Usually it starts with fpc, ppc or ppcross."
+msgstr "Szokásos fordító-fájlnév. Általában így kezdődik: fpc, ppc vagy ppcross"
+
+#: ideconfstrconsts.lisunusualpas2jscompilerfilenameusuallyitstartswithpa
+msgid "Unusual pas2js compiler file name. Usually it starts with pas2js."
+msgstr "A pas2js fordító fájlneve nem szokványos. A név eleje általában pas2js."
+
+#: ideconfstrconsts.lisusedby
+#, object-pascal-format
+msgid " used by %s"
+msgstr ", melyet a(z) %s használ"
+
 #: ideconfstrconsts.lisusershomedirectory
 msgid "User's home directory"
 msgstr "Felhasználó saját könyvtára"
@@ -550,6 +928,11 @@ msgstr "Írási hiba"
 #, object-pascal-format
 msgid "Write error: %s%sFile: %s%s%s"
 msgstr "Írási hiba: %s%sFájl: %s%s%s"
+
+#: ideconfstrconsts.liswrongversionin
+#, object-pascal-format
+msgid "wrong version in %s: %s"
+msgstr "a(z) %s rossz változatot tartalmaz: %s"
 
 #: ideconfstrconsts.lisxmlerror
 msgid "XML Error"

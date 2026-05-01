@@ -234,7 +234,6 @@ type
     procedure GridLine(ACoord: Integer); virtual; abstract;
     procedure InternalAxisLine(
       APen: TChartPen; const AStart, AEnd: TPoint; AAngle: Double);
-    function IsInClipRange(ACoord: Integer): Boolean;
     procedure LineZ(AP1, AP2: TPoint); inline;
     function TryApplyStripes: Boolean; inline;
   public
@@ -243,6 +242,7 @@ type
     FAxisTransf: TTransformFunc;
     FClipRangeDelta: Integer;
     FClipRect: ^TRect;
+    FCurrLabelPoly: TPointArray;
     FDrawer: IChartDrawer;
     FPrevCoord: Integer;
     FScaledTickInnerLength: Integer;
@@ -269,6 +269,7 @@ type
     procedure GetClipRange(out AMin, AMax: Integer); virtual; abstract;
     function GetDefaultPenColor: TColor;
     function GraphToImage(AGraph: Double): Integer; virtual; abstract;
+    function IsInClipRange(ACoord: Integer): Boolean;
     property MaxForMarks: Double read FMaxForMarks;
     property MinForMarks: Double read FMinForMarks;
   end;
@@ -371,7 +372,7 @@ end;
 procedure TAxisDrawHelper.DrawLabel(ALabelCenter: TPoint; const AText: String);
 begin
   ALabelCenter += FZOffset;
-  FAxis.Marks.DrawLabel(FDrawer, ALabelCenter, ALabelCenter, AText, FPrevLabelPoly);
+  FAxis.Marks.DrawLabel(FDrawer, ALabelCenter, ALabelCenter, AText, FPrevLabelPoly, FCurrLabelPoly);
 end;
 
 procedure TAxisDrawHelper.DrawCenteredMark(

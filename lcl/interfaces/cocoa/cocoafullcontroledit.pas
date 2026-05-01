@@ -248,7 +248,7 @@ end;
   send final Text to LCL Edit Control which has IME Handler
   Key step for IME (such as Chinese/Japanese/Korean and DeadKeys)
   1. if in IME input state, handle text via imeHandler.IMEInsertFinalText()
-  2. otherwise via lclGetCallback.InputClientInsertText,
+  2. otherwise via TCocoaLCLMessageUtil.IntfUTF8KeyPress,
      mainly for maximum forward compatibility with TCocoaCustomControl
 }
 procedure TCocoaFullControlEdit.insertText_replacementRange(aString: id;
@@ -274,7 +274,7 @@ begin
     imeHandler.IMEInsertFinalText( params )
   else
     // insert normal text (without IME) by LCLControl.IntfUTF8KeyPress()
-    lclGetCallback.InputClientInsertText( params.text );
+    TCocoaLCLMessageUtil.IntfUTF8KeyPress( self, params.text, False );
 
   if not params.isFirstCall then
   begin
@@ -368,7 +368,7 @@ begin
   end else begin
     rect:= getLookupWordBound;
   end;
-  TCocoaTypeUtil.toRect( rect, TCocoaScreenUtil.globalScreenBottom, Result );
+  Result:= TCocoaTypeUtil.toRect( rect, TCocoaScreenUtil.globalScreenBottom );
 end;
 
 procedure TCocoaFullControlEdit.unmarkText;
